@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GameRush - Block Puzzle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif;text-align:center}
+header{background:#171e31;padding:18px 10px}h1{margin:0;font-size:28px}header p{margin:7px 0;color:#b9c2d8}
+.wrap{max-width:430px;margin:18px auto;padding:10px}.hud{display:flex;gap:8px;margin-bottom:12px}
+.box{flex:1;background:#1b2438;padding:10px;border-radius:12px;font-weight:bold}
+#board{width:min(92vw,400px);height:min(92vw,400px);margin:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#080c16;padding:6px;border-radius:14px;touch-action:none}
+.cell{background:#202a40;border-radius:5px}.cell.filled{background:#4dabf7}
+button{border:0;border-radius:12px;padding:12px 18px;margin:14px 4px;background:#ffd43b;color:#151515;font-size:15px;font-weight:bold}
+.help{color:#9fa9c1;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>🧩 Block Puzzle</h1><p>Place blocks, clear lines and beat your score!</p></header>
+<div class="wrap">
+<div class="hud"><div class="box">Score<br><span id="score">0</span></div><div class="box">Lines<br><span id="lines">0</span></div><div class="box">Best<br><span id="best">0</span></div></div>
+<div id="board"></div>
+<div id="pieces"></div>
+<button id="newGame">▶️ New Game</button>
+<p class="help">Choose a piece, then tap a board cell to place it.</p>
+</div>
+<script>
+const N=8;
+const shapes=[[[1]],[[1,1]],[[1,1,1]],[[1],[1]],[[1],[1],[1]],[[1,1],[1,1]],[[1,1,1],[1,0,0]],[[1,1,1],[0,1,0]],[[1,1,0],[0,1,1]],[[1,1,1,1]],[[1,1],[0,1],[0,1]]];
+let board=[],pieces=[],selected=-1,score=0,lines=0;
+let best=Number(localStorage.getItem("blockPuzzleBest")||0);
+function init(){board=Array.from({length:N},()=>Array(N).fill(0));score=0;lines=0;selected=-1;makePieces();update()}
+function makePieces(){pieces=[rand(),rand(),rand()]}function rand(){return shapes[Math.floor(Math.random()*shapes.length)]}
+function update(){document.getElementById("score").textContent=score;document.getElementById("lines").textContent=lines;document.getElementById("best").textContent=best;render()}
+function render(){
+let b=document.getElementById("board");b.innerHTML="";
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){let d=document.createElement("div");d.className="cell"+(board[r][c]?" filled":"");d.onclick=()=>place(r,c);b.appendChild(d)}
+let p=document.getElementById("pieces");p.innerHTML="";
+pieces.forEach((s,i)=>{let btn=document.createElement("button");btn.textContent=(selected===i?"✓ ":"")+"Piece "+(i+1);btn.onclick=()=>{selected=i;render()};p.appendChild(btn)})
+}
+function can(s,r,c){for(let y=0;y<s.length;y++)for(let x=0;x<s[y].length;x++)if(s[y][x]&&(r+y>=N||c+x>=N||board[r+y][c+x]))return false;return true}
+function place(r,c){
+if(selected<0)return;let s=pieces[selected];if(!can(s,r,c))return;
+let cells=0;for(let y=0;y<s.length;y++)for(let x=0;x<s[y].length;x++)if(s[y][x]){board[r+y][c+x]=1;cells++}
+score+=cells;pieces.splice(selected,1);selected=-1;clearLines();
+if(pieces.length===0)makePieces();if(!hasMove()){render();updateHud();setTimeout(()=>alert("Game Over! Score: "+score),100);return}update()
+}
+function updateHud(){document.getElementById("score").textContent=score;document.getElementById("lines").textContent=lines;document.getElementById("best").textContent=best}
+function clearLines(){
+let rows=[],cols=[];for(let r=0;r<N;r++)if(board[r].every(Boolean))rows.push(r);
+for(let c=0;c<N;c++)if(board.every(row=>row[c]))cols.push(c);
+let n=rows.length+cols.length;if(!n)return;
+rows.forEach(r=>board[r].fill(0));cols.forEach(c=>board.forEach(row=>row[c]=0));lines+=n;score+=n*n*20;
+if(score>best){best=score;localStorage.setItem("blockPuzzleBest",best)}
+}
+function hasMove(){return pieces.some(s=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(can(s,r,c))return true;return false})}
+document.getElementById("newGame").onclick=init;init();
+</script>
+</body>
+</html>
