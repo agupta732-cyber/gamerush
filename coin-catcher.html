@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameRush - Coin Catcher</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101522;color:#fff;text-align:center}
+header{padding:18px 12px;background:#171e31}
+h1{margin:0 0 6px;font-size:28px}
+p{margin:6px 0;color:#b9c2d8}
+.game{max-width:520px;margin:18px auto;padding:14px}
+.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.box{background:#1b2438;border-radius:12px;padding:10px 14px;flex:1;font-weight:bold}
+canvas{width:100%;max-width:480px;background:#080c16;border:2px solid #35405c;border-radius:14px;display:block;margin:auto;touch-action:none}
+button{border:0;border-radius:12px;padding:13px 20px;margin:12px 5px;background:#ffd43b;color:#151515;font-size:16px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.help{font-size:14px;color:#9fa9c1}
+</style>
+</head>
+<body>
+<header>
+<h1>🪙 Coin Catcher</h1>
+<p>Catch coins and avoid bombs!</p>
+</header>
+
+<div class="game">
+<div class="hud">
+<div class="box">Score: <span id="score">0</span></div>
+<div class="box">Lives: <span id="lives">3</span></div>
+<div class="box">Best: <span id="best">0</span></div>
+</div>
+<canvas id="game" width="480" height="600"></canvas>
+<div>
+<button id="left">⬅️</button>
+<button id="start">▶️ Start Game</button>
+<button id="right">➡️</button>
+</div>
+<p class="help">Move with ← → or the buttons. Catch 🪙, avoid 💣.</p>
+</div>
+
+<script>
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+const scoreEl=document.getElementById('score'), livesEl=document.getElementById('lives'), bestEl=document.getElementById('best');
+let best=Number(localStorage.getItem('coinCatcherBest')||0); bestEl.textContent=best;
+let player,items,score,lives,running,last,spawnTimer,keys={};
+
+function reset(){
+ player={x:205,y:545,w:70,h:25,speed:7};
+ items=[];score=0;lives=3;spawnTimer=0;running=true;last=performance.now();
+ updateHud(); requestAnimationFrame(loop);
+}
+function updateHud(){scoreEl.textContent=score;livesEl.textContent=lives;bestEl.textContent=best}
+function spawn(){
+ const bomb=Math.random()<0.22;
+ items.push({x:20+Math.random()*420,y:-30,r:15,bomb,speed:2.5+Math.random()*2.5+score/150});
+}
+function circle(x,y,r,fill,emoji){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+ ctx.font='22px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,x,y);
+}
+function draw(){
+ ctx.clearRect(0,0,c.width,c.height);
+ const grd=ctx.createLinearGradient(0,0,0,c.height);grd.addColorStop(0,'#0b1020');grd.addColorStop(1,'#18233a');ctx.fillStyle=grd;ctx.fillRect(0,0,c.width,c.height);
+ for(let i=0;i<35;i++){ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect((i*83)%480,(i*47)%600,2,2)}
+ ctx.fillStyle='#46a3ff';ctx.fillRect(player.x,player.y,player.w,player.h);
+ ctx.font='24px Arial';ctx.textAlign='center';ctx.fillText('🛒',player.x+player.w/2,player.y+player.h/2+1);
+ items.forEach(o=>circle(o.x,o.y,o.r,o.bomb?'#e84a5f':'#ffd43b',o.bomb?'💣':'🪙'));
+}
+function hit(o){
+ return o.x+o.r>player.x && o.x-o.r<player.x+player.w && o.y+o.r>player.y && o.y-o.r<player.y+player.h;
+}
+function end(){
+ running=false;
+ if(score>best){best=score;localStorage.setItem('coinCatcherBest',best)}
+ updateHud();
+ setTimeout(()=>alert('Game Over! Your score: '+score),50);
+}
+function loop(now){
+ if(!running)return;
+ const dt=Math.min(40,now-last); last=now;
+ if(keys.ArrowLeft)player.x-=player.speed;
+ if(keys.ArrowRight)player.x+=player.speed;
+ player.x=Math.max(0,Math.min(c.width-player.w,player.x));
+ spawnTimer+=dt;
+ if(spawnTimer>650){spawn();spawnTimer=0}
+ items.forEach(o=>o.y+=o.speed*(dt/16.67));
+ for(let i=items.length-1;i>=0;i--){
+   const o=items[i];
+   if(hit(o)){
+     if(o.bomb){lives--; if(lives<=0){items.splice(i,1);draw();end();return}}
+     else score+=10;
+     items.splice(i,1); updateHud();
+   }else if(o.y>c.height+40)items.splice(i,1);
+ }
+ draw(); requestAnimationFrame(loop);
+}
+document.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault()});
+document.addEventListener('keyup',e=>keys[e.key]=false);
+function hold(k){return e=>{e.preventDefault();keys[k]=true}}
+function release(k){return e=>{e.preventDefault();keys[k]=false}}
+['mousedown','touchstart'].forEach(ev=>{
+ document.getElementById('left').addEventListener(ev,hold('ArrowLeft'),{passive:false});
+ document.getElementById('right').addEventListener(ev,hold('ArrowRight'),{passive:false});
+});
+['mouseup','mouseleave','touchend','touchcancel'].forEach(ev=>{
+ document.getElementById('left').addEventListener(ev,release('ArrowLeft'),{passive:false});
+ document.getElementById('right').addEventListener(ev,release('ArrowRight'),{passive:false});
+});
+document.getElementById('start').onclick=()=>{if(!running)reset();else reset()};
+draw();
+</script>
+</body>
+</html>
