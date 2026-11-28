@@ -2,81 +2,167 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>GameRush - Free Online Games | Play Browser Games</title>
+  <title>GameRush - Free Online Games</title>
 
   <meta name="description" content="Play free online browser games at GameRush. Enjoy racing, arcade, puzzle, memory and casual games instantly on mobile or desktop.">
 
-  <meta name="keywords" content="free online games, browser games, play games online, free games, mobile games, arcade games, racing games, puzzle games">
-
   <meta name="robots" content="index, follow">
-
   <meta name="author" content="GameRush">
 
   <link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/">
-
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .welcome {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #b9c2d8;
+    }
+
+    .featured {
+      background: linear-gradient(135deg, #242b4a, #171d32);
+      border: 1px solid #394463;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .featured h2 {
+      font-size: 26px;
+      margin: 5px 0 10px;
+    }
+
+    .featured p {
+      color: #c2c9dc;
+    }
+
+    .featured-button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: #ffd43b;
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .search-box {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid #394463;
+      background: #171e31;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .section-title {
+      margin-bottom: 15px;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      color: #b9c2d8;
+      padding: 25px;
+    }
+  </style>
 </head>
 
 <body>
 
   <header class="hero">
     <h1>🎮 GameRush</h1>
-    <p>Free Online Games - Play Instantly in Your Browser</p>
+    <p>Free Online Games - Play Instantly!</p>
   </header>
 
   <main class="container">
 
-    <section>
-      <h2>🎮 Free Online Games</h2>
-
+    <section class="welcome">
+      <h2>🕹️ Play Free Browser Games</h2>
       <p>
-        Welcome to GameRush! Play free browser games instantly without
-        downloading or installing anything. Choose a game below and start playing.
+        No downloads. No installation. Just choose a game and start playing.
       </p>
     </section>
 
-    <section class="games-grid">
+    <section class="featured">
+      <div>🔥 FEATURED GAME</div>
+      <h2>🏎️ Traffic Racer</h2>
+      <p>Dodge traffic, survive longer and beat your best score!</p>
 
-      <a class="game-card" href="tap-speed.html">
+      <a class="featured-button" href="traffic-racer.html">
+        Play Traffic Racer →
+      </a>
+    </section>
+
+    <section class="search-box">
+      <input
+        type="search"
+        id="gameSearch"
+        placeholder="🔍 Search games..."
+        aria-label="Search games"
+      >
+    </section>
+
+    <h2 class="section-title">🎮 All Games</h2>
+
+    <section class="games-grid" id="gamesGrid">
+
+      <a class="game-card" href="tap-speed.html" data-game="tap speed reaction">
         <h2>⚡ Tap Speed</h2>
         <p>Tap as fast as you can in 10 seconds.</p>
         <span>Play Now →</span>
       </a>
 
-      <a class="game-card" href="number-guess.html">
+      <a class="game-card" href="number-guess.html" data-game="number guess puzzle">
         <h2>🔢 Number Guess</h2>
         <p>Guess the secret number from 1 to 100.</p>
         <span>Play Now →</span>
       </a>
 
-      <a class="game-card" href="memory-match.html">
+      <a class="game-card" href="memory-match.html" data-game="memory match puzzle">
         <h2>🧠 Memory Match</h2>
         <p>Match all the emoji pairs.</p>
         <span>Play Now →</span>
       </a>
 
-      <a class="game-card" href="snake.html">
+      <a class="game-card" href="snake.html" data-game="snake arcade">
         <h2>🐍 Snake</h2>
         <p>Eat the food and grow your snake.</p>
         <span>Play Now →</span>
       </a>
 
-      <a class="game-card" href="breakout.html">
+      <a class="game-card" href="breakout.html" data-game="breakout arcade">
         <h2>🧱 Breakout</h2>
         <p>Break the blocks and beat your score.</p>
         <span>Play Now →</span>
       </a>
 
-      <a class="game-card" href="traffic-racer.html">
+      <a class="game-card" href="traffic-racer.html" data-game="traffic racer racing car">
         <h2>🏎️ Traffic Racer</h2>
         <p>Dodge traffic and survive as long as possible.</p>
         <span>Play Now →</span>
       </a>
 
-      <a class="game-card" href="coin-catcher.html">
+      <a class="game-card" href="coin-catcher.html" data-game="coin catcher arcade coins">
         <h2>🪙 Coin Catcher</h2>
         <p>Catch coins, avoid bombs and beat your best score.</p>
         <span>Play Now →</span>
@@ -84,13 +170,15 @@
 
     </section>
 
-    <section>
-      <h2>🕹️ Play Free Browser Games</h2>
+    <p class="no-results" id="noResults">
+      😕 No games found. Try another search.
+    </p>
 
+    <section class="welcome">
+      <h2>🎯 More Games Coming Soon</h2>
       <p>
-        GameRush offers simple and fun online games that work directly
-        in your web browser. Play on your phone, tablet or computer.
-        No downloads are required.
+        GameRush is growing with new free browser games, challenges and
+        high-score games.
       </p>
     </section>
 
@@ -100,6 +188,31 @@
     </nav>
 
   </main>
+
+  <script>
+    const searchInput = document.getElementById("gameSearch");
+    const gameCards = document.querySelectorAll(".game-card");
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+      const searchText = this.value.toLowerCase().trim();
+      let visibleGames = 0;
+
+      gameCards.forEach(function (game) {
+        const gameName = game.dataset.game.toLowerCase();
+
+        if (gameName.includes(searchText)) {
+          game.style.display = "";
+          visibleGames++;
+        } else {
+          game.style.display = "none";
+        }
+      });
+
+      noResults.style.display =
+        visibleGames === 0 ? "block" : "none";
+    });
+  </script>
 
 </body>
 </html>
