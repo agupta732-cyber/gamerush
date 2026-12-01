@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Eligibility Calculator – Check Your Loan Amount | EverydayTools</title>
+<meta name="description" content="Use our free Loan Eligibility Calculator to estimate how much personal loan you may qualify for based on your income, existing EMIs, interest rate and loan tenure.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/everydaytools/loan-eligibility-calculator.html">
+<meta property="og:title" content="Free Loan Eligibility Calculator">
+<meta property="og:description" content="Estimate your personal loan eligibility using your monthly income and existing EMIs.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#202b3c;line-height:1.6}
+header{background:#173b72;color:white;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#e0eaff}
+main{max-width:850px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:23px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+h2{font-size:21px;margin-top:0;color:#173b72}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input{width:100%;padding:13px;border:1px solid #ccd4df;border-radius:7px;font-size:16px}
+button{background:#1765d1;color:white;border:0;border-radius:8px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:20px}
+button:hover{background:#104da7}
+.result{display:none;background:#eaf5ff;border-left:5px solid #1765d1;padding:18px;border-radius:8px;margin-top:20px}
+.result strong{color:#124b96}
+.amount{font-size:27px;font-weight:bold;color:#124b96;margin:8px 0}
+.note{font-size:13px;color:#657184}
+.error{color:#bd2525;font-weight:bold;margin-top:12px}
+.info{background:#f1f6fc;padding:14px;border-radius:8px;margin:12px 0}
+a{color:#1765d1}
+footer{text-align:center;padding:25px;color:#657184;font-size:14px}
+ul{padding-left:22px}
+@media(max-width:500px){.card{padding:17px}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Loan Eligibility Calculator</h1>
+<p>Estimate your personal loan eligibility for free</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Check Your Loan Eligibility</h2>
+<p>Enter your monthly income, existing EMIs, interest rate and preferred loan tenure to estimate a possible personal loan amount.</p>
+
+<label for="income">Monthly Net Income (₹)</label>
+<input type="number" id="income" min="1" placeholder="Example: 50000">
+
+<label for="emi">Existing Monthly EMIs (₹)</label>
+<input type="number" id="emi" min="0" value="0" placeholder="Example: 5000">
+
+<label for="ratio">Maximum EMI-to-Income Ratio (%)</label>
+<input type="number" id="ratio" min="1" max="100" value="50">
+
+<label for="rate">Expected Annual Interest Rate (%)</label>
+<input type="number" id="rate" min="0.01" max="100" step="0.1" value="12">
+
+<label for="tenure">Loan Tenure (Years)</label>
+<input type="number" id="tenure" min="1" max="30" value="5">
+
+<button onclick="calculateEligibility()">Calculate Loan Eligibility</button>
+<div id="error" class="error" role="alert"></div>
+
+<div id="result" class="result" aria-live="polite">
+<strong>Estimated Loan Eligibility</strong>
+<div class="amount" id="loanAmount">₹0</div>
+<p id="emiResult"></p>
+<p id="availableEmi"></p>
+<p class="note">This is an illustrative estimate, not a loan offer or approval.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>How Does the Loan Eligibility Calculator Work?</h2>
+<p>This calculator estimates a possible loan amount using a simple income-based method. It first calculates the maximum monthly EMI you may be able to afford, then subtracts your existing monthly loan payments.</p>
+<div class="info">
+<strong>Step 1:</strong> Maximum total EMI = Monthly net income × EMI ratio.
+</div>
+<div class="info">
+<strong>Step 2:</strong> Available EMI = Maximum total EMI − Existing EMIs.
+</div>
+<div class="info">
+<strong>Step 3:</strong> The available EMI is converted into an estimated loan amount using the selected interest rate and tenure.
+</div>
+</section>
+
+<section class="card">
+<h2>Example of Loan Eligibility</h2>
+<p>Suppose your monthly net income is ₹50,000, existing EMIs are ₹5,000 and your selected EMI ratio is 50%.</p>
+<ul>
+<li>Maximum total EMI: ₹25,000</li>
+<li>Existing EMI: ₹5,000</li>
+<li>Available EMI: ₹20,000</li>
+<li>At 12% annual interest over 5 years, the estimated loan amount is approximately ₹9 lakh.</li>
+</ul>
+<p>The actual result depends on the lender's assessment and loan terms.</p>
+</section>
+
+<section class="card">
+<h2>Factors That Affect Personal Loan Eligibility</h2>
+<ul>
+<li><strong>Monthly income:</strong> Higher stable income may improve repayment capacity.</li>
+<li><strong>Existing EMIs:</strong> Large existing repayments reduce the amount available for a new loan.</li>
+<li><strong>Credit score:</strong> Lenders commonly consider your credit history and repayment record.</li>
+<li><strong>Employment:</strong> Job stability and income consistency may influence lender decisions.</li>
+<li><strong>Loan tenure:</strong> A longer tenure can reduce monthly EMI but increase total interest.</li>
+<li><strong>Interest rate:</strong> The rate offered by the lender affects the loan amount you can afford.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Frequently Asked Questions</h2>
+<h3>1. Is this loan eligibility calculator free?</h3>
+<p>Yes. You can use it free without registration.</p>
+<h3>2. Does this calculator guarantee loan approval?</h3>
+<p>No. It provides an estimate only. Each lender has its own eligibility rules and approval process.</p>
+<h3>3. What EMI ratio should I enter?</h3>
+<p>50% is used as a sample assumption in this calculator. Actual lender limits vary depending on income, obligations and other factors.</p>
+<h3>4. Does credit score affect personal loan eligibility?</h3>
+<p>Yes. Lenders may consider your credit score, credit history and repayment behaviour.</p>
+<h3>5. Can I get a personal loan without an existing EMI?</h3>
+<p>Possibly. Your income, credit profile, employment and the lender's policies will also matter.</p>
+<h3>6. Is the result an official bank calculation?</h3>
+<p>No. It is an independent estimate and is not connected to any bank or financial institution.</p>
+</section>
+
+<section class="card">
+<h2>Explore More Free Tools</h2>
+<ul>
+<li><a href="index.html">All EverydayTools</a></li>
+<li><a href="emi-calculator.html">EMI Calculator</a></li>
+<li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+<li><a href="basic-calculator.html">Basic Calculator</a></li>
+</ul>
+</section>
+</main>
+
+<footer>
+<p>EverydayTools – Free Online Calculators and Utilities</p>
+<p>
+<a href="about.html">About</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="contact.html">Contact</a> |
+<a href="how-to-use.html">How to Use</a>
+</p>
+<p>For educational purposes only. Not financial advice.</p>
+</footer>
+
+<script>
+function calculateEligibility(){
+ const income=Number(document.getElementById("income").value);
+ const existingEmi=Number(document.getElementById("emi").value);
+ const ratio=Number(document.getElementById("ratio").value);
+ const rate=Number(document.getElementById("rate").value);
+ const years=Number(document.getElementById("tenure").value);
+ const error=document.getElementById("error");
+ const result=document.getElementById("result");
+
+ error.textContent="";
+ result.style.display="none";
+
+ if(!Number.isFinite(income)||income<=0){
+  error.textContent="Please enter a valid monthly income.";
+  return;
+ }
+ if(!Number.isFinite(existingEmi)||existingEmi<0){
+  error.textContent="Please enter valid existing EMIs.";
+  return;
+ }
+ if(!Number.isFinite(ratio)||ratio<=0||ratio>100){
+  error.textContent="Enter an EMI ratio greater than 0 and no more than 100.";
+  return;
+ }
+ if(!Number.isFinite(rate)||rate<=0||rate>100){
+  error.textContent="Enter an annual interest rate greater than 0 and no more than 100.";
+  return;
+ }
+ if(!Number.isFinite(years)||years<=0||years>30){
+  error.textContent="Enter a loan tenure between 1 and 30 years.";
+  return;
+ }
+
+ const maxTotalEmi=income*ratio/100;
+ const availableEmi=Math.max(0,maxTotalEmi-existingEmi);
+ const months=Math.round(years*12);
+ const monthlyRate=rate/1200;
+ const factor=Math.pow(1+monthlyRate,months);
+ const loanAmount=availableEmi*(factor-1)/(monthlyRate*factor);
+
+ const format=n=>n.toLocaleString("en-IN",{
+  style:"currency",currency:"INR",maximumFractionDigits:0
+ });
+
+ document.getElementById("loanAmount").textContent=format(loanAmount);
+ document.getElementById("emiResult").textContent=
+  "Estimated new loan EMI: "+format(availableEmi)+" per month";
+ document.getElementById("availableEmi").textContent=
+  "Maximum total EMI capacity: "+format(maxTotalEmi)+
+  " | Existing EMIs: "+format(existingEmi);
+
+ result.style.display="block";
+}
+</script>
+</body>
+</html>
