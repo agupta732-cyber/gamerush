@@ -2,466 +2,160 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GameRush — Play. Compete. Repeat.</title>
-<meta name="description" content="GameRush is a fast, free arcade gaming portal with original browser games, challenges, scores and new games every week.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="GameRush">
-<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/">
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GameRush — Free Online Games</title>
+<meta name="description" content="Play free browser games on GameRush. Arcade, racing, puzzle and classic games with no download required.">
 <style>
-:root{
-  --bg:#070914;
-  --panel:#101426;
-  --panel2:#151b31;
-  --text:#f7f8ff;
-  --muted:#98a2bf;
-  --line:#252c48;
-  --accent:#7c5cff;
-  --accent2:#00e5ff;
-  --yellow:#ffd43b;
-  --green:#36e39b;
-}
 *{box-sizing:border-box}
+:root{--bg:#070a12;--panel:#101522;--panel2:#151b2b;--text:#f5f7ff;--muted:#9da8bd;--line:rgba(255,255,255,.09);--accent:#7c5cff;--accent2:#24d6ff}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:
-    radial-gradient(circle at 15% 0%,rgba(124,92,255,.18),transparent 28%),
-    radial-gradient(circle at 90% 12%,rgba(0,229,255,.12),transparent 25%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
+body{margin:0;background:radial-gradient(circle at 70% 0%,rgba(76,60,180,.18),transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 a{text-decoration:none;color:inherit}
-.container{width:min(1180px,92%);margin:auto}
-
-/* NAV */
-.nav{
-  position:sticky;top:0;z-index:20;
-  background:rgba(7,9,20,.82);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(255,255,255,.07);
-}
-.nav-inner{
-  min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
+.container{width:min(1160px,92%);margin:auto}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,10,18,.88);backdrop-filter:blur(14px);z-index:20}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.5px}
 .logo span{color:var(--accent2)}
-.nav-links{display:flex;gap:22px;color:#c8cee2;font-size:14px;font-weight:700}
-.nav-links a:hover{color:white}
-.nav-btn{
-  background:linear-gradient(135deg,var(--accent),#a44cff);
-  padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px;
-}
-
-/* HERO */
-.hero{padding:74px 0 46px}
-.hero-grid{
-  display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;
-}
-.badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 12px;border:1px solid #343b5e;border-radius:999px;
-  color:#d8dcf0;background:#11162a;font-size:12px;font-weight:800;
-}
-.hero h1{
-  font-size:clamp(44px,7vw,78px);line-height:.94;
-  letter-spacing:-4px;margin:18px 0;
-}
-.hero h1 .gradient{
-  background:linear-gradient(90deg,#fff,#a997ff,#63efff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:610px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.primary,.secondary{
-  padding:14px 20px;border-radius:12px;font-weight:900;
-}
-.primary{background:var(--yellow);color:#111}
-.secondary{border:1px solid #343b5e;background:#11162a}
-.primary:hover,.secondary:hover{transform:translateY(-2px)}
-
-.hero-art{
-  min-height:360px;border:1px solid #303754;border-radius:28px;
-  position:relative;overflow:hidden;
-  background:
-    radial-gradient(circle at 70% 30%,rgba(0,229,255,.2),transparent 25%),
-    radial-gradient(circle at 30% 75%,rgba(124,92,255,.35),transparent 32%),
-    linear-gradient(145deg,#141a31,#090c19);
-  box-shadow:0 30px 90px rgba(0,0,0,.35);
-}
-.orb{position:absolute;border-radius:50%;filter:blur(1px)}
-.orb.one{width:150px;height:150px;background:#7c5cff;right:35px;top:45px;opacity:.65}
-.orb.two{width:90px;height:90px;background:#00e5ff;left:45px;bottom:45px;opacity:.7}
-.car{
-  position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) rotate(-4deg);
-  width:260px;height:92px;background:linear-gradient(145deg,#ff3d71,#7c5cff);
-  border-radius:48px 62px 18px 18px;
-  box-shadow:0 25px 45px rgba(124,92,255,.35);
-}
-.car:before{
-  content:"";position:absolute;width:130px;height:55px;left:62px;top:-32px;
-  background:linear-gradient(135deg,#72efff,#4653a8);
-  border-radius:55px 55px 8px 8px;transform:skewX(-12deg);
-}
-.wheel{position:absolute;width:42px;height:42px;background:#080a12;border:8px solid #30364d;border-radius:50%;bottom:-21px}
-.wheel.l{left:34px}.wheel.r{right:34px}
-.speed{position:absolute;color:#fff;font-size:14px;font-weight:900;letter-spacing:2px}
-.s1{top:25%;left:14%}.s2{top:36%;right:12%}.s3{bottom:20%;right:18%}
-.hero-label{
-  position:absolute;left:24px;bottom:22px;
-  padding:10px 13px;border-radius:10px;background:rgba(5,7,15,.7);
-  border:1px solid #343b5e;font-size:12px;font-weight:800;
-}
-
-/* SECTIONS */
-.section{padding:38px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
-.section-head h2{margin:0;font-size:28px;letter-spacing:-1px}
-.section-head p{margin:5px 0 0;color:var(--muted)}
-.view{font-size:13px;color:#aeb7d2;font-weight:800}
-
-.categories{display:flex;gap:10px;overflow:auto;padding-bottom:8px}
-.chip{
-  white-space:nowrap;border:1px solid var(--line);background:#0e1222;
-  padding:10px 15px;border-radius:999px;color:#b8c0d9;font-weight:800;font-size:13px;cursor:pointer;
-}
-.chip.active,.chip:hover{background:#29204c;border-color:#6650bd;color:white}
-
-/* FEATURE */
-.feature{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;
-  border:1px solid #343b5e;border-radius:22px;background:linear-gradient(120deg,#171d36,#0d1120);
-}
-.feature-copy{padding:36px}
-.feature-copy .mini{color:#8c7cff;font-size:12px;font-weight:900;letter-spacing:1.5px}
-.feature-copy h2{font-size:38px;margin:10px 0}
-.feature-copy p{color:var(--muted);line-height:1.7}
-.feature-art{
-  min-height:290px;position:relative;overflow:hidden;
-  background:
-    radial-gradient(circle at 75% 35%,rgba(0,229,255,.25),transparent 22%),
-    linear-gradient(135deg,#25144a,#081522);
-}
-.road{
-  position:absolute;width:130%;height:120px;left:-15%;bottom:45px;
-  background:#20263a;transform:rotate(-8deg);
-  border-top:3px dashed #7d849c;border-bottom:3px solid #080a11;
-}
-.mini-car{
-  position:absolute;width:110px;height:42px;background:#ff3d71;border-radius:22px;
-  left:46%;top:45%;transform:rotate(-8deg);box-shadow:0 15px 30px #ff3d7140;
-}
-
-/* GAMES */
-.games-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-}
-.game-card{
-  background:linear-gradient(180deg,#12172a,#0e1220);
-  border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  transition:.2s;display:block;
-}
-.game-card:hover{transform:translateY(-5px);border-color:#555f8b;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.thumb{
-  height:145px;position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;font-size:54px;
-  background:linear-gradient(135deg,#1b2240,#11162a);
-}
-.thumb:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(135deg,transparent,rgba(255,255,255,.06));
-}
-.t1{background:radial-gradient(circle at 70% 30%,#8a63ff55,transparent 35%),linear-gradient(135deg,#25164d,#10162c)}
-.t2{background:radial-gradient(circle at 30% 25%,#00e5ff55,transparent 35%),linear-gradient(135deg,#092b3b,#10162c)}
-.t3{background:radial-gradient(circle at 70% 70%,#ff3d7155,transparent 35%),linear-gradient(135deg,#43152d,#10162c)}
-.t4{background:radial-gradient(circle at 30% 70%,#36e39b55,transparent 35%),linear-gradient(135deg,#123a34,#10162c)}
-.game-info{padding:15px}
-.game-info h3{margin:0 0 6px;font-size:17px}
-.game-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.play{display:block;margin-top:14px;color:#d8d2ff;font-size:12px;font-weight:900}
-
-/* CHALLENGE */
-.challenge{
-  border:1px solid #33405f;border-radius:20px;padding:25px;
-  background:linear-gradient(110deg,#171d35,#0d1221);
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.challenge h3{margin:0 0 6px;font-size:22px}
-.challenge p{margin:0;color:var(--muted)}
-.challenge-badge{font-size:30px}
-
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{border:1px solid var(--line);border-radius:16px;padding:20px;background:#0e1220}
-.stat strong{display:block;font-size:28px}.stat span{color:var(--muted);font-size:13px}
-
-/* FOOTER */
-footer{margin-top:55px;border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:13px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-links{display:flex;gap:18px}
-.footer-links a:hover{color:white}
-
-/* SEARCH */
-.search{
-  width:100%;max-width:500px;margin:0 auto 25px;display:block;
-  padding:14px 17px;border-radius:12px;border:1px solid var(--line);
-  background:#0d1120;color:white;font-size:15px;outline:none;
-}
-.search:focus{border-color:#6650bd}
-.hidden{display:none!important}
-
-@media(max-width:900px){
-  .hero-grid,.feature{grid-template-columns:1fr}
-  .hero-art{min-height:300px}
-  .games-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
-  .nav-links{display:none}
-  .hero{padding-top:48px}
-  .hero h1{letter-spacing:-2px}
-  .hero p{font-size:16px}
-  .hero-art{min-height:260px}
-  .games-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .thumb{height:120px;font-size:42px}
-  .game-info{padding:12px}
-  .game-info h3{font-size:15px}
-  .feature-copy{padding:25px}
-  .feature-copy h2{font-size:30px}
-  .stats{grid-template-columns:1fr}
-  .challenge{align-items:flex-start}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:#fff}
+.hero{padding:70px 0 44px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.kicker{display:inline-flex;padding:7px 11px;border:1px solid rgba(36,214,255,.25);border-radius:999px;background:rgba(36,214,255,.07);color:#8eeaff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-3px;margin:18px 0}
+.hero p{color:var(--muted);font-size:17px;line-height:1.65;max-width:620px}
+.cta{display:inline-flex;margin-top:18px;padding:14px 20px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#3e8cff);font-weight:800;box-shadow:0 15px 35px rgba(89,78,255,.25)}
+.feature{position:relative;overflow:hidden;min-height:310px;border:1px solid rgba(124,92,255,.3);border-radius:26px;background:linear-gradient(145deg,#111a36,#10111e);padding:26px;box-shadow:0 25px 70px rgba(0,0,0,.35)}
+.feature:before{content:"";position:absolute;width:250px;height:250px;right:-80px;top:-70px;border-radius:50%;background:radial-gradient(circle,rgba(36,214,255,.32),transparent 68%)}
+.planet{position:absolute;right:45px;top:45px;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#b7f2ff,#368eff 28%,#542dba 65%,#17102e 100%);box-shadow:0 0 55px rgba(36,214,255,.3)}
+.feature-content{position:relative;z-index:2;max-width:65%}
+.feature small{color:#8eeaff;font-weight:800;letter-spacing:1px}
+.feature h2{font-size:32px;margin:12px 0 8px}
+.feature p{color:var(--muted);line-height:1.5}
+.play{display:inline-flex;margin-top:10px;padding:11px 16px;border-radius:10px;background:#fff;color:#0b0e18;font-weight:900}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:34px 0 18px}
+.section-head h2{margin:0;font-size:26px}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:#0d121f;color:#b9c3d7;border-radius:999px;padding:9px 13px;cursor:pointer;font-size:13px}
+.chip.active,.chip:hover{background:#171e31;color:#fff;border-color:rgba(124,92,255,.5)}
+.search{flex:1;min-width:220px;background:#0d121f;border:1px solid var(--line);color:#fff;border-radius:11px;padding:11px 14px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;min-width:0}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5);box-shadow:0 16px 35px rgba(0,0,0,.25)}
+.thumb{height:125px;display:flex;align-items:center;justify-content:center;font-size:46px;background:radial-gradient(circle at 50% 40%,rgba(100,90,255,.2),transparent 65%),#0b101d}
+.cardbody{padding:13px}
+.card h3{font-size:15px;margin:0 0 5px}
+.card p{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+.tag{display:inline-block;margin-top:9px;padding:4px 7px;border-radius:6px;background:#1a2030;color:#9ba8c0;font-size:10px;text-transform:uppercase;font-weight:800}
+.challenge{margin:40px 0;padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(110deg,#11162a,#0c101a);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.challenge h2{margin:0 0 6px}.challenge p{margin:0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 45px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:16px;background:#0d121e;text-align:center}
+.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}
+footer a{margin-right:16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ nav{height:60px}.navlinks{gap:12px;font-size:12px}
+ .hero{padding:44px 0 25px}.hero p{font-size:15px}h1{letter-spacing:-2px}
+ .feature{min-height:300px}.planet{width:110px;height:110px;right:18px;top:42px}.feature-content{max-width:78%}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}.thumb{height:105px;font-size:38px}
+ .challenge{display:block}.challenge .play{margin-top:15px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}
 }
 </style>
 </head>
-
 <body>
-
-<nav class="nav">
-  <div class="container nav-inner">
-    <a class="logo" href="index.html">🎮 Game<span>Rush</span></a>
-    <div class="nav-links">
-      <a href="#games">Games</a>
-      <a href="#categories">Categories</a>
-      <a href="#challenge">Challenge</a>
-      <a href="about.html">About</a>
-    </div>
-    <a class="nav-btn" href="#games">PLAY NOW</a>
-  </div>
+<nav>
+<div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<a class="logo" href="index.html">🎮 Game<span>Rush</span></a>
+<div class="navlinks"><a href="#games">Games</a><a href="#challenge">Challenge</a><a href="about.html">About</a></div>
+</div>
 </nav>
 
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="badge">⚡ ORIGINAL BROWSER ARCADE</div>
-      <h1>Play fast.<br><span class="gradient">Play different.</span></h1>
-      <p>
-        Welcome to GameRush — a growing arcade built for quick fun,
-        high scores and competitive challenges. No downloads. Just play.
-      </p>
-      <div class="hero-actions">
-        <a class="primary" href="#games">Explore Games →</a>
-        <a class="secondary" href="#challenge">Daily Challenge</a>
-      </div>
-    </div>
-
-    <div class="hero-art" aria-label="GameRush arcade artwork">
-      <div class="orb one"></div>
-      <div class="orb two"></div>
-      <div class="speed s1">GO!</div>
-      <div class="speed s2">BOOST</div>
-      <div class="speed s3">★ ★ ★</div>
-      <div class="car"><div class="wheel l"></div><div class="wheel r"></div></div>
-      <div class="hero-label">NEW ARCADE EXPERIENCE</div>
-    </div>
-  </div>
-</header>
-
 <main class="container">
-
-<section id="categories" class="section">
-  <div class="section-head">
-    <div>
-      <h2>Choose your mode</h2>
-      <p>Find the type of game you want to play.</p>
-    </div>
-  </div>
-  <div class="categories">
-    <button class="chip active" data-filter="all">All Games</button>
-    <button class="chip" data-filter="arcade">Arcade</button>
-    <button class="chip" data-filter="racing">Racing</button>
-    <button class="chip" data-filter="puzzle">Puzzle</button>
-    <button class="chip" data-filter="classic">Classic</button>
-  </div>
+<section class="hero">
+<div>
+<span class="kicker">100% Browser Gaming</span>
+<h1>Play fast.<br>Play different.</h1>
+<p>Discover quick, addictive games built for mobile and desktop. No downloads, no complicated setup — just open a game and play.</p>
+<a class="cta" href="#games">Explore Games →</a>
+</div>
+<div class="feature">
+<div class="planet"></div>
+<div class="feature-content">
+<small>⭐ FLAGSHIP GAME</small>
+<h2>🚀 Space Survivor</h2>
+<p>Survive enemy waves, collect coins, upgrade your score and defeat powerful bosses.</p>
+<a class="play" href="space-survivor.html">Play Now</a>
+</div>
+</div>
 </section>
 
-<section class="section">
-  <div class="feature">
-    <div class="feature-copy">
-      <div class="mini">🔥 FEATURED THIS WEEK</div>
-      <h2>Traffic Racer 2</h2>
-      <p>
-        Dodge traffic, collect coins, survive longer and beat your personal best.
-        This is the first game in the new GameRush arcade lineup.
-      </p>
-      <a class="primary" href="traffic-racer-2.html">Play Featured Game →</a>
-    </div>
-    <div class="feature-art">
-      <div class="road"></div>
-      <div class="mini-car"></div>
-    </div>
-  </div>
+<section id="games">
+<div class="section-head">
+<div><h2>All Games</h2><p>Choose a game and start playing instantly.</p></div>
+</div>
+<div class="tools">
+<input class="search" id="search" type="search" placeholder="Search games...">
+<button class="chip active" data-cat="all">All Games</button>
+<button class="chip" data-cat="arcade">Arcade</button>
+<button class="chip" data-cat="racing">Racing</button>
+<button class="chip" data-cat="puzzle">Puzzle</button>
+<button class="chip" data-cat="classic">Classic</button>
+</div>
+
+<div class="grid" id="grid">
+<a class="card" data-cat="arcade" data-name="Space Survivor" href="space-survivor.html"><div class="thumb">🚀</div><div class="cardbody"><h3>Space Survivor</h3><p>Survive waves, collect coins and defeat bosses.</p><span class="tag">Arcade</span></div></a>
+<a class="card" data-cat="racing" data-name="Traffic Racer 2" href="traffic-racer-2.html"><div class="thumb">🏎️</div><div class="cardbody"><h3>Traffic Racer 2</h3><p>Dodge traffic, collect coins and survive longer.</p><span class="tag">Racing</span></div></a>
+<a class="card" data-cat="arcade" data-name="Coin Catcher" href="coin-catcher.html"><div class="thumb">🪙</div><div class="cardbody"><h3>Coin Catcher</h3><p>Catch coins, avoid bombs and chase your best score.</p><span class="tag">Arcade</span></div></a>
+<a class="card" data-cat="puzzle" data-name="Block Puzzle" href="block-puzzle.html"><div class="thumb">🧩</div><div class="cardbody"><h3>Block Puzzle</h3><p>Place blocks, clear lines and build a high score.</p><span class="tag">Puzzle</span></div></a>
+<a class="card" data-cat="classic" data-name="Snake" href="snake.html"><div class="thumb">🐍</div><div class="cardbody"><h3>Snake</h3><p>Grow your snake and avoid hitting the walls.</p><span class="tag">Classic</span></div></a>
+<a class="card" data-cat="classic" data-name="Breakout" href="breakout.html"><div class="thumb">🧱</div><div class="cardbody"><h3>Breakout</h3><p>Break every brick and keep the ball alive.</p><span class="tag">Classic</span></div></a>
+<a class="card" data-cat="puzzle" data-name="Memory Match" href="memory-match.html"><div class="thumb">🧠</div><div class="cardbody"><h3>Memory Match</h3><p>Match the cards and test your memory.</p><span class="tag">Puzzle</span></div></a>
+<a class="card" data-cat="classic" data-name="Number Guess" href="number-guess.html"><div class="thumb">🔢</div><div class="cardbody"><h3>Number Guess</h3><p>Find the secret number in as few tries as possible.</p><span class="tag">Classic</span></div></a>
+<a class="card" data-cat="arcade" data-name="Tap Speed" href="tap-speed.html"><div class="thumb">⚡</div><div class="cardbody"><h3>Tap Speed</h3><p>Tap fast and beat your personal reaction score.</p><span class="tag">Arcade</span></div></a>
+</div>
 </section>
 
-<section id="games" class="section">
-  <div class="section-head">
-    <div>
-      <h2>🎮 GameRush Arcade</h2>
-      <p>Quick games. Simple controls. High-score hunting.</p>
-    </div>
-  </div>
-
-  <input id="search" class="search" type="search" placeholder="🔎 Search a game...">
-
-  <div class="games-grid" id="gameGrid">
-
-    <a class="game-card" data-category="arcade" href="traffic-racer-2.html">
-      <div class="thumb t1">🏎️</div>
-      <div class="game-info">
-        <h3>Traffic Racer 2</h3>
-        <p>Dodge traffic, collect coins and survive.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="arcade" href="coin-catcher.html">
-      <div class="thumb t2">🪙</div>
-      <div class="game-info">
-        <h3>Coin Catcher</h3>
-        <p>Catch coins. Avoid bombs.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="puzzle" href="block-puzzle.html">
-      <div class="thumb t3">🧩</div>
-      <div class="game-info">
-        <h3>Block Puzzle</h3>
-        <p>Clear lines and score big.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="classic" href="snake.html">
-      <div class="thumb t4">🐍</div>
-      <div class="game-info">
-        <h3>Snake</h3>
-        <p>Grow your snake and survive.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="classic" href="breakout.html">
-      <div class="thumb t1">🧱</div>
-      <div class="game-info">
-        <h3>Breakout</h3>
-        <p>Break blocks and chase a high score.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="classic" href="memory-match.html">
-      <div class="thumb t2">🧠</div>
-      <div class="game-info">
-        <h3>Memory Match</h3>
-        <p>Find every matching pair.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="puzzle" href="number-guess.html">
-      <div class="thumb t3">🔢</div>
-      <div class="game-info">
-        <h3>Number Guess</h3>
-        <p>Can you find the secret number?</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-    <a class="game-card" data-category="arcade" href="tap-speed.html">
-      <div class="thumb t4">⚡</div>
-      <div class="game-info">
-        <h3>Tap Speed</h3>
-        <p>Test your reaction speed.</p>
-        <span class="play">PLAY NOW →</span>
-      </div>
-    </a>
-
-  </div>
+<section class="challenge" id="challenge">
+<div><h2>🏆 Daily Challenge</h2><p>Pick any game, beat your personal best and come back tomorrow for another challenge.</p></div>
+<a class="play" href="space-survivor.html">Challenge Yourself</a>
 </section>
 
-<section id="challenge" class="section">
-  <div class="challenge">
-    <div>
-      <h3>🏆 Daily Challenge</h3>
-      <p>New challenges, better scores and more competitive games are coming to GameRush.</p>
-    </div>
-    <div class="challenge-badge">⚡</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <div>
-      <h2>GameRush is just getting started</h2>
-      <p>We are building an original arcade experience one game at a time.</p>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><strong>8</strong><span>Games available</span></div>
-    <div class="stat"><strong>100%</strong><span>Browser based</span></div>
-    <div class="stat"><strong>∞</strong><span>High scores to chase</span></div>
-  </div>
-</section>
-
+<div class="stats">
+<div class="stat"><b>9</b><span>Games Available</span></div>
+<div class="stat"><b>📱</b><span>Mobile Friendly</span></div>
+<div class="stat"><b>⚡</b><span>No Download</span></div>
+</div>
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <div>© 2026 GameRush. Play. Compete. Repeat.</div>
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-    </div>
-  </div>
+<div class="container">
+<div style="margin-bottom:12px"><a href="about.html">About</a><a href="privacy.html">Privacy</a></div>
+© 2026 GameRush. Free browser games.
+</div>
 </footer>
 
 <script>
-const cards = [...document.querySelectorAll('.game-card')];
-const chips = [...document.querySelectorAll('.chip')];
-const search = document.getElementById('search');
-
-function filterGames(){
-  const active = document.querySelector('.chip.active').dataset.filter;
-  const term = search.value.toLowerCase().trim();
-
-  cards.forEach(card=>{
-    const matchesCategory = active === 'all' || card.dataset.category === active;
-    const matchesSearch = card.innerText.toLowerCase().includes(term);
-    card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
-  });
+const cards=[...document.querySelectorAll('.card')], chips=[...document.querySelectorAll('.chip')], search=document.getElementById('search');
+let cat='all';
+function filter(){
+ const q=search.value.trim().toLowerCase();
+ let shown=0;
+ cards.forEach(card=>{
+  const okCat=cat==='all'||card.dataset.cat===cat;
+  const okSearch=card.dataset.name.toLowerCase().includes(q);
+  card.style.display=okCat&&okSearch?'block':'none';
+  if(okCat&&okSearch)shown++;
+ });
+ let empty=document.getElementById('empty');
+ if(!shown){
+  if(!empty){empty=document.createElement('div');empty.id='empty';empty.className='empty';empty.textContent='No games found. Try another search.';document.getElementById('grid').appendChild(empty)}
+ }else if(empty)empty.remove();
 }
-
-chips.forEach(chip=>{
-  chip.addEventListener('click',()=>{
-    chips.forEach(c=>c.classList.remove('active'));
-    chip.classList.add('active');
-    filterGames();
-  });
-});
-
-search.addEventListener('input',filterGames);
+chips.forEach(chip=>chip.addEventListener('click',()=>{
+ chips.forEach(c=>c.classList.remove('active'));chip.classList.add('active');cat=chip.dataset.cat;filter();
+}));
+search.addEventListener('input',filter);
 </script>
-
 </body>
 </html>
