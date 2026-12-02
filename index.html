@@ -2,382 +2,612 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
 <title>GameRush - Free Online Games</title>
 
-<meta name="description" content="GameRush is a free online gaming website with addictive browser games including Block Drop, 2048 Rush, Zombie Escape, Space Survivor, Traffic Racer and more. Play instantly on mobile or desktop.">
+<meta name="description"
+content="Play free online browser games at GameRush. Enjoy action, arcade, puzzle, racing, strategy and addictive games instantly on mobile or desktop.">
 
-<meta name="keywords" content="free online games, browser games, mobile games, Block Drop, 2048 game, zombie escape, space survivor, traffic racer, GameRush">
+<meta name="keywords"
+content="free online games, browser games, arcade games, puzzle games, racing games, mobile games, GameRush">
 
-<meta name="robots" content="index, follow">
-
-<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/">
-
-<meta property="og:title" content="GameRush - Free Online Games">
-<meta property="og:description" content="Play free browser games instantly on GameRush.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://agupta732-cyber.github.io/gamerush/">
+<meta name="theme-color" content="#070b18">
 
 <style>
 
 *{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
 html{
-  scroll-behavior:smooth;
+scroll-behavior:smooth;
 }
 
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(circle at 10% 0%,rgba(124,58,237,.20),transparent 30%),
-    radial-gradient(circle at 90% 20%,rgba(6,182,212,.14),transparent 28%),
-    #070b14;
-  color:#fff;
-  min-height:100vh;
+font-family:
+Inter,
+Arial,
+Helvetica,
+sans-serif;
+
+background:
+radial-gradient(circle at 50% -10%,#263d83 0%,#10172d 35%,#060914 75%);
+
+color:#fff;
+min-height:100vh;
 }
 
 /* HEADER */
 
 header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  backdrop-filter:blur(15px);
-  background:rgba(7,11,20,.82);
-  border-bottom:1px solid rgba(255,255,255,.08);
+position:sticky;
+top:0;
+z-index:100;
+
+background:rgba(7,10,22,.88);
+
+backdrop-filter:blur(16px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
 }
 
 .nav{
-  max-width:1200px;
-  margin:auto;
-  padding:16px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+max-width:1200px;
+margin:auto;
+
+height:70px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 20px;
 }
 
 .logo{
-  text-decoration:none;
-  color:#fff;
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:-1px;
+font-size:26px;
+font-weight:1000;
+
+letter-spacing:-1.2px;
+
+background:
+linear-gradient(90deg,#ffffff,#7dd3fc);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
 }
 
-.logo span{
-  color:#8b5cf6;
+.nav-links{
+display:flex;
+gap:22px;
 }
 
-.nav-right{
-  display:flex;
-  gap:10px;
+.nav-links a{
+color:#c9d2ee;
+text-decoration:none;
+font-size:14px;
+font-weight:700;
 }
 
-.nav-btn{
-  text-decoration:none;
-  color:#cbd5e1;
-  padding:9px 13px;
-  border-radius:10px;
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.08);
-  font-size:13px;
+.nav-links a:hover{
+color:#fff;
 }
 
 /* HERO */
 
 .hero{
-  max-width:1200px;
-  margin:auto;
-  padding:70px 20px 45px;
-  text-align:center;
+max-width:1200px;
+margin:auto;
+
+padding:65px 20px 35px;
+
+text-align:center;
 }
 
 .badge{
-  display:inline-block;
-  padding:7px 13px;
-  border-radius:30px;
-  background:rgba(139,92,246,.12);
-  border:1px solid rgba(139,92,246,.25);
-  color:#c4b5fd;
-  font-size:12px;
-  font-weight:bold;
-  margin-bottom:18px;
+display:inline-flex;
+align-items:center;
+gap:7px;
+
+padding:8px 14px;
+
+border-radius:30px;
+
+background:rgba(125,211,252,.1);
+
+border:1px solid rgba(125,211,252,.2);
+
+color:#9ddfff;
+
+font-size:12px;
+font-weight:800;
+
+margin-bottom:18px;
 }
 
 .hero h1{
-  font-size:clamp(42px,8vw,78px);
-  line-height:.95;
-  font-weight:950;
-  letter-spacing:-4px;
-  background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
+font-size:clamp(42px,8vw,76px);
 
-.hero h2{
-  margin-top:15px;
-  font-size:clamp(20px,4vw,32px);
-  color:#e2e8f0;
+line-height:.95;
+
+letter-spacing:-4px;
+
+margin-bottom:18px;
+
+background:
+linear-gradient(
+135deg,
+#fff 15%,
+#8bdcff 50%,
+#a78bfa 85%
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
 }
 
 .hero p{
-  max-width:650px;
-  margin:18px auto 0;
-  color:#94a3b8;
-  line-height:1.7;
-  font-size:15px;
-}
+max-width:650px;
 
-.hero-btn{
-  display:inline-block;
-  margin-top:25px;
-  padding:14px 25px;
-  border-radius:14px;
-  text-decoration:none;
-  color:#fff;
-  font-weight:900;
-  background:linear-gradient(135deg,#7c3aed,#4f46e5);
-  box-shadow:0 10px 30px rgba(79,70,229,.3);
+margin:auto;
+
+font-size:17px;
+
+line-height:1.6;
+
+color:#aeb9d5;
 }
 
 /* STATS */
 
 .stats{
-  max-width:1000px;
-  margin:0 auto 45px;
-  padding:0 20px;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
+max-width:900px;
+
+margin:35px auto 0;
+
+display:grid;
+
+grid-template-columns:
+repeat(4,1fr);
+
+gap:12px;
 }
 
 .stat{
-  padding:18px 10px;
-  text-align:center;
-  border-radius:16px;
-  background:rgba(255,255,255,.045);
-  border:1px solid rgba(255,255,255,.08);
+padding:17px 10px;
+
+border-radius:17px;
+
+background:rgba(255,255,255,.055);
+
+border:1px solid rgba(255,255,255,.08);
 }
 
 .stat strong{
-  display:block;
-  font-size:25px;
-  margin-bottom:5px;
+display:block;
+
+font-size:22px;
+
+margin-bottom:4px;
 }
 
 .stat span{
-  color:#64748b;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.7px;
+font-size:11px;
+
+color:#8996b8;
+
+text-transform:uppercase;
+
+letter-spacing:1px;
 }
 
-/* GAMES */
+/* GAMES SECTION */
 
 .games-section{
-  max-width:1200px;
-  margin:auto;
-  padding:0 20px 70px;
+max-width:1200px;
+
+margin:auto;
+
+padding:35px 20px 70px;
 }
 
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
-  gap:15px;
+.topbar{
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:15px;
+
+margin-bottom:20px;
 }
 
-.section-head h2{
-  font-size:28px;
+.section-title{
+font-size:28px;
+
+font-weight:900;
+
+letter-spacing:-1px;
 }
 
-.section-head p{
-  color:#64748b;
-  font-size:13px;
+.section-sub{
+font-size:13px;
+
+color:#8996b8;
+
+margin-top:4px;
 }
+
+/* SEARCH */
 
 .search{
-  width:100%;
-  max-width:400px;
-  margin-bottom:22px;
+width:280px;
+
+padding:13px 17px;
+
+border-radius:14px;
+
+border:1px solid rgba(255,255,255,.1);
+
+background:rgba(255,255,255,.06);
+
+color:white;
+
+outline:none;
+
+font-size:14px;
 }
 
-.search input{
-  width:100%;
-  padding:14px 16px;
-  border-radius:13px;
-  border:1px solid rgba(255,255,255,.1);
-  outline:none;
-  color:#fff;
-  background:rgba(255,255,255,.05);
-  font-size:14px;
+.search::placeholder{
+color:#7885a6;
 }
 
-.search input::placeholder{
-  color:#64748b;
+.search:focus{
+border-color:#60a5fa;
 }
 
-.game-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+/* FILTER */
+
+.filters{
+display:flex;
+
+gap:8px;
+
+overflow-x:auto;
+
+padding-bottom:17px;
+
+margin-bottom:8px;
+
+scrollbar-width:none;
 }
 
-/* GAME CARD */
-
-.game-card{
-  position:relative;
-  overflow:hidden;
-  min-height:235px;
-  padding:22px;
-  border-radius:20px;
-  text-decoration:none;
-  color:#fff;
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
-  border:1px solid rgba(255,255,255,.09);
-  transition:.25s ease;
+.filters::-webkit-scrollbar{
+display:none;
 }
 
-.game-card:hover{
-  transform:translateY(-7px);
-  border-color:rgba(139,92,246,.45);
-  box-shadow:0 18px 45px rgba(0,0,0,.28);
+.filter{
+border:1px solid rgba(255,255,255,.1);
+
+background:rgba(255,255,255,.05);
+
+color:#aeb9d5;
+
+padding:9px 15px;
+
+border-radius:30px;
+
+font-size:12px;
+
+font-weight:800;
+
+white-space:nowrap;
+
+cursor:pointer;
 }
 
-.game-card.featured{
-  border-color:rgba(139,92,246,.35);
-  background:
-    radial-gradient(circle at 90% 10%,rgba(139,92,246,.18),transparent 35%),
-    linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+.filter.active{
+background:#fff;
+
+color:#101525;
+
+border-color:#fff;
 }
 
-.game-number{
-  position:absolute;
-  right:15px;
-  top:13px;
-  color:#475569;
-  font-size:11px;
-  font-weight:bold;
+/* GAME GRID */
+
+.grid{
+display:grid;
+
+grid-template-columns:
+repeat(4,1fr);
+
+gap:15px;
 }
 
-.game-icon{
-  width:62px;
-  height:62px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:17px;
-  background:rgba(255,255,255,.07);
-  font-size:32px;
-  margin-bottom:17px;
+.card{
+position:relative;
+
+min-height:210px;
+
+padding:20px;
+
+border-radius:22px;
+
+overflow:hidden;
+
+text-decoration:none;
+
+color:white;
+
+background:
+linear-gradient(
+145deg,
+rgba(30,42,76,.95),
+rgba(11,16,32,.98)
+);
+
+border:1px solid rgba(255,255,255,.09);
+
+transition:
+transform .2s,
+border-color .2s,
+box-shadow .2s;
 }
 
-.game-card h3{
-  font-size:20px;
-  margin-bottom:7px;
+.card:hover{
+transform:translateY(-6px);
+
+border-color:rgba(125,211,252,.45);
+
+box-shadow:
+0 18px 45px rgba(0,0,0,.35);
 }
 
-.game-card p{
-  color:#94a3b8;
-  font-size:13px;
-  line-height:1.5;
-  min-height:39px;
+.card:active{
+transform:scale(.98);
+}
+
+.card::after{
+content:"";
+
+position:absolute;
+
+width:130px;
+height:130px;
+
+right:-35px;
+bottom:-40px;
+
+border-radius:50%;
+
+background:rgba(96,165,250,.08);
+
+filter:blur(3px);
+}
+
+.card-icon{
+font-size:45px;
+
+margin-bottom:17px;
+
+display:block;
+}
+
+.card h3{
+font-size:19px;
+
+font-weight:900;
+
+margin-bottom:7px;
+}
+
+.card p{
+font-size:12px;
+
+line-height:1.5;
+
+color:#929fc0;
+
+min-height:36px;
 }
 
 .play{
-  display:inline-block;
-  margin-top:17px;
-  color:#a78bfa;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.5px;
+display:inline-flex;
+
+margin-top:15px;
+
+padding:8px 12px;
+
+border-radius:10px;
+
+background:rgba(255,255,255,.08);
+
+font-size:11px;
+
+font-weight:900;
+}
+
+.tag{
+position:absolute;
+
+top:14px;
+right:14px;
+
+font-size:9px;
+
+font-weight:900;
+
+padding:5px 8px;
+
+border-radius:8px;
+
+background:rgba(255,255,255,.08);
+
+color:#aeb9d5;
+}
+
+.no-results{
+display:none;
+
+text-align:center;
+
+padding:50px 20px;
+
+color:#8f9cbb;
+}
+
+/* ABOUT */
+
+.about{
+max-width:850px;
+
+margin:10px auto 0;
+
+padding:30px 20px 80px;
+
+text-align:center;
+}
+
+.about h2{
+font-size:28px;
+
+margin-bottom:12px;
+}
+
+.about p{
+color:#929fc0;
+
+font-size:14px;
+
+line-height:1.8;
 }
 
 /* FOOTER */
 
 footer{
-  border-top:1px solid rgba(255,255,255,.07);
-  padding:30px 20px;
-  text-align:center;
-  color:#64748b;
-  font-size:12px;
+border-top:1px solid rgba(255,255,255,.08);
+
+padding:30px 20px;
+
+text-align:center;
+
+color:#697696;
+
+font-size:12px;
 }
 
-.footer-links{
-  margin-bottom:12px;
-}
-
-.footer-links a{
-  color:#94a3b8;
-  text-decoration:none;
-  margin:0 8px;
+footer strong{
+color:#aeb9d5;
 }
 
 /* MOBILE */
 
-@media(max-width:900px){
+@media(max-width:1000px){
 
-  .game-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
+.grid{
+grid-template-columns:
+repeat(3,1fr);
+}
 
 }
 
-@media(max-width:600px){
+@media(max-width:720px){
 
-  .nav{
-    padding:13px 14px;
-  }
+.nav{
+height:62px;
+}
 
-  .logo{
-    font-size:23px;
-  }
+.nav-links{
+display:none;
+}
 
-  .nav-btn{
-    font-size:11px;
-    padding:8px 10px;
-  }
+.hero{
+padding-top:48px;
+}
 
-  .hero{
-    padding:55px 16px 35px;
-  }
+.hero h1{
+letter-spacing:-2.5px;
+}
 
-  .hero h1{
-    letter-spacing:-2px;
-  }
+.stats{
+grid-template-columns:
+repeat(2,1fr);
+}
 
-  .stats{
-    grid-template-columns:repeat(2,1fr);
-    padding:0 14px;
-  }
+.topbar{
+flex-direction:column;
+align-items:stretch;
+}
 
-  .games-section{
-    padding:0 14px 55px;
-  }
+.search{
+width:100%;
+}
 
-  .section-head{
-    display:block;
-  }
+.grid{
+grid-template-columns:
+repeat(2,1fr);
+}
 
-  .section-head p{
-    margin-top:5px;
-  }
+}
 
-  .game-grid{
-    grid-template-columns:1fr;
-  }
+@media(max-width:480px){
 
-  .game-card{
-    min-height:210px;
-  }
+.hero{
+padding-left:15px;
+padding-right:15px;
+}
+
+.hero h1{
+font-size:43px;
+}
+
+.hero p{
+font-size:14px;
+}
+
+.games-section{
+padding-left:12px;
+padding-right:12px;
+}
+
+.grid{
+grid-template-columns:1fr 1fr;
+
+gap:10px;
+}
+
+.card{
+min-height:190px;
+
+padding:15px;
+
+border-radius:17px;
+}
+
+.card-icon{
+font-size:36px;
+
+margin-bottom:12px;
+}
+
+.card h3{
+font-size:16px;
+}
+
+.card p{
+font-size:11px;
+}
+
+.play{
+margin-top:11px;
+}
 
 }
 
@@ -388,454 +618,658 @@ footer{
 
 <header>
 
-  <div class="nav">
+<div class="nav">
 
-    <a href="index.html" class="logo">
-      Game<span>Rush</span>
-    </a>
+<div class="logo">
+🎮 GameRush
+</div>
 
-    <div class="nav-right">
-      <a href="#games" class="nav-btn">Games</a>
-      <a href="#about" class="nav-btn">About</a>
-    </div>
+<div class="nav-links">
 
-  </div>
+<a href="#games">Games</a>
+<a href="#about">About</a>
+
+</div>
+
+</div>
 
 </header>
 
 
-<main>
-
 <section class="hero">
 
-  <div class="badge">🎮 100% FREE BROWSER GAMES</div>
+<div class="badge">
+⚡ FREE • NO DOWNLOAD • PLAY INSTANTLY
+</div>
 
-  <h1>GameRush</h1>
+<h1>
+Play.<br>
+Compete.<br>
+Rush Again.
+</h1>
 
-  <h2>Play. Compete. Rush Again.</h2>
+<p>
+Fast, fun and addictive browser games.
+Play GameRush instantly on your phone,
+tablet or computer.
+</p>
 
-  <p>
-    Discover fast, addictive and completely free browser games.
-    No downloads. No installation. Just choose a game and start playing.
-  </p>
+<div class="stats">
 
-  <a href="#games" class="hero-btn">
-    PLAY GAMES →
-  </a>
+<div class="stat">
+<strong>20</strong>
+<span>Games</span>
+</div>
 
-</section>
+<div class="stat">
+<strong>100%</strong>
+<span>Free</span>
+</div>
 
+<div class="stat">
+<strong>📱</strong>
+<span>Mobile Ready</span>
+</div>
 
-<section class="stats">
+<div class="stat">
+<strong>∞</strong>
+<span>Replay</span>
+</div>
 
-  <div class="stat">
-    <strong>15</strong>
-    <span>Games</span>
-  </div>
-
-  <div class="stat">
-    <strong>100%</strong>
-    <span>Free</span>
-  </div>
-
-  <div class="stat">
-    <strong>📱</strong>
-    <span>Mobile Ready</span>
-  </div>
-
-  <div class="stat">
-    <strong>∞</strong>
-    <span>Replay</span>
-  </div>
+</div>
 
 </section>
 
 
 <section class="games-section" id="games">
 
-  <div class="section-head">
+<div class="topbar">
 
-    <div>
-      <h2>🔥 All Games</h2>
-      <p>Pick your challenge and start playing.</p>
-    </div>
+<div>
+<div class="section-title">
+🔥 All Games
+</div>
 
-  </div>
+<div class="section-sub">
+Choose a game and start playing instantly.
+</div>
+</div>
 
-  <div class="search">
+<input
+type="search"
+id="search"
+class="search"
+placeholder="🔎 Search games..."
+autocomplete="off"
+>
 
-    <input
-      type="search"
-      id="search"
-      placeholder="🔎 Search games..."
-      autocomplete="off"
-    >
+</div>
 
-  </div>
 
+<div class="filters">
 
-  <div class="game-grid" id="gameGrid">
+<button class="filter active"
+data-category="all">
+All
+</button>
 
+<button class="filter"
+data-category="action">
+Action
+</button>
 
-    <!-- 1 -->
+<button class="filter"
+data-category="arcade">
+Arcade
+</button>
 
-    <a href="zombie-escape.html" class="game-card featured">
+<button class="filter"
+data-category="puzzle">
+Puzzle
+</button>
 
-      <span class="game-number">#01</span>
+<button class="filter"
+data-category="racing">
+Racing
+</button>
 
-      <div class="game-icon">🧟</div>
+<button class="filter"
+data-category="casual">
+Casual
+</button>
 
-      <h3>Zombie Escape</h3>
+</div>
 
-      <p>
-        Survive the zombie invasion, collect coins and stay alive.
-      </p>
 
-      <span class="play">PLAY NOW →</span>
+<div class="grid" id="gameGrid">
 
-    </a>
 
+<!-- 1 -->
 
-    <!-- 2 -->
+<a class="card"
+href="zombie-escape.html"
+data-category="action arcade"
+data-name="zombie escape">
 
-    <a href="2048-rush.html" class="game-card featured">
+<span class="tag">ACTION</span>
 
-      <span class="game-number">#02</span>
+<span class="card-icon">🧟</span>
 
-      <div class="game-icon">🔢</div>
+<h3>Zombie Escape</h3>
 
-      <h3>2048 Rush</h3>
+<p>Survive the zombie horde, collect coins and stay alive.</p>
 
-      <p>
-        Slide, combine matching tiles and reach the legendary 2048.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 2 -->
 
-    <!-- 3 -->
+<a class="card"
+href="2048-rush.html"
+data-category="puzzle casual"
+data-name="2048 rush">
 
-    <a href="block-drop.html" class="game-card featured">
+<span class="tag">PUZZLE</span>
 
-      <span class="game-number">#03</span>
+<span class="card-icon">🔢</span>
 
-      <div class="game-icon">🧱</div>
+<h3>2048 Rush</h3>
 
-      <h3>Block Drop</h3>
+<p>Merge numbers, build bigger tiles and chase your best score.</p>
 
-      <p>
-        Drop, stack and clear lines while chasing your highest score.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 3 -->
 
-    <!-- 4 -->
+<a class="card"
+href="block-drop.html"
+data-category="puzzle arcade"
+data-name="block drop">
 
-    <a href="stack-master.html" class="game-card">
+<span class="tag">PUZZLE</span>
 
-      <span class="game-number">#04</span>
+<span class="card-icon">🧱</span>
 
-      <div class="game-icon">🏗️</div>
+<h3>Block Drop</h3>
 
-      <h3>Stack Master</h3>
+<p>Drop blocks, clear lines and survive as the speed increases.</p>
 
-      <p>
-        Stack moving blocks perfectly and build the highest tower.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 4 -->
 
-    <!-- 5 -->
+<a class="card"
+href="stack-master.html"
+data-category="arcade casual"
+data-name="stack master">
 
-    <a href="knife-dodge.html" class="game-card">
+<span class="tag">ARCADE</span>
 
-      <span class="game-number">#05</span>
+<span class="card-icon">🏗️</span>
 
-      <div class="game-icon">⚔️</div>
+<h3>Stack Master</h3>
 
-      <h3>Knife Dodge</h3>
+<p>Stack moving blocks perfectly and build the tallest tower.</p>
 
-      <p>
-        Dodge falling knives, collect coins and survive as long as possible.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 5 -->
 
-    <!-- 6 -->
+<a class="card"
+href="knife-dodge.html"
+data-category="action arcade"
+data-name="knife dodge">
 
-    <a href="color-rush.html" class="game-card">
+<span class="tag">ACTION</span>
 
-      <span class="game-number">#06</span>
+<span class="card-icon">🔪</span>
 
-      <div class="game-icon">🎨</div>
+<h3>Knife Dodge</h3>
 
-      <h3>Color Rush</h3>
+<p>Dodge falling knives, grab coins and survive the chaos.</p>
 
-      <p>
-        Test your reaction speed in this fast-paced color challenge.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 6 -->
 
-    <!-- 7 -->
+<a class="card"
+href="color-rush.html"
+data-category="arcade casual"
+data-name="color rush">
 
-    <a href="space-survivor.html" class="game-card">
+<span class="tag">FAST</span>
 
-      <span class="game-number">#07</span>
+<span class="card-icon">🎨</span>
 
-      <div class="game-icon">🚀</div>
+<h3>Color Rush</h3>
 
-      <h3>Space Survivor</h3>
+<p>React fast, hit the correct targets and build your combo.</p>
 
-      <p>
-        Fight enemy waves, defeat bosses and survive deep space.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 7 -->
 
-    <!-- 8 -->
+<a class="card"
+href="space-survivor.html"
+data-category="action arcade"
+data-name="space survivor">
 
-    <a href="traffic-racer-2.html" class="game-card">
+<span class="tag">ACTION</span>
 
-      <span class="game-number">#08</span>
+<span class="card-icon">🚀</span>
 
-      <div class="game-icon">🏎️</div>
+<h3>Space Survivor</h3>
 
-      <h3>Traffic Racer</h3>
+<p>Fight enemy waves, collect coins and defeat bosses.</p>
 
-      <p>
-        Race through traffic, collect coins and beat your best score.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 8 -->
 
-    <!-- 9 -->
+<a class="card"
+href="traffic-racer-2.html"
+data-category="racing action"
+data-name="traffic racer">
 
-    <a href="tap-speed-2.html" class="game-card">
+<span class="tag">RACING</span>
 
-      <span class="game-number">#09</span>
+<span class="card-icon">🏎️</span>
 
-      <div class="game-icon">⚡</div>
+<h3>Traffic Racer</h3>
 
-      <h3>Tap Speed</h3>
+<p>Race through traffic, collect coins and beat your record.</p>
 
-      <p>
-        How fast can you tap? Beat the clock and set a new record.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 9 -->
 
-    <!-- 10 -->
+<a class="card"
+href="tap-speed-2.html"
+data-category="arcade casual"
+data-name="tap speed">
 
-    <a href="snake-2.html" class="game-card">
+<span class="tag">FAST</span>
 
-      <span class="game-number">#10</span>
+<span class="card-icon">👆</span>
 
-      <div class="game-icon">🐍</div>
+<h3>Tap Speed</h3>
 
-      <h3>Snake</h3>
+<p>How fast can you tap? Beat the clock and destroy your record.</p>
 
-      <p>
-        Eat, grow and survive while chasing your highest score.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 10 -->
 
-    <!-- 11 -->
+<a class="card"
+href="snake-2.html"
+data-category="arcade casual"
+data-name="snake">
 
-    <a href="breakout-2.html" class="game-card">
+<span class="tag">CLASSIC</span>
 
-      <span class="game-number">#11</span>
+<span class="card-icon">🐍</span>
 
-      <div class="game-icon">🟣</div>
+<h3>Snake</h3>
 
-      <h3>Breakout</h3>
+<p>Eat, grow and survive without hitting the wall.</p>
 
-      <p>
-        Smash colorful blocks, survive multiple levels and score big.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 11 -->
 
-    <!-- 12 -->
+<a class="card"
+href="breakout-2.html"
+data-category="arcade"
+data-name="breakout">
 
-    <a href="memory-match-2.html" class="game-card">
+<span class="tag">CLASSIC</span>
 
-      <span class="game-number">#12</span>
+<span class="card-icon">🧱</span>
 
-      <div class="game-icon">🧠</div>
+<h3>Breakout</h3>
 
-      <h3>Memory Match</h3>
+<p>Destroy every block, survive the levels and chase a high score.</p>
 
-      <p>
-        Match every pair and test how sharp your memory really is.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 12 -->
 
-    <!-- 13 -->
+<a class="card"
+href="memory-match-2.html"
+data-category="puzzle casual"
+data-name="memory match">
 
-    <a href="number-guess-2.html" class="game-card">
+<span class="tag">BRAIN</span>
 
-      <span class="game-number">#13</span>
+<span class="card-icon">🧠</span>
 
-      <div class="game-icon">🎯</div>
+<h3>Memory Match</h3>
 
-      <h3>Number Guess</h3>
+<p>Flip cards, remember positions and match every pair.</p>
 
-      <p>
-        Guess the hidden number using clues and as few attempts as possible.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 13 -->
 
-    <!-- 14 -->
+<a class="card"
+href="number-guess-2.html"
+data-category="puzzle casual"
+data-name="number guess">
 
-    <a href="coin-catcher-2.html" class="game-card">
+<span class="tag">BRAIN</span>
 
-      <span class="game-number">#14</span>
+<span class="card-icon">🎯</span>
 
-      <div class="game-icon">🪙</div>
+<h3>Number Guess</h3>
 
-      <h3>Coin Catcher</h3>
+<p>Use clues and logic to find the hidden number.</p>
 
-      <p>
-        Catch coins, avoid bombs and chase your highest score.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 14 -->
 
-    <!-- 15 -->
+<a class="card"
+href="coin-catcher-2.html"
+data-category="arcade action"
+data-name="coin catcher">
 
-    <a href="block-puzzle-2.html" class="game-card">
+<span class="tag">ARCADE</span>
 
-      <span class="game-number">#15</span>
+<span class="card-icon">🪙</span>
 
-      <div class="game-icon">🧩</div>
+<h3>Coin Catcher</h3>
 
-      <h3>Block Puzzle</h3>
+<p>Catch coins, avoid bombs and survive as long as possible.</p>
 
-      <p>
-        Place blocks strategically, clear lines and keep the board alive.
-      </p>
+<span class="play">▶ PLAY NOW</span>
 
-      <span class="play">PLAY NOW →</span>
+</a>
 
-    </a>
 
+<!-- 15 -->
 
-  </div>
+<a class="card"
+href="block-puzzle-2.html"
+data-category="puzzle casual"
+data-name="block puzzle">
+
+<span class="tag">PUZZLE</span>
+
+<span class="card-icon">🟦</span>
+
+<h3>Block Puzzle</h3>
+
+<p>Place blocks strategically and clear rows and columns.</p>
+
+<span class="play">▶ PLAY NOW</span>
+
+</a>
+
+
+<!-- 16 -->
+
+<a class="card"
+href="mines-rush.html"
+data-category="puzzle"
+data-name="mines rush minesweeper">
+
+<span class="tag">BRAIN</span>
+
+<span class="card-icon">💣</span>
+
+<h3>Mines Rush</h3>
+
+<p>Find the safe tiles, mark mines and clear the board.</p>
+
+<span class="play">▶ PLAY NOW</span>
+
+</a>
+
+
+<!-- 17 -->
+
+<a class="card"
+href="arrow-escape.html"
+data-category="arcade action"
+data-name="arrow escape">
+
+<span class="tag">NEW</span>
+
+<span class="card-icon">🏹</span>
+
+<h3>Arrow Escape</h3>
+
+<p>Dodge incoming arrows and survive for the highest score.</p>
+
+<span class="play">▶ PLAY NOW</span>
+
+</a>
+
+
+<!-- 18 -->
+
+<a class="card"
+href="flappy-rush.html"
+data-category="arcade casual"
+data-name="flappy rush">
+
+<span class="tag">NEW</span>
+
+<span class="card-icon">🐦</span>
+
+<h3>Flappy Rush</h3>
+
+<p>Fly through the gaps and see how far you can go.</p>
+
+<span class="play">▶ PLAY NOW</span>
+
+</a>
+
+
+<!-- 19 -->
+
+<a class="card"
+href="fruit-slash.html"
+data-category="arcade action"
+data-name="fruit slash">
+
+<span class="tag">NEW</span>
+
+<span class="card-icon">🍉</span>
+
+<h3>Fruit Slash</h3>
+
+<p>Slice flying fruit, build combos and avoid the bombs.</p>
+
+<span class="play">▶ PLAY NOW</span>
+
+</a>
+
+
+<!-- 20 -->
+
+<a class="card"
+href="coin-clicker.html"
+data-category="casual arcade"
+data-name="coin clicker">
+
+<span class="tag">NEW</span>
+
+<span class="card-icon">🪙</span>
+
+<h3>Coin Clicker</h3>
+
+<p>Tap the coin, buy upgrades and build your coin empire.</p>
+
+<span class="play">▶ PLAY NOW</span>
+
+</a>
+
+
+</div>
+
+
+<div class="no-results" id="noResults">
+
+<h3>No games found 😕</h3>
+
+<p>Try another search or category.</p>
+
+</div>
 
 </section>
 
 
-<section id="about" style="
-max-width:900px;
-margin:0 auto;
-padding:0 20px 70px;
-text-align:center;
-">
+<section class="about" id="about">
 
-  <h2 style="margin-bottom:12px;">
-    About GameRush
-  </h2>
+<h2>🎮 Welcome to GameRush</h2>
 
-  <p style="
-  color:#94a3b8;
-  font-size:14px;
-  line-height:1.8;
-  ">
-    GameRush is a free browser gaming platform built for quick,
-    fun and replayable games. Play directly from your phone,
-    tablet or computer without downloading an app.
-  </p>
+<p>
+GameRush is a free browser gaming collection built for
+quick, fun gaming sessions. No downloads and no complicated
+sign-ups. Pick a game, play instantly and try to beat your
+best score. New games and improvements can be added over time.
+</p>
 
 </section>
-
-</main>
 
 
 <footer>
 
-  <div class="footer-links">
+<p>
+<strong>🎮 GameRush</strong> — Play free browser games instantly.
+</p>
 
-    <a href="index.html">Home</a>
-
-    <a href="#games">Games</a>
-
-    <a href="2048-rush.html">2048 Rush</a>
-
-    <a href="block-drop.html">Block Drop</a>
-
-    <a href="zombie-escape.html">Zombie Escape</a>
-
-  </div>
-
-  © 2026 GameRush — Free Online Games
+<p style="margin-top:8px;">
+© 2026 GameRush • Free Online Games
+</p>
 
 </footer>
 
 
 <script>
 
-const searchInput = document.getElementById("search");
-const cards = document.querySelectorAll(".game-card");
+const cards =
+Array.from(document.querySelectorAll(".card"));
 
-searchInput.addEventListener("input",function(){
+const filters =
+Array.from(document.querySelectorAll(".filter"));
 
-  const query=this.value.toLowerCase().trim();
+const search =
+document.getElementById("search");
 
-  cards.forEach(card=>{
+const noResults =
+document.getElementById("noResults");
 
-    const text=card.innerText.toLowerCase();
+let currentCategory = "all";
 
-    if(text.includes(query)){
-      card.style.display="";
-    }else{
-      card.style.display="none";
-    }
 
-  });
+function filterGames(){
+
+const query =
+search.value.toLowerCase().trim();
+
+let visible = 0;
+
+
+cards.forEach(card => {
+
+const name =
+card.dataset.name.toLowerCase();
+
+const categories =
+card.dataset.category;
+
+const matchesSearch =
+name.includes(query);
+
+const matchesCategory =
+currentCategory === "all" ||
+categories.includes(currentCategory);
+
+if(matchesSearch && matchesCategory){
+
+card.style.display = "";
+
+visible++;
+
+}else{
+
+card.style.display = "none";
+
+}
 
 });
+
+
+noResults.style.display =
+visible === 0 ? "block" : "none";
+
+}
+
+
+filters.forEach(button => {
+
+button.addEventListener("click",() => {
+
+filters.forEach(btn =>
+btn.classList.remove("active")
+);
+
+button.classList.add("active");
+
+currentCategory =
+button.dataset.category;
+
+filterGames();
+
+});
+
+});
+
+
+search.addEventListener(
+"input",
+filterGames
+);
 
 </script>
 
