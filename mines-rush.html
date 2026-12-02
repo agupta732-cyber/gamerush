@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>Mines Rush - Free Online Minesweeper Game | GameRush</title>
+<meta name="description" content="Play Mines Rush free on GameRush. Find safe tiles, avoid hidden mines, use number clues and beat your best time.">
+<meta name="keywords" content="minesweeper, mines game, mines rush, free puzzle game, online puzzle game, GameRush">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/mines-rush.html">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 5%,rgba(124,58,237,.22),transparent 30%),
+    radial-gradient(circle at 85% 80%,rgba(6,182,212,.15),transparent 30%),
+    #070b14;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+}
+
+.wrap{
+  width:100%;
+  max-width:620px;
+  padding:16px 12px 35px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.logo{
+  color:#fff;
+  text-decoration:none;
+  font-size:25px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#8b5cf6;
+}
+
+.home{
+  color:#cbd5e1;
+  text-decoration:none;
+  padding:9px 13px;
+  border-radius:11px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  font-size:13px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:16px;
+}
+
+.title h1{
+  font-size:clamp(34px,9vw,52px);
+  font-weight:900;
+  background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.title p{
+  color:#94a3b8;
+  font-size:13px;
+  margin-top:7px;
+}
+
+.difficulty{
+  display:flex;
+  gap:7px;
+  margin-bottom:11px;
+}
+
+.diff{
+  flex:1;
+  padding:10px 5px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.05);
+  color:#94a3b8;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.diff.active{
+  color:#fff;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  border-color:transparent;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:11px;
+}
+
+.stat{
+  text-align:center;
+  padding:11px 5px;
+  border-radius:14px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.09);
+}
+
+.stat small{
+  display:block;
+  color:#64748b;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+.stat strong{
+  display:block;
+  margin-top:4px;
+  font-size:21px;
+}
+
+.board-wrap{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  margin:auto;
+}
+
+.board{
+  display:grid;
+  gap:4px;
+  width:100%;
+  padding:7px;
+  border-radius:18px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 20px 55px rgba(0,0,0,.35);
+  touch-action:manipulation;
+}
+
+.cell{
+  position:relative;
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:7px;
+  background:#243047;
+  border:1px solid rgba(255,255,255,.05);
+  color:#fff;
+  font-size:clamp(14px,4.8vw,25px);
+  font-weight:900;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .08s,background .12s;
+}
+
+.cell:active{
+  transform:scale(.92);
+}
+
+.cell.revealed{
+  background:#182235;
+  cursor:default;
+}
+
+.cell.mine{
+  background:#7f1d1d;
+}
+
+.cell.flagged{
+  background:#37306b;
+}
+
+.cell.flagged::after{
+  content:"🚩";
+  font-size:clamp(14px,4vw,23px);
+}
+
+.cell.mine::after{
+  content:"💣";
+  font-size:clamp(14px,4vw,23px);
+}
+
+.num1{color:#60a5fa}
+.num2{color:#4ade80}
+.num3{color:#f87171}
+.num4{color:#c084fc}
+.num5{color:#fb923c}
+.num6{color:#22d3ee}
+.num7{color:#f472b6}
+.num8{color:#e2e8f0}
+
+.controls{
+  display:flex;
+  gap:8px;
+  margin:12px auto 0;
+  max-width:500px;
+}
+
+button{
+  flex:1;
+  border:0;
+  color:#fff;
+  padding:12px;
+  border-radius:12px;
+  font-weight:800;
+  cursor:pointer;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  box-shadow:0 8px 20px rgba(79,70,229,.25);
+}
+
+button.secondary{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:none;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+.instructions{
+  text-align:center;
+  color:#64748b;
+  font-size:11px;
+  margin-top:11px;
+}
+
+.info{
+  margin-top:18px;
+  padding:16px;
+  border-radius:17px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.info h2{
+  font-size:17px;
+  margin-bottom:7px;
+}
+
+.info p{
+  color:#94a3b8;
+  font-size:13px;
+  line-height:1.65;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  background:rgba(3,7,18,.82);
+  backdrop-filter:blur(5px);
+  padding:20px;
+  text-align:center;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.overlay-card{
+  width:100%;
+  max-width:350px;
+  padding:26px 20px;
+  border-radius:21px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+.overlay-card h2{
+  font-size:31px;
+  margin-bottom:8px;
+}
+
+.overlay-card p{
+  color:#94a3b8;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  padding:10px 16px;
+  border-radius:12px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.12);
+  font-size:13px;
+  transition:.22s;
+  z-index:100;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:400px){
+  .wrap{
+    padding-left:8px;
+    padding-right:8px;
+  }
+
+  .board{
+    gap:3px;
+    padding:5px;
+  }
+
+  .cell{
+    border-radius:5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <a href="index.html" class="logo">Game<span>Rush</span></a>
+    <a href="index.html" class="home">← Games</a>
+  </div>
+
+  <div class="title">
+    <h1>MINES RUSH</h1>
+    <p>Think Fast • Find Safe Tiles • Beat Your Time</p>
+  </div>
+
+  <div class="difficulty">
+    <button class="diff active" data-mode="easy">Easy</button>
+    <button class="diff" data-mode="normal">Normal</button>
+    <button class="diff" data-mode="hard">Hard</button>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <small>Mines</small>
+      <strong id="mineCount">10</strong>
+    </div>
+
+    <div class="stat">
+      <small>Time</small>
+      <strong id="timer">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>Best</small>
+      <strong id="best">--</strong>
+    </div>
+
+  </div>
+
+  <div class="board-wrap">
+
+    <div class="board" id="board"></div>
+
+    <div class="overlay" id="overlay">
+
+      <div class="overlay-card">
+
+        <h2 id="resultTitle">You Win! 🎉</h2>
+
+        <p id="resultText">
+          Great job!
+        </p>
+
+        <button id="playAgain">
+          PLAY AGAIN
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls">
+
+    <button id="newGame">
+      🔄 New Game
+    </button>
+
+    <button class="secondary" id="flagMode">
+      🚩 Flag Mode
+    </button>
+
+  </div>
+
+  <div class="instructions">
+    Tap a tile to reveal it. Long-press or use Flag Mode to mark mines.
+  </div>
+
+  <div class="info">
+
+    <h2>How to Play</h2>
+
+    <p>
+      Find every safe tile without hitting a mine.
+      Numbers tell you how many mines are touching that tile.
+      Use the clues to work out where the hidden mines are.
+      Clear the board as quickly as possible to beat your best time.
+    </p>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const settings = {
+
+  easy:{
+    rows:9,
+    cols:9,
+    mines:10
+  },
+
+  normal:{
+    rows:12,
+    cols:12,
+    mines:22
+  },
+
+  hard:{
+    rows:16,
+    cols:16,
+    mines:40
+  }
+
+};
+
+let mode="easy";
+
+let rows=9;
+let cols=9;
+let mineTotal=10;
+
+let cells=[];
+let firstClick=true;
+let gameEnded=false;
+let flagMode=false;
+
+let revealed=0;
+let flags=0;
+
+let seconds=0;
+let timerInterval=null;
+
+const boardEl=document.getElementById("board");
+const mineCountEl=document.getElementById("mineCount");
+const timerEl=document.getElementById("timer");
+const bestEl=document.getElementById("best");
+
+const overlay=document.getElementById("overlay");
+const resultTitle=document.getElementById("resultTitle");
+const resultText=document.getElementById("resultText");
+
+function bestKey(){
+
+  return "gamerushMinesBest_"+mode;
+
+}
+
+function getBest(){
+
+  const value=localStorage.getItem(bestKey());
+
+  return value ? Number(value) : null;
+
+}
+
+function updateBestDisplay(){
+
+  const best=getBest();
+
+  bestEl.textContent=best===null ? "--" : best;
+
+}
+
+function createEmptyBoard(){
+
+  cells=[];
+
+  for(let r=0;r<rows;r++){
+
+    const row=[];
+
+    for(let c=0;c<cols;c++){
+
+      row.push({
+        row:r,
+        col:c,
+        mine:false,
+        number:0,
+        revealed:false,
+        flagged:false
+      });
+
+    }
+
+    cells.push(row);
+
+  }
+
+}
+
+function startGame(){
+
+  const config=settings[mode];
+
+  rows=config.rows;
+  cols=config.cols;
+  mineTotal=config.mines;
+
+  firstClick=true;
+  gameEnded=false;
+  flagMode=false;
+  revealed=0;
+  flags=0;
+  seconds=0;
+
+  clearInterval(timerInterval);
+
+  timerInterval=null;
+
+  createEmptyBoard();
+
+  renderBoard();
+
+  updateStats();
+
+  hideOverlay();
+
+  document.getElementById("flagMode").textContent=
+    "🚩 Flag Mode";
+
+}
+
+function plantMines(safeRow,safeCol){
+
+  let forbidden=new Set();
+
+  for(let dr=-1;dr<=1;dr++){
+
+    for(let dc=-1;dc<=1;dc++){
+
+      const r=safeRow+dr;
+      const c=safeCol+dc;
+
+      if(r>=0 && r<rows && c>=0 && c<cols){
+
+        forbidden.add(r+"_"+c);
+
+      }
+
+    }
+
+  }
+
+  let placed=0;
+
+  while(placed<mineTotal){
+
+    const r=Math.floor(Math.random()*rows);
+    const c=Math.floor(Math.random()*cols);
+
+    const key=r+"_"+c;
+
+    if(forbidden.has(key)) continue;
+
+    if(cells[r][c].mine) continue;
+
+    cells[r][c].mine=true;
+    placed++;
+
+  }
+
+  calculateNumbers();
+
+}
+
+function calculateNumbers(){
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      if(cells[r][c].mine) continue;
+
+      let count=0;
+
+      neighbors(r,c).forEach(n=>{
+
+        if(cells[n.r][n.c].mine){
+          count++;
+        }
+
+      });
+
+      cells[r][c].number=count;
+
+    }
+
+  }
+
+}
+
+function neighbors(r,c){
+
+  const result=[];
+
+  for(let dr=-1;dr<=1;dr++){
+
+    for(let dc=-1;dc<=1;dc++){
+
+      if(dr===0 && dc===0) continue;
+
+      const nr=r+dr;
+      const nc=c+dc;
+
+      if(
+        nr>=0 &&
+        nr<rows &&
+        nc>=0 &&
+        nc<cols
+      ){
+
+        result.push({
+          r:nr,
+          c:nc
+        });
+
+      }
+
+    }
+
+  }
+
+  return result;
+
+}
+
+function renderBoard(){
+
+  boardEl.innerHTML="";
+
+  boardEl.style.gridTemplateColumns=
+    `repeat(${cols},1fr)`;
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      const cell=cells[r][c];
+
+      const el=document.createElement("div");
+
+      el.className="cell";
+
+      el.dataset.row=r;
+      el.dataset.col=c;
+
+      if(cell.revealed){
+
+        el.classList.add("revealed");
+
+        if(cell.mine){
+
+          el.classList.add("mine");
+
+        }else if(cell.number>0){
+
+          el.textContent=cell.number;
+          el.classList.add("num"+cell.number);
+
+        }
+
+      }else if(cell.flagged){
+
+        el.classList.add("flagged");
+
+      }
+
+      el.addEventListener("click",()=>{
+
+        handleCell(r,c);
+
+      });
+
+      addLongPress(el,r,c);
+
+      boardEl.appendChild(el);
+
+    }
+
+  }
+
+}
+
+function handleCell(r,c){
+
+  if(gameEnded) return;
+
+  const cell=cells[r][c];
+
+  if(cell.revealed) return;
+
+  if(flagMode){
+
+    toggleFlag(r,c);
+    return;
+
+  }
+
+  if(cell.flagged) return;
+
+  if(firstClick){
+
+    plantMines(r,c);
+    firstClick=false;
+
+    startTimer();
+
+  }
+
+  if(cell.mine){
+
+    loseGame(r,c);
+    return;
+
+  }
+
+  revealCell(r,c);
+
+  renderBoard();
+
+  updateStats();
+
+  checkWin();
+
+}
+
+function revealCell(r,c){
+
+  const cell=cells[r][c];
+
+  if(
+    cell.revealed ||
+    cell.flagged ||
+    cell.mine
+  ) return;
+
+  cell.revealed=true;
+  revealed++;
+
+  if(cell.number===0){
+
+    neighbors(r,c).forEach(n=>{
+
+      revealCell(n.r,n.c);
+
+    });
+
+  }
+
+}
+
+function toggleFlag(r,c){
+
+  if(gameEnded) return;
+
+  const cell=cells[r][c];
+
+  if(cell.revealed) return;
+
+  if(cell.flagged){
+
+    cell.flagged=false;
+    flags--;
+
+  }else{
+
+    if(flags>=mineTotal){
+
+      showToast("No flags left");
+
+      return;
+
+    }
+
+    cell.flagged=true;
+    flags++;
+
+  }
+
+  renderBoard();
+  updateStats();
+
+}
+
+function addLongPress(el,r,c){
+
+  let timer=null;
+  let triggered=false;
+
+  el.addEventListener("touchstart",function(){
+
+    triggered=false;
+
+    timer=setTimeout(()=>{
+
+      triggered=true;
+
+      toggleFlag(r,c);
+
+    },550);
+
+  },{passive:true});
+
+  el.addEventListener("touchend",function(e){
+
+    clearTimeout(timer);
+
+    if(triggered){
+
+      e.preventDefault();
+
+    }
+
+  },{passive:false});
+
+  el.addEventListener("touchmove",function(){
+
+    clearTimeout(timer);
+
+  },{passive:true});
+
+}
+
+function startTimer(){
+
+  clearInterval(timerInterval);
+
+  timerInterval=setInterval(()=>{
+
+    if(gameEnded) return;
+
+    seconds++;
+
+    timerEl.textContent=seconds;
+
+    if(seconds>=999){
+      seconds=999;
+    }
+
+  },1000);
+
+}
+
+function checkWin(){
+
+  const safeTiles=rows*cols-mineTotal;
+
+  if(revealed>=safeTiles){
+
+    winGame();
+
+  }
+
+}
+
+function winGame(){
+
+  gameEnded=true;
+
+  clearInterval(timerInterval);
+
+  const oldBest=getBest();
+
+  let newRecord=false;
+
+  if(oldBest===null || seconds<oldBest){
+
+    localStorage.setItem(
+      bestKey(),
+      seconds
+    );
+
+    newRecord=true;
+
+  }
+
+  revealAllMines();
+
+  renderBoard();
+
+  updateBestDisplay();
+
+  resultTitle.textContent=
+    newRecord ? "🏆 New Record!" : "🎉 You Win!";
+
+  resultText.textContent=
+    "You cleared the board in "+seconds+
+    " seconds."+
+    (newRecord ? " That's your new best time!" : "");
+
+  overlay.classList.add("show");
+
+}
+
+function loseGame(hitRow,hitCol){
+
+  gameEnded=true;
+
+  clearInterval(timerInterval);
+
+  cells[hitRow][hitCol].mine=true;
+
+  revealAllMines();
+
+  renderBoard();
+
+  resultTitle.textContent="💥 BOOM!";
+
+  resultText.textContent=
+    "You found a mine. Try again and beat your best time.";
+
+  overlay.classList.add("show");
+
+}
+
+function revealAllMines(){
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      if(cells[r][c].mine){
+
+        cells[r][c].revealed=true;
+
+      }
+
+    }
+
+  }
+
+}
+
+function updateStats(){
+
+  mineCountEl.textContent=
+    Math.max(0,mineTotal-flags);
+
+  timerEl.textContent=seconds;
+
+  updateBestDisplay();
+
+}
+
+function hideOverlay(){
+
+  overlay.classList.remove("show");
+
+}
+
+function showToast(message){
+
+  const el=document.getElementById("toast");
+
+  el.textContent=message;
+
+  el.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer=setTimeout(()=>{
+
+    el.classList.remove("show");
+
+  },800);
+
+}
+
+/* Difficulty */
+
+document.querySelectorAll(".diff").forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    document.querySelectorAll(".diff")
+      .forEach(b=>b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    mode=btn.dataset.mode;
+
+    startGame();
+
+  });
+
+});
+
+/* Buttons */
+
+document.getElementById("newGame")
+.addEventListener("click",()=>{
+
+  startGame();
+
+});
+
+document.getElementById("playAgain")
+.addEventListener("click",()=>{
+
+  startGame();
+
+});
+
+document.getElementById("flagMode")
+.addEventListener("click",function(){
+
+  flagMode=!flagMode;
+
+  this.textContent=
+    flagMode
+    ? "🚩 Flag Mode ON"
+    : "🚩 Flag Mode";
+
+  showToast(
+    flagMode
+    ? "Tap tiles to place flags"
+    : "Flag mode off"
+  );
+
+});
+
+/* Prevent accidental browser menu */
+
+document.addEventListener("contextmenu",e=>{
+
+  if(e.target.classList.contains("cell")){
+    e.preventDefault();
+  }
+
+});
+
+startGame();
+
+</script>
+
+</body>
+</html>
