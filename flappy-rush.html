@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Flappy Rush - Free Online Game | GameRush</title>
+<meta name="description" content="Play Flappy Rush free on GameRush. Tap to fly through the gaps, survive longer and beat your best score.">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  min-height:100vh;
+  background:#070b14;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex;
+  justify-content:center;
+}
+
+.wrap{
+  width:100%;
+  max-width:560px;
+  padding:16px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.logo{
+  color:#fff;
+  text-decoration:none;
+  font-size:25px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#8b5cf6;
+}
+
+.home{
+  color:#cbd5e1;
+  text-decoration:none;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  padding:9px 13px;
+  border-radius:11px;
+  font-size:13px;
+}
+
+h1{
+  text-align:center;
+  font-size:44px;
+  margin:12px 0 5px;
+  font-weight:900;
+  background:linear-gradient(
+    90deg,
+    #facc15,
+    #22d3ee,
+    #a78bfa
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  text-align:center;
+  color:#94a3b8;
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.stat{
+  text-align:center;
+  padding:11px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+}
+
+.stat small{
+  display:block;
+  color:#64748b;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.7px;
+}
+
+.stat strong{
+  display:block;
+  margin-top:4px;
+  font-size:23px;
+}
+
+.game{
+  position:relative;
+  height:600px;
+  margin-top:12px;
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #082f49 0%,
+      #0e7490 55%,
+      #164e63 100%
+    );
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+canvas{
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+
+button{
+  border:0;
+  padding:14px;
+  border-radius:13px;
+  color:#fff;
+  background:linear-gradient(
+    135deg,
+    #7c3aed,
+    #4f46e5
+  );
+  font-weight:900;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button.secondary{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.info{
+  margin-top:17px;
+  padding:16px;
+  border-radius:17px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
+  color:#94a3b8;
+  font-size:13px;
+  line-height:1.65;
+}
+
+.info strong{
+  color:#fff;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(3,7,18,.82);
+  backdrop-filter:blur(6px);
+  text-align:center;
+  padding:20px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.card{
+  width:88%;
+  max-width:350px;
+  padding:28px 20px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:22px;
+  box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+
+.card h2{
+  font-size:30px;
+  margin-bottom:9px;
+}
+
+.card p{
+  color:#94a3b8;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+@media(max-width:430px){
+
+  .wrap{
+    padding:10px;
+  }
+
+  h1{
+    font-size:38px;
+  }
+
+  .game{
+    height:560px;
+  }
+
+}
+
+@media(max-height:700px){
+
+  .game{
+    height:500px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+
+    <a href="index.html" class="logo">
+      Game<span>Rush</span>
+    </a>
+
+    <a href="index.html" class="home">
+      ← Games
+    </a>
+
+  </div>
+
+  <h1>FLAPPY RUSH</h1>
+
+  <div class="subtitle">
+    Tap • Fly • Survive • Beat Your Best
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <small>Score</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>Best</small>
+      <strong id="best">0</strong>
+    </div>
+
+  </div>
+
+  <div class="game">
+
+    <canvas id="canvas"></canvas>
+
+    <div class="overlay" id="overlay">
+
+      <div class="card">
+
+        <h2 id="resultTitle">
+          Game Over 💥
+        </h2>
+
+        <p id="resultText">
+          Try again!
+        </p>
+
+        <button onclick="startGame()">
+          🪽 PLAY AGAIN
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls">
+
+    <button onclick="flap()">
+      🪽 FLAP
+    </button>
+
+    <button
+      class="secondary"
+      onclick="startGame()">
+      🔄 NEW GAME
+    </button>
+
+  </div>
+
+  <div class="info">
+
+    <strong>How to Play</strong><br>
+
+    Tap the screen or press
+    <strong>Space</strong> to flap upward.
+
+    Fly through the gaps without touching
+    the pipes, ceiling or ground.
+
+    Every pipe you pass gives you one point.
+    The longer you survive, the higher your score.
+
+  </div>
+
+</div>
+
+<script>
+
+const canvas =
+  document.getElementById("canvas");
+
+const ctx =
+  canvas.getContext("2d");
+
+let W = 0;
+let H = 0;
+
+let bird;
+let pipes = [];
+
+let score = 0;
+
+let best =
+  Number(localStorage.getItem("flappyRushBest")) || 0;
+
+let running = false;
+let started = false;
+
+let lastTime = 0;
+let pipeTimer = 0;
+
+let speed = 175;
+
+let audioCtx = null;
+
+document.getElementById("best").textContent = best;
+
+
+/* =========================
+   CANVAS
+========================= */
+
+function resizeCanvas(){
+
+  const rect =
+    canvas.getBoundingClientRect();
+
+  canvas.width =
+    rect.width * devicePixelRatio;
+
+  canvas.height =
+    rect.height * devicePixelRatio;
+
+  ctx.setTransform(
+    devicePixelRatio,
+    0,
+    0,
+    devicePixelRatio,
+    0,
+    0
+  );
+
+  W = rect.width;
+  H = rect.height;
+}
+
+window.addEventListener(
+  "resize",
+  resizeCanvas
+);
+
+resizeCanvas();
+
+
+/* =========================
+   SOUND
+========================= */
+
+function sound(freq,duration,type="sine"){
+
+  try{
+
+    if(!audioCtx){
+      audioCtx =
+        new (window.AudioContext ||
+        window.webkitAudioContext)();
+    }
+
+    const osc =
+      audioCtx.createOscillator();
+
+    const gain =
+      audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(
+      .06,
+      audioCtx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioCtx.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+
+    osc.stop(
+      audioCtx.currentTime + duration
+    );
+
+  }catch(e){}
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+function startGame(){
+
+  bird = {
+
+    x: Math.max(85,W*.22),
+
+    y: H*.45,
+
+    radius: 16,
+
+    velocity: 0,
+
+    rotation: 0
+
+  };
+
+  pipes = [];
+
+  score = 0;
+
+  speed = 175;
+
+  pipeTimer = 0;
+
+  running = true;
+
+  started = true;
+
+  lastTime =
+    performance.now();
+
+  document
+    .getElementById("score")
+    .textContent = "0";
+
+  document
+    .getElementById("overlay")
+    .classList.remove("show");
+
+  requestAnimationFrame(gameLoop);
+
+}
+
+
+/* =========================
+   FLAP
+========================= */
+
+function flap(){
+
+  if(!running){
+
+    startGame();
+
+    return;
+
+  }
+
+  bird.velocity = -390;
+
+  sound(520,.06,"square");
+
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+window.addEventListener(
+  "keydown",
+  function(e){
+
+    if(
+      e.code === "Space" ||
+      e.code === "ArrowUp"
+    ){
+
+      e.preventDefault();
+
+      flap();
+
+    }
+
+  }
+);
+
+canvas.addEventListener(
+  "pointerdown",
+  function(e){
+
+    e.preventDefault();
+
+    flap();
+
+  }
+);
+
+
+/* =========================
+   CREATE PIPE
+========================= */
+
+function createPipe(){
+
+  const gap =
+    Math.max(
+      125,
+      165 - score * 1.1
+    );
+
+  const minTop = 70;
+
+  const maxTop =
+    H - gap - 100;
+
+  const top =
+    minTop +
+    Math.random() *
+    Math.max(40,maxTop-minTop);
+
+  pipes.push({
+
+    x: W + 40,
+
+    width: 62,
+
+    top: top,
+
+    gap: gap,
+
+    passed: false
+
+  });
+
+}
+
+
+/* =========================
+   GAME LOOP
+========================= */
+
+function gameLoop(time){
+
+  if(!running) return;
+
+  const dt =
+    Math.min(
+      .033,
+      (time-lastTime)/1000
+    );
+
+  lastTime = time;
+
+  update(dt);
+
+  draw();
+
+  requestAnimationFrame(
+    gameLoop
+  );
+
+}
+
+
+/* =========================
+   UPDATE
+========================= */
+
+function update(dt){
+
+  /* Bird */
+
+  bird.velocity +=
+    1050 * dt;
+
+  bird.y +=
+    bird.velocity * dt;
+
+  bird.rotation =
+    Math.min(
+      1.2,
+      Math.max(
+        -.5,
+        bird.velocity/550
+      )
+    );
+
+
+  /* Difficulty */
+
+  speed =
+    Math.min(
+      270,
+      175 + score * 3
+    );
+
+
+  /* Pipes */
+
+  pipeTimer += dt;
+
+  const interval =
+    Math.max(
+      .92,
+      1.35 - score*.012
+    );
+
+  if(
+    pipeTimer >= interval
+  ){
+
+    pipeTimer = 0;
+
+    createPipe();
+
+  }
+
+
+  for(
+    let i=pipes.length-1;
+    i>=0;
+    i--
+  ){
+
+    const p = pipes[i];
+
+    p.x -= speed * dt;
+
+
+    /* Score */
+
+    if(
+      !p.passed &&
+      p.x + p.width < bird.x
+    ){
+
+      p.passed = true;
+
+      score++;
+
+      document
+        .getElementById("score")
+        .textContent = score;
+
+      sound(760,.07,"sine");
+
+    }
+
+
+    /* Collision */
+
+    if(
+      bird.x + bird.radius > p.x &&
+      bird.x - bird.radius <
+        p.x + p.width
+    ){
+
+      if(
+        bird.y - bird.radius <
+          p.top ||
+
+        bird.y + bird.radius >
+          p.top + p.gap
+      ){
+
+        gameOver();
+
+        return;
+
+      }
+
+    }
+
+
+    if(
+      p.x + p.width < -20
+    ){
+
+      pipes.splice(i,1);
+
+    }
+
+  }
+
+
+  /* Ceiling */
+
+  if(
+    bird.y - bird.radius <= 0
+  ){
+
+    gameOver();
+
+    return;
+
+  }
+
+
+  /* Ground */
+
+  if(
+    bird.y + bird.radius >= H
+  ){
+
+    gameOver();
+
+    return;
+
+  }
+
+}
+
+
+/* =========================
+   DRAW
+========================= */
+
+function draw(){
+
+  ctx.clearRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+
+  /* Sky */
+
+  const gradient =
+    ctx.createLinearGradient(
+      0,
+      0,
+      0,
+      H
+    );
+
+  gradient.addColorStop(
+    0,
+    "#082f49"
+  );
+
+  gradient.addColorStop(
+    .55,
+    "#0e7490"
+  );
+
+  gradient.addColorStop(
+    1,
+    "#164e63"
+  );
+
+  ctx.fillStyle =
+    gradient;
+
+  ctx.fillRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+
+  /* Clouds */
+
+  drawCloud(
+    W*.18,
+    95,
+    1
+  );
+
+  drawCloud(
+    W*.72,
+    160,
+    .75
+  );
+
+
+  /* Pipes */
+
+  pipes.forEach(
+    drawPipe
+  );
+
+
+  /* Ground */
+
+  ctx.fillStyle =
+    "#14532d";
+
+  ctx.fillRect(
+    0,
+    H-32,
+    W,
+    32
+  );
+
+  ctx.fillStyle =
+    "#22c55e";
+
+  ctx.fillRect(
+    0,
+    H-32,
+    W,
+    7
+  );
+
+
+  /* Bird */
+
+  drawBird();
+
+}
+
+
+/* =========================
+   CLOUD
+========================= */
+
+function drawCloud(
+  x,
+  y,
+  scale
+){
+
+  ctx.save();
+
+  ctx.globalAlpha =
+    .18;
+
+  ctx.fillStyle =
+    "#fff";
+
+  ctx.beginPath();
+
+  ctx.arc(
+    x,
+    y,
+    22*scale,
+    0,
+    Math.PI*2
+  );
+
+  ctx.arc(
+    x+25*scale,
+    y-9*scale,
+    28*scale,
+    0,
+    Math.PI*2
+  );
+
+  ctx.arc(
+    x+55*scale,
+    y,
+    20*scale,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+  ctx.restore();
+
+}
+
+
+/* =========================
+   PIPE
+========================= */
+
+function drawPipe(p){
+
+  const pipeGradient =
+    ctx.createLinearGradient(
+      p.x,
+      0,
+      p.x+p.width,
+      0
+    );
+
+  pipeGradient.addColorStop(
+    0,
+    "#15803d"
+  );
+
+  pipeGradient.addColorStop(
+    .5,
+    "#4ade80"
+  );
+
+  pipeGradient.addColorStop(
+    1,
+    "#166534"
+  );
+
+  ctx.fillStyle =
+    pipeGradient;
+
+
+  /* Top */
+
+  ctx.fillRect(
+    p.x,
+    0,
+    p.width,
+    p.top
+  );
+
+  ctx.fillRect(
+    p.x-6,
+    p.top-18,
+    p.width+12,
+    18
+  );
+
+
+  /* Bottom */
+
+  const bottomY =
+    p.top+p.gap;
+
+  ctx.fillRect(
+    p.x,
+    bottomY,
+    p.width,
+    H-bottomY
+  );
+
+  ctx.fillRect(
+    p.x-6,
+    bottomY,
+    p.width+12,
+    18
+  );
+
+}
+
+
+/* =========================
+   BIRD
+========================= */
+
+function drawBird(){
+
+  ctx.save();
+
+  ctx.translate(
+    bird.x,
+    bird.y
+  );
+
+  ctx.rotate(
+    bird.rotation
+  );
+
+
+  /* Body */
+
+  const bodyGradient =
+    ctx.createRadialGradient(
+      -5,
+      -7,
+      2,
+      0,
+      0,
+      22
+    );
+
+  bodyGradient.addColorStop(
+    0,
+    "#fef08a"
+  );
+
+  bodyGradient.addColorStop(
+    .55,
+    "#facc15"
+  );
+
+  bodyGradient.addColorStop(
+    1,
+    "#f59e0b"
+  );
+
+  ctx.fillStyle =
+    bodyGradient;
+
+  ctx.beginPath();
+
+  ctx.arc(
+    0,
+    0,
+    bird.radius,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+
+  /* Wing */
+
+  ctx.fillStyle =
+    "#f59e0b";
+
+  ctx.beginPath();
+
+  ctx.ellipse(
+    -6,
+    7,
+    12,
+    6,
+    -.4,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+
+  /* Eye */
+
+  ctx.fillStyle =
+    "#fff";
+
+  ctx.beginPath();
+
+  ctx.arc(
+    7,
+    -6,
+    6,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+  ctx.fillStyle =
+    "#111827";
+
+  ctx.beginPath();
+
+  ctx.arc(
+    9,
+    -6,
+    2.5,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+
+  /* Beak */
+
+  ctx.fillStyle =
+    "#f97316";
+
+  ctx.beginPath();
+
+  ctx.moveTo(
+    14,
+    0
+  );
+
+  ctx.lineTo(
+    27,
+    5
+  );
+
+  ctx.lineTo(
+    14,
+    9
+  );
+
+  ctx.closePath();
+
+  ctx.fill();
+
+  ctx.restore();
+
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function gameOver(){
+
+  if(!running)
+    return;
+
+  running=false;
+
+  sound(
+    130,
+    .25,
+    "sawtooth"
+  );
+
+
+  const newBest =
+    score > best;
+
+  if(newBest){
+
+    best = score;
+
+    localStorage.setItem(
+      "flappyRushBest",
+      best
+    );
+
+  }
+
+
+  document
+    .getElementById("best")
+    .textContent = best;
+
+
+  document
+    .getElementById("resultTitle")
+    .textContent =
+      newBest
+      ? "🏆 NEW BEST!"
+      : "💥 GAME OVER";
+
+
+  document
+    .getElementById("resultText")
+    .textContent =
+      "Score: " +
+      score +
+      " • Best: " +
+      best;
+
+
+  document
+    .getElementById("overlay")
+    .classList.add("show");
+
+}
+
+
+/* Start */
+
+startGame();
+
+</script>
+
+</body>
+</html>
