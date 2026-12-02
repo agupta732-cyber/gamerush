@@ -1,15 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agupta732-cyber.github.io/gamerush/</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/space-survivor.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/traffic-racer-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/tap-speed-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/number-guess-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/memory-match-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/snake-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/breakout-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/coin-catcher-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/block-puzzle-2.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/about.html</loc></url>
-  <url><loc>https://agupta732-cyber.github.io/gamerush/privacy.html</loc></url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/zombie-escape.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/2048-rush.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/block-drop.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/stack-master.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/knife-dodge.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/color-rush.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/space-survivor.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/traffic-racer-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/tap-speed-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/snake-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/breakout-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/memory-match-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/number-guess-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/coin-catcher-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/block-puzzle-2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/mines-rush.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/arrow-escape.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/flappy-rush.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/fruit-slash.html</loc>
+  </url>
+
+  <url>
+    <loc>https://agupta732-cyber.github.io/gamerush/coin-clicker.html</loc>
+  </url>
+
 </urlset>
