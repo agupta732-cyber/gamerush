@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Color Rush - Fast Reaction Game | GameRush</title>
+
+<meta name="description" content="Play Color Rush, a fast and addictive reaction game on GameRush. Match the target color, build combos, beat your high score and survive the increasing speed.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/color-rush.html">
+
+<meta property="og:title" content="Color Rush - GameRush">
+<meta property="og:description" content="How fast can you match the colors? Play Color Rush free on GameRush.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agupta732-cyber.github.io/gamerush/color-rush.html">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(0,255,255,.12),transparent 30%),
+    radial-gradient(circle at 80% 90%,rgba(255,0,180,.12),transparent 30%),
+    #070914;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+header{
+  width:100%;
+  padding:18px 20px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(5,7,18,.85);
+  backdrop-filter:blur(12px);
+}
+
+.header-inner{
+  max-width:1050px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:900;
+  color:#00f5ff;
+  text-decoration:none;
+  text-shadow:0 0 15px rgba(0,245,255,.5);
+}
+
+.home{
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:14px;
+  padding:9px 14px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+}
+
+.home:hover{
+  color:#fff;
+  border-color:#00f5ff;
+}
+
+main{
+  max-width:1050px;
+  margin:auto;
+  padding:25px 15px 50px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.title h1{
+  font-size:clamp(30px,6vw,52px);
+  margin-bottom:8px;
+  font-weight:900;
+}
+
+.title p{
+  color:#94a3b8;
+}
+
+.game-box{
+  max-width:700px;
+  margin:25px auto;
+  background:rgba(13,17,38,.88);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 20px 70px rgba(0,0,0,.4);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.stat{
+  background:#0a0f25;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+  padding:11px 5px;
+  text-align:center;
+}
+
+.stat small{
+  display:block;
+  color:#64748b;
+  font-size:11px;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+
+.stat strong{
+  font-size:20px;
+}
+
+#game{
+  position:relative;
+  width:100%;
+  height:520px;
+  min-height:420px;
+  overflow:hidden;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at center,rgba(20,30,70,.7),#050713 70%);
+  border:1px solid rgba(255,255,255,.08);
+  user-select:none;
+  touch-action:manipulation;
+}
+
+.target{
+  position:absolute;
+  border-radius:50%;
+  cursor:pointer;
+  transform:translate(-50%,-50%) scale(1);
+  transition:transform .08s ease;
+  box-shadow:0 0 25px currentColor,0 0 55px currentColor;
+}
+
+.target:active{
+  transform:translate(-50%,-50%) scale(.85);
+}
+
+.target-inner{
+  position:absolute;
+  inset:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,.14);
+  border:2px solid rgba(255,255,255,.55);
+}
+
+.ring{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:100%;
+  height:100%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.8);
+  animation:shrink 1.4s linear forwards;
+}
+
+@keyframes shrink{
+  from{transform:translate(-50%,-50%) scale(1);opacity:1}
+  to{transform:translate(-50%,-50%) scale(.15);opacity:0}
+}
+
+.target-text{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:13px;
+  color:#fff;
+  text-shadow:0 1px 5px #000;
+  pointer-events:none;
+}
+
+#message{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:25px;
+  background:rgba(3,5,15,.58);
+  backdrop-filter:blur(4px);
+  z-index:20;
+}
+
+#message h2{
+  font-size:34px;
+  margin-bottom:10px;
+}
+
+#message p{
+  color:#aab5c7;
+  line-height:1.6;
+  max-width:450px;
+}
+
+.btn{
+  border:0;
+  margin-top:20px;
+  padding:14px 25px;
+  border-radius:13px;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  color:#031016;
+  background:#00f5ff;
+  box-shadow:0 0 25px rgba(0,245,255,.35);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+}
+
+.secondary{
+  background:#151b36;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:none;
+}
+
+.combo{
+  position:absolute;
+  left:50%;
+  top:45%;
+  transform:translate(-50%,-50%) scale(.7);
+  font-size:28px;
+  font-weight:900;
+  pointer-events:none;
+  z-index:15;
+  opacity:0;
+}
+
+.combo.show{
+  animation:comboPop .65s ease forwards;
+}
+
+@keyframes comboPop{
+  0%{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.6);
+  }
+  35%{
+    opacity:1;
+    transform:translate(-50%,-65%) scale(1.2);
+  }
+  100%{
+    opacity:0;
+    transform:translate(-50%,-100%) scale(1);
+  }
+}
+
+.hit{
+  position:absolute;
+  pointer-events:none;
+  font-size:18px;
+  font-weight:900;
+  animation:hitFloat .7s ease forwards;
+  z-index:16;
+}
+
+@keyframes hitFloat{
+  0%{
+    opacity:1;
+    transform:translate(-50%,0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translate(-50%,-55px) scale(1.2);
+  }
+}
+
+.info{
+  max-width:850px;
+  margin:40px auto 0;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(13,17,38,.65);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.info h2{
+  margin-bottom:10px;
+}
+
+.info p{
+  color:#aab5c7;
+  line-height:1.75;
+  margin-bottom:16px;
+}
+
+.info ul{
+  padding-left:20px;
+  color:#aab5c7;
+  line-height:1.8;
+}
+
+footer{
+  text-align:center;
+  color:#64748b;
+  padding:25px;
+  font-size:13px;
+}
+
+footer a{
+  color:#94a3b8;
+  text-decoration:none;
+  margin:0 6px;
+}
+
+@media(max-width:600px){
+  header{
+    padding:14px;
+  }
+
+  .logo{
+    font-size:20px;
+  }
+
+  .home{
+    font-size:12px;
+    padding:8px 10px;
+  }
+
+  main{
+    padding:20px 10px 40px;
+  }
+
+  .game-box{
+    padding:10px;
+    border-radius:18px;
+  }
+
+  .stats{
+    gap:6px;
+  }
+
+  .stat{
+    padding:9px 2px;
+  }
+
+  .stat small{
+    font-size:9px;
+  }
+
+  .stat strong{
+    font-size:17px;
+  }
+
+  #game{
+    height:500px;
+    min-height:400px;
+  }
+
+  .info{
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">🎮 GameRush</a>
+    <a class="home" href="index.html">← All Games</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="title">
+    <h1>🌈 Color Rush</h1>
+    <p>Match the target color as fast as you can!</p>
+  </div>
+
+  <section class="game-box">
+
+    <div class="stats">
+      <div class="stat">
+        <small>Score</small>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Best</small>
+        <strong id="best">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Combo</small>
+        <strong id="comboStat">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Time</small>
+        <strong id="time">30</strong>
+      </div>
+    </div>
+
+    <div id="game">
+
+      <div id="message">
+        <h2>Ready?</h2>
+        <p>
+          Tap the target with the color shown above it.
+          Be fast — the targets get smaller and the game gets harder.
+        </p>
+
+        <button class="btn" id="startBtn">START GAME</button>
+      </div>
+
+    </div>
+
+    <div class="controls">
+      <button class="btn secondary" id="pauseBtn">⏸ Pause</button>
+      <button class="btn secondary" id="restartBtn">↻ Restart</button>
+    </div>
+
+  </section>
+
+  <section class="info">
+
+    <h2>How to Play Color Rush</h2>
+
+    <p>
+      Color Rush is a fast reaction game where your goal is to find and
+      tap the correct colored target before time runs out. Every successful
+      hit increases your score and can build a combo.
+    </p>
+
+    <p>
+      As your score increases, targets become smaller and the game becomes
+      faster. Try to maintain a long combo and beat your personal high score.
+    </p>
+
+    <h2>Game Features</h2>
+
+    <ul>
+      <li>Fast reaction-based gameplay</li>
+      <li>Increasing difficulty</li>
+      <li>Combo scoring system</li>
+      <li>30-second challenge</li>
+      <li>Personal best score saved on your device</li>
+      <li>Touch-friendly mobile controls</li>
+      <li>Keyboard and mouse support</li>
+      <li>Works directly in your browser</li>
+    </ul>
+
+  </section>
+
+</main>
+
+<footer>
+  © 2026 GameRush
+  <br><br>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+</footer>
+
+<script>
+const game = document.getElementById("game");
+const message = document.getElementById("message");
+
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const comboEl = document.getElementById("comboStat");
+const timeEl = document.getElementById("time");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+let score = 0;
+let best = Number(localStorage.getItem("colorRushBest") || 0);
+let combo = 0;
+let time = 30;
+
+let playing = false;
+let paused = false;
+
+let timer = null;
+let target = null;
+
+let colors = [
+  {
+    name:"CYAN",
+    value:"#00f5ff"
+  },
+  {
+    name:"PINK",
+    value:"#ff3cac"
+  },
+  {
+    name:"GREEN",
+    value:"#39ff88"
+  },
+  {
+    name:"YELLOW",
+    value:"#ffe600"
+  },
+  {
+    name:"PURPLE",
+    value:"#a855f7"
+  },
+  {
+    name:"ORANGE",
+    value:"#ff8a00"
+  }
+];
+
+let audioContext = null;
+
+function sound(freq,duration=.06,type="sine"){
+
+  try{
+
+    if(!audioContext){
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(.07,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioContext.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + duration);
+
+  }catch(e){}
+}
+
+function updateStats(){
+
+  scoreEl.textContent = score;
+  bestEl.textContent = best;
+  comboEl.textContent = combo;
+  timeEl.textContent = time;
+
+}
+
+function startGame(){
+
+  clearInterval(timer);
+
+  score = 0;
+  combo = 0;
+  time = 30;
+
+  playing = true;
+  paused = false;
+
+  message.style.display = "none";
+  pauseBtn.textContent = "⏸ Pause";
+
+  updateStats();
+  spawnTarget();
+
+  timer = setInterval(()=>{
+
+    if(!playing || paused) return;
+
+    time--;
+
+    updateStats();
+
+    if(time <= 0){
+      endGame();
+    }
+
+  },1000);
+
+}
+
+function endGame(){
+
+  playing = false;
+  paused = false;
+
+  clearInterval(timer);
+
+  if(target){
+    target.remove();
+    target = null;
+  }
+
+  if(score > best){
+
+    best = score;
+
+    localStorage.setItem(
+      "colorRushBest",
+      best
+    );
+
+  }
+
+  updateStats();
+
+  message.innerHTML = `
+    <h2>🔥 Time's Up!</h2>
+
+    <p>
+      Your score: <strong>${score}</strong><br>
+      Best score: <strong>${best}</strong>
+    </p>
+
+    <button class="btn" id="playAgain">
+      PLAY AGAIN
+    </button>
+  `;
+
+  message.style.display = "flex";
+
+  document.getElementById("playAgain")
+    .addEventListener("click",startGame);
+
+  sound(180,.18,"sawtooth");
+
+}
+
+function spawnTarget(){
+
+  if(!playing || paused) return;
+
+  if(target){
+    target.remove();
+  }
+
+  const targetData =
+    colors[Math.floor(Math.random()*colors.length)];
+
+  const difficulty =
+    Math.min(score,120);
+
+  const size =
+    Math.max(
+      42,
+      100 - difficulty * .45
+    );
+
+  const x =
+    Math.random() * (game.clientWidth - size - 30)
+    + size/2 + 15;
+
+  const y =
+    Math.random() * (game.clientHeight - size - 30)
+    + size/2 + 15;
+
+  target = document.createElement("div");
+
+  target.className = "target";
+
+  target.style.width = size + "px";
+  target.style.height = size + "px";
+
+  target.style.left = x + "px";
+  target.style.top = y + "px";
+
+  target.style.color = targetData.value;
+  target.style.background = targetData.value;
+
+  target.innerHTML = `
+    <div class="target-inner"></div>
+    <div class="ring"></div>
+    <div class="target-text">
+      ${targetData.name}
+    </div>
+  `;
+
+  game.appendChild(target);
+
+  target.addEventListener("pointerdown",hitTarget);
+
+  const timeout =
+    Math.max(
+      700,
+      1600 - score * 8
+    );
+
+  target._timeout = setTimeout(()=>{
+
+    if(target){
+      combo = 0;
+      updateStats();
+      spawnTarget();
+    }
+
+  },timeout);
+
+}
+
+function hitTarget(e){
+
+  e.preventDefault();
+
+  if(!playing || paused) return;
+
+  clearTimeout(target._timeout);
+
+  const rect =
+    target.getBoundingClientRect();
+
+  const gameRect =
+    game.getBoundingClientRect();
+
+  const hitX =
+    rect.left - gameRect.left + rect.width/2;
+
+  const hitY =
+    rect.top - gameRect.top + rect.height/2;
+
+  target.remove();
+  target = null;
+
+  combo++;
+
+  let points = 10;
+
+  if(combo >= 5){
+    points += 5;
+  }
+
+  if(combo >= 10){
+    points += 10;
+  }
+
+  if(combo >= 20){
+    points += 20;
+  }
+
+  score += points;
+
+  if(score > best){
+    best = score;
+    localStorage.setItem(
+      "colorRushBest",
+      best
+    );
+  }
+
+  updateStats();
+
+  createHitText(
+    "+" + points,
+    hitX,
+    hitY
+  );
+
+  if(combo >= 3){
+    showCombo();
+  }
+
+  sound(
+    350 + combo * 12,
+    .055,
+    "sine"
+  );
+
+  spawnTarget();
+
+}
+
+function createHitText(text,x,y){
+
+  const el =
+    document.createElement("div");
+
+  el.className = "hit";
+
+  el.textContent = text;
+
+  el.style.left = x + "px";
+  el.style.top = y + "px";
+
+  game.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
+  },700);
+
+}
+
+function showCombo(){
+
+  const el =
+    document.createElement("div");
+
+  el.className = "combo show";
+
+  el.textContent =
+    combo + "x COMBO!";
+
+  game.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
+  },650);
+
+}
+
+function pauseGame(){
+
+  if(!playing) return;
+
+  paused = !paused;
+
+  if(paused){
+
+    pauseBtn.textContent = "▶ Resume";
+
+    if(target){
+      clearTimeout(target._timeout);
+    }
+
+    message.innerHTML = `
+      <h2>⏸ Paused</h2>
+      <p>Your game is waiting for you.</p>
+      <button class="btn" id="resumeBtn">
+        RESUME
+      </button>
+    `;
+
+    message.style.display = "flex";
+
+    document.getElementById("resumeBtn")
+      .addEventListener("click",pauseGame);
+
+  }else{
+
+    pauseBtn.textContent = "⏸ Pause";
+
+    message.style.display = "none";
+
+    spawnTarget();
+
+  }
+
+}
+
+function restartGame(){
+
+  clearInterval(timer);
+
+  if(target){
+    clearTimeout(target._timeout);
+    target.remove();
+    target = null;
+  }
+
+  message.style.display = "none";
+
+  startGame();
+
+}
+
+startBtn.addEventListener(
+  "click",
+  startGame
+);
+
+pauseBtn.addEventListener(
+  "click",
+  pauseGame
+);
+
+restartBtn.addEventListener(
+  "click",
+  restartGame
+);
+
+updateStats();
+</script>
+
+</body>
+  </html>
