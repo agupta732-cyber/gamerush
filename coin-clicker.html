@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>Coin Clicker - Free Online Clicker Game | GameRush</title>
+<meta name="description" content="Play Coin Clicker free online. Tap the golden coin, buy upgrades, unlock auto income and beat your best score.">
+<meta name="theme-color" content="#0b1020">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% 0%,#263a72 0%,#10182f 35%,#070b16 100%);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  padding:18px 10px 30px;
+  overflow-x:hidden;
+}
+
+.game{
+  width:100%;
+  max-width:560px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.back{
+  color:#fff;
+  text-decoration:none;
+  background:rgba(255,255,255,.1);
+  padding:9px 14px;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.panel{
+  background:rgba(16,24,47,.9);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+h1{
+  text-align:center;
+  font-size:28px;
+  margin-bottom:4px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#aeb9d8;
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.stat{
+  background:rgba(255,255,255,.07);
+  border-radius:14px;
+  padding:11px 5px;
+  text-align:center;
+}
+
+.stat span{
+  display:block;
+  color:#9eabd0;
+  font-size:11px;
+  margin-bottom:4px;
+}
+
+.stat strong{
+  font-size:17px;
+}
+
+.coin-area{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:260px;
+  position:relative;
+}
+
+.coin{
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  border:7px solid #ffe889;
+  background:
+    radial-gradient(circle at 35% 25%,#fff7a8 0%,#ffd83d 25%,#f5a900 65%,#d47a00 100%);
+  box-shadow:
+    0 0 0 8px rgba(255,211,61,.12),
+    0 0 45px rgba(255,193,7,.55),
+    inset 0 8px 10px rgba(255,255,255,.4),
+    inset 0 -10px 15px rgba(160,80,0,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s;
+}
+
+.coin:active{
+  transform:scale(.91);
+}
+
+.coin-symbol{
+  font-size:92px;
+  font-weight:900;
+  color:#fff3a0;
+  text-shadow:
+    2px 3px 0 #b87500,
+    0 0 10px rgba(255,255,255,.5);
+}
+
+.pop{
+  position:absolute;
+  pointer-events:none;
+  font-size:24px;
+  font-weight:900;
+  color:#ffe66b;
+  text-shadow:0 2px 8px #000;
+  animation:floatUp .7s ease-out forwards;
+}
+
+@keyframes floatUp{
+  from{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  to{
+    opacity:0;
+    transform:translateY(-80px) scale(1.35);
+  }
+}
+
+.upgrades{
+  margin-top:4px;
+}
+
+.section-title{
+  font-size:18px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+
+.upgrade{
+  width:100%;
+  border:0;
+  color:#fff;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:15px;
+  padding:13px;
+  margin-bottom:9px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left;
+  cursor:pointer;
+}
+
+.upgrade:active{
+  transform:scale(.98);
+}
+
+.upgrade.disabled{
+  opacity:.45;
+}
+
+.upgrade-left{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.icon{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,193,7,.14);
+  font-size:22px;
+}
+
+.upgrade-name{
+  font-weight:800;
+  font-size:14px;
+}
+
+.upgrade-desc{
+  color:#98a5c8;
+  font-size:11px;
+  margin-top:3px;
+}
+
+.cost{
+  color:#ffe36b;
+  font-size:13px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+
+.action{
+  border:0;
+  padding:13px;
+  border-radius:13px;
+  font-weight:800;
+  cursor:pointer;
+  background:#273456;
+  color:#fff;
+}
+
+.action:active{
+  transform:scale(.97);
+}
+
+.reset{
+  background:#3b2430;
+  color:#ffb8c9;
+}
+
+.message{
+  text-align:center;
+  min-height:22px;
+  margin-top:10px;
+  color:#b7c3e5;
+  font-size:13px;
+}
+
+@media(max-width:430px){
+  .panel{
+    padding:15px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  .coin-area{
+    height:235px;
+  }
+
+  .coin{
+    width:165px;
+    height:165px;
+  }
+
+  .coin-symbol{
+    font-size:78px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+  <div class="header">
+    <div class="logo">🎮 GameRush</div>
+    <a class="back" href="index.html">← Games</a>
+  </div>
+
+  <div class="panel">
+
+    <h1>🪙 Coin Clicker</h1>
+    <div class="subtitle">Tap • Upgrade • Automate • Become Rich</div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>COINS</span>
+        <strong id="coins">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>PER TAP</span>
+        <strong id="perTap">1</strong>
+      </div>
+
+      <div class="stat">
+        <span>PER SEC</span>
+        <strong id="perSec">0</strong>
+      </div>
+    </div>
+
+    <div class="coin-area" id="coinArea">
+      <div class="coin" id="coin">
+        <div class="coin-symbol">₹</div>
+      </div>
+    </div>
+
+    <div class="message" id="message">
+      Tap the coin to start earning!
+    </div>
+
+    <div class="upgrades">
+
+      <div class="section-title">⚡ Upgrades</div>
+
+      <button class="upgrade" id="tapUpgrade">
+        <div class="upgrade-left">
+          <div class="icon">👆</div>
+          <div>
+            <div class="upgrade-name">Power Tap</div>
+            <div class="upgrade-desc">
+              +1 coin per tap
+            </div>
+          </div>
+        </div>
+        <div class="cost" id="tapCost">10 🪙</div>
+      </button>
+
+      <button class="upgrade" id="multiplierUpgrade">
+        <div class="upgrade-left">
+          <div class="icon">🔥</div>
+          <div>
+            <div class="upgrade-name">Mega Tap</div>
+            <div class="upgrade-desc">
+              +5 coins per tap
+            </div>
+          </div>
+        </div>
+        <div class="cost" id="multiCost">100 🪙</div>
+      </button>
+
+      <button class="upgrade" id="autoUpgrade">
+        <div class="upgrade-left">
+          <div class="icon">🤖</div>
+          <div>
+            <div class="upgrade-name">Auto Miner</div>
+            <div class="upgrade-desc">
+              +1 coin every second
+            </div>
+          </div>
+        </div>
+        <div class="cost" id="autoCost">50 🪙</div>
+      </button>
+
+      <button class="upgrade" id="superAutoUpgrade">
+        <div class="upgrade-left">
+          <div class="icon">🚀</div>
+          <div>
+            <div class="upgrade-name">Super Miner</div>
+            <div class="upgrade-desc">
+              +5 coins every second
+            </div>
+          </div>
+        </div>
+        <div class="cost" id="superAutoCost">500 🪙</div>
+      </button>
+
+    </div>
+
+    <div class="actions">
+      <button class="action" id="saveBtn">💾 Save</button>
+      <button class="action reset" id="resetBtn">🔄 New Game</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const coin = document.getElementById("coin");
+const coinArea = document.getElementById("coinArea");
+
+const coinsEl = document.getElementById("coins");
+const perTapEl = document.getElementById("perTap");
+const perSecEl = document.getElementById("perSec");
+
+const tapUpgrade = document.getElementById("tapUpgrade");
+const multiplierUpgrade = document.getElementById("multiplierUpgrade");
+const autoUpgrade = document.getElementById("autoUpgrade");
+const superAutoUpgrade = document.getElementById("superAutoUpgrade");
+
+const tapCostEl = document.getElementById("tapCost");
+const multiCostEl = document.getElementById("multiCost");
+const autoCostEl = document.getElementById("autoCost");
+const superAutoCostEl = document.getElementById("superAutoCost");
+
+const message = document.getElementById("message");
+
+let game = {
+  coins: 0,
+  tapPower: 1,
+  autoPower: 0,
+  tapLevel: 0,
+  multiLevel: 0,
+  autoLevel: 0,
+  superAutoLevel: 0
+};
+
+let audioCtx = null;
+
+function sound(freq = 500, duration = 0.05){
+
+  try{
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.frequency.value = freq;
+    osc.type = "sine";
+
+    gain.gain.setValueAtTime(.06,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioCtx.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+
+  }catch(e){}
+}
+
+function format(n){
+  if(n >= 1000000000) return (n/1000000000).toFixed(1)+"B";
+  if(n >= 1000000) return (n/1000000).toFixed(1)+"M";
+  if(n >= 1000) return (n/1000).toFixed(1)+"K";
+  return Math.floor(n);
+}
+
+function tapCost(){
+  return Math.floor(10 * Math.pow(1.55,game.tapLevel));
+}
+
+function multiCost(){
+  return Math.floor(100 * Math.pow(1.8,game.multiLevel));
+}
+
+function autoCost(){
+  return Math.floor(50 * Math.pow(1.6,game.autoLevel));
+}
+
+function superAutoCost(){
+  return Math.floor(500 * Math.pow(1.85,game.superAutoLevel));
+}
+
+function update(){
+
+  coinsEl.textContent = format(game.coins);
+
+  perTapEl.textContent = format(game.tapPower);
+
+  perSecEl.textContent = format(game.autoPower);
+
+  tapCostEl.textContent = format(tapCost())+" 🪙";
+  multiCostEl.textContent = format(multiCost())+" 🪙";
+  autoCostEl.textContent = format(autoCost())+" 🪙";
+  superAutoCostEl.textContent = format(superAutoCost())+" 🪙";
+
+  tapUpgrade.classList.toggle(
+    "disabled",
+    game.coins < tapCost()
+  );
+
+  multiplierUpgrade.classList.toggle(
+    "disabled",
+    game.coins < multiCost()
+  );
+
+  autoUpgrade.classList.toggle(
+    "disabled",
+    game.coins < autoCost()
+  );
+
+  superAutoUpgrade.classList.toggle(
+    "disabled",
+    game.coins < superAutoCost()
+  );
+}
+
+function createPop(text){
+
+  const pop = document.createElement("div");
+
+  pop.className = "pop";
+  pop.textContent = "+" + text;
+
+  const rect = coin.getBoundingClientRect();
+  const area = coinArea.getBoundingClientRect();
+
+  pop.style.left =
+    (rect.left - area.left + rect.width/2 - 15 +
+    (Math.random()*50-25)) + "px";
+
+  pop.style.top =
+    (rect.top - area.top + rect.height/2 - 10) + "px";
+
+  coinArea.appendChild(pop);
+
+  setTimeout(()=>{
+    pop.remove();
+  },700);
+}
+
+coin.addEventListener("click",function(){
+
+  game.coins += game.tapPower;
+
+  createPop(format(game.tapPower));
+
+  sound(500 + Math.random()*120,.045);
+
+  message.textContent = "Nice! Keep tapping!";
+
+  update();
+});
+
+tapUpgrade.addEventListener("click",function(){
+
+  const cost = tapCost();
+
+  if(game.coins < cost){
+    message.textContent = "Not enough coins!";
+    sound(180,.08);
+    return;
+  }
+
+  game.coins -= cost;
+  game.tapLevel++;
+  game.tapPower += 1;
+
+  message.textContent = "Power Tap upgraded! 👆";
+
+  sound(700,.08);
+
+  update();
+});
+
+multiplierUpgrade.addEventListener("click",function(){
+
+  const cost = multiCost();
+
+  if(game.coins < cost){
+    message.textContent = "Not enough coins!";
+    sound(180,.08);
+    return;
+  }
+
+  game.coins -= cost;
+  game.multiLevel++;
+  game.tapPower += 5;
+
+  message.textContent = "Mega Tap upgraded! 🔥";
+
+  sound(850,.1);
+
+  update();
+});
+
+autoUpgrade.addEventListener("click",function(){
+
+  const cost = autoCost();
+
+  if(game.coins < cost){
+    message.textContent = "Not enough coins!";
+    sound(180,.08);
+    return;
+  }
+
+  game.coins -= cost;
+  game.autoLevel++;
+  game.autoPower += 1;
+
+  message.textContent = "Auto Miner activated! 🤖";
+
+  sound(750,.08);
+
+  update();
+});
+
+superAutoUpgrade.addEventListener("click",function(){
+
+  const cost = superAutoCost();
+
+  if(game.coins < cost){
+    message.textContent = "Not enough coins!";
+    sound(180,.08);
+    return;
+  }
+
+  game.coins -= cost;
+  game.superAutoLevel++;
+  game.autoPower += 5;
+
+  message.textContent = "Super Miner activated! 🚀";
+
+  sound(900,.1);
+
+  update();
+});
+
+setInterval(function(){
+
+  if(game.autoPower > 0){
+    game.coins += game.autoPower;
+    update();
+  }
+
+},1000);
+
+function saveGame(){
+
+  localStorage.setItem(
+    "gamerushCoinClicker",
+    JSON.stringify(game)
+  );
+
+  message.textContent = "Game saved! 💾";
+
+  sound(650,.07);
+}
+
+function loadGame(){
+
+  try{
+
+    const saved =
+      localStorage.getItem("gamerushCoinClicker");
+
+    if(saved){
+
+      const data = JSON.parse(saved);
+
+      game = {
+        coins:Number(data.coins)||0,
+        tapPower:Number(data.tapPower)||1,
+        autoPower:Number(data.autoPower)||0,
+        tapLevel:Number(data.tapLevel)||0,
+        multiLevel:Number(data.multiLevel)||0,
+        autoLevel:Number(data.autoLevel)||0,
+        superAutoLevel:Number(data.superAutoLevel)||0
+      };
+
+    }
+
+  }catch(e){}
+
+  update();
+}
+
+document.getElementById("saveBtn").addEventListener(
+  "click",
+  saveGame
+);
+
+document.getElementById("resetBtn").addEventListener(
+  "click",
+  function(){
+
+    if(confirm("Start a new Coin Clicker game?")){
+
+      game = {
+        coins:0,
+        tapPower:1,
+        autoPower:0,
+        tapLevel:0,
+        multiLevel:0,
+        autoLevel:0,
+        superAutoLevel:0
+      };
+
+      localStorage.removeItem("gamerushCoinClicker");
+
+      message.textContent = "New game started! 🪙";
+
+      sound(400,.08);
+
+      update();
+    }
+
+  }
+);
+
+window.addEventListener(
+  "beforeunload",
+  saveGame
+);
+
+loadGame();
+</script>
+
+</body>
+</html>
