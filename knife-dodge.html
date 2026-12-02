@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Knife Dodge - Free Arcade Game | GameRush</title>
+
+<meta name="description" content="Play Knife Dodge on GameRush. Dodge falling obstacles, collect coins, build combos and survive as long as possible in this fast arcade browser game.">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#252052 0%,#090b20 45%,#03040c 100%);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px;
+}
+
+.game-wrap{
+  width:100%;
+  max-width:850px;
+  text-align:center;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.logo span{
+  color:#00eaff;
+}
+
+.subtitle{
+  color:#929fc8;
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+.panel{
+  background:rgba(10,15,43,.9);
+  border:1px solid rgba(0,234,255,.2);
+  border-radius:22px;
+  padding:14px;
+  box-shadow:0 0 45px rgba(0,0,0,.35);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+  margin-bottom:10px;
+}
+
+.stat{
+  background:#121a3d;
+  border-radius:11px;
+  padding:8px 3px;
+}
+
+.stat small{
+  display:block;
+  color:#7e8bb7;
+  font-size:9px;
+  text-transform:uppercase;
+  margin-bottom:3px;
+}
+
+.stat strong{
+  font-size:16px;
+}
+
+#canvas{
+  display:block;
+  width:100%;
+  max-width:760px;
+  height:auto;
+  margin:auto;
+  background:#050817;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+  touch-action:none;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+button{
+  border:0;
+  color:#fff;
+  background:#172044;
+  border-radius:11px;
+  padding:10px 16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+#startBtn{
+  background:linear-gradient(135deg,#00d9ff,#006eff);
+}
+
+#restartBtn{
+  background:linear-gradient(135deg,#ff3c9e,#ff1744);
+}
+
+.help{
+  margin-top:10px;
+  color:#7f8bb2;
+  font-size:11px;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(2,3,13,.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:20;
+}
+
+.overlay-box{
+  width:min(400px,100%);
+  background:#11183b;
+  border:1px solid rgba(0,234,255,.25);
+  border-radius:22px;
+  padding:28px 20px;
+}
+
+.overlay-box h2{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.final-score{
+  font-size:50px;
+  font-weight:900;
+  color:#00eaff;
+  margin:8px 0;
+}
+
+.final-text{
+  color:#9aa6cb;
+  margin-bottom:18px;
+}
+
+@media(max-width:600px){
+
+  body{
+    padding:7px;
+  }
+
+  .panel{
+    padding:9px;
+    border-radius:17px;
+  }
+
+  .logo{
+    font-size:23px;
+  }
+
+  .stats{
+    gap:4px;
+  }
+
+  .stat{
+    padding:7px 2px;
+  }
+
+  .stat strong{
+    font-size:13px;
+  }
+
+  .stat small{
+    font-size:8px;
+  }
+
+  button{
+    padding:9px 12px;
+    font-size:11px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-wrap">
+
+  <div class="logo">🎮 <span>GameRush</span></div>
+
+  <div class="subtitle">
+    Knife Dodge — Survive the falling storm
+  </div>
+
+  <div class="panel">
+
+    <div class="stats">
+
+      <div class="stat">
+        <small>Score</small>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Combo</small>
+        <strong id="combo">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Coins</small>
+        <strong id="coins">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Level</small>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="stat">
+        <small>Best</small>
+        <strong id="best">0</strong>
+      </div>
+
+    </div>
+
+    <canvas id="canvas" width="760" height="600"></canvas>
+
+    <div class="controls">
+
+      <button id="startBtn">
+        ▶ Start
+      </button>
+
+      <button id="restartBtn">
+        ↻ Restart
+      </button>
+
+      <button id="soundBtn">
+        🔊 Sound ON
+      </button>
+
+    </div>
+
+    <div class="help">
+      Move with mouse / touch / arrow keys • Dodge red knives • Collect gold coins
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="overlay" id="gameOver">
+
+  <div class="overlay-box">
+
+    <h2>💥 Game Over</h2>
+
+    <div class="final-score" id="finalScore">
+      0
+    </div>
+
+    <div class="final-text" id="finalText">
+      How long can you survive?
+    </div>
+
+    <button id="playAgain">
+      ▶ Play Again
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const canvas =
+  document.getElementById("canvas");
+
+const ctx =
+  canvas.getContext("2d");
+
+const scoreEl =
+  document.getElementById("score");
+
+const comboEl =
+  document.getElementById("combo");
+
+const coinsEl =
+  document.getElementById("coins");
+
+const levelEl =
+  document.getElementById("level");
+
+const bestEl =
+  document.getElementById("best");
+
+const startBtn =
+  document.getElementById("startBtn");
+
+const restartBtn =
+  document.getElementById("restartBtn");
+
+const soundBtn =
+  document.getElementById("soundBtn");
+
+const gameOverBox =
+  document.getElementById("gameOver");
+
+const finalScore =
+  document.getElementById("finalScore");
+
+const finalText =
+  document.getElementById("finalText");
+
+const playAgain =
+  document.getElementById("playAgain");
+
+
+const W = canvas.width;
+const H = canvas.height;
+
+let running = false;
+let ended = false;
+
+let score = 0;
+let combo = 0;
+let coins = 0;
+let level = 1;
+
+let best =
+  Number(
+    localStorage.getItem("knifeDodgeBest") || 0
+  );
+
+bestEl.textContent = best;
+
+let player = {
+  x:W/2,
+  y:H-70,
+  width:42,
+  height:42,
+  targetX:W/2
+};
+
+let knives = [];
+let coinObjects = [];
+let particles = [];
+
+let lastTime = 0;
+let knifeTimer = 0;
+let coinTimer = 0;
+
+let spawnRate = 700;
+let knifeSpeed = 3;
+
+let soundOn = true;
+let audioCtx = null;
+
+let animationId;
+
+
+/* AUDIO */
+
+function initAudio(){
+
+  if(!soundOn) return;
+
+  if(!audioCtx){
+
+    audioCtx =
+      new (window.AudioContext ||
+           window.webkitAudioContext)();
+
+  }
+
+  if(audioCtx.state === "suspended"){
+    audioCtx.resume();
+  }
+
+}
+
+function beep(
+  frequency,
+  duration=.08,
+  type="sine",
+  volume=.035
+){
+
+  if(!soundOn) return;
+
+  initAudio();
+
+  const osc =
+    audioCtx.createOscillator();
+
+  const gain =
+    audioCtx.createGain();
+
+  osc.type = type;
+
+  osc.frequency.value =
+    frequency;
+
+  gain.gain.setValueAtTime(
+    volume,
+    audioCtx.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .001,
+    audioCtx.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+
+  osc.stop(
+    audioCtx.currentTime + duration
+  );
+
+}
+
+
+/* RESET */
+
+function resetGame(){
+
+  cancelAnimationFrame(animationId);
+
+  score = 0;
+  combo = 0;
+  coins = 0;
+  level = 1;
+
+  knives = [];
+  coinObjects = [];
+  particles = [];
+
+  knifeTimer = 0;
+  coinTimer = 0;
+
+  spawnRate = 700;
+  knifeSpeed = 3;
+
+  player.x = W/2;
+  player.targetX = W/2;
+
+  running = false;
+  ended = false;
+
+  gameOverBox.style.display = "none";
+
+  startBtn.textContent = "▶ Start";
+
+  updateStats();
+
+  draw();
+
+}
+
+
+/* START */
+
+function startGame(){
+
+  initAudio();
+
+  if(running) return;
+
+  if(ended){
+    resetGame();
+  }
+
+  running = true;
+  ended = false;
+
+  startBtn.textContent = "⏸ Pause";
+
+  lastTime =
+    performance.now();
+
+  animationId =
+    requestAnimationFrame(loop);
+
+  beep(550,.08,"square");
+
+}
+
+
+/* PAUSE */
+
+function pauseGame(){
+
+  if(!running) return;
+
+  running = false;
+
+  cancelAnimationFrame(animationId);
+
+  startBtn.textContent =
+    "▶ Resume";
+
+  draw();
+
+}
+
+
+/* LOOP */
+
+function loop(time){
+
+  if(!running) return;
+
+  const delta =
+    Math.min(
+      (time-lastTime)/16.67,
+      2
+    );
+
+  lastTime = time;
+
+  update(delta);
+
+  draw();
+
+  animationId =
+    requestAnimationFrame(loop);
+
+}
+
+
+/* UPDATE */
+
+function update(delta){
+
+  /* PLAYER */
+
+  player.x +=
+    (player.targetX-player.x)
+    * .18
+    * delta;
+
+  player.x =
+    Math.max(
+      28,
+      Math.min(
+        W-28,
+        player.x
+      )
+    );
+
+
+  /* DIFFICULTY */
+
+  level =
+    Math.floor(score/250)+1;
+
+  knifeSpeed =
+    Math.min(
+      10,
+      3 + level*.45
+    );
+
+  spawnRate =
+    Math.max(
+      240,
+      700 - level*38
+    );
+
+
+  /* KNIVES */
+
+  knifeTimer +=
+    delta * 16.67;
+
+  if(knifeTimer >= spawnRate){
+
+    knifeTimer = 0;
+
+    spawnKnife();
+
+    if(level >= 4 &&
+       Math.random() < .2){
+
+      spawnKnife();
+
+    }
+
+  }
+
+
+  knives.forEach(k=>{
+
+    k.y +=
+      k.speed * delta;
+
+    k.rotation +=
+      k.spin * delta;
+
+  });
+
+
+  /* COINS */
+
+  coinTimer +=
+    delta * 16.67;
+
+  if(coinTimer >= 1300){
+
+    coinTimer = 0;
+
+    spawnCoin();
+
+  }
+
+
+  coinObjects.forEach(c=>{
+
+    c.y +=
+      c.speed * delta;
+
+    c.rotation +=
+      .04 * delta;
+
+  });
+
+
+  checkCollisions();
+
+
+  knives =
+    knives.filter(
+      k=>k.y < H+80
+    );
+
+
+  coinObjects =
+    coinObjects.filter(
+      c=>c.y < H+50 && !c.collected
+    );
+
+
+  updateParticles(delta);
+
+}
+
+
+/* KNIFE */
+
+function spawnKnife(){
+
+  const width =
+    18 + Math.random()*8;
+
+  knives.push({
+
+    x:
+      25 + Math.random()*(W-50),
+
+    y:-50,
+
+    width:width,
+
+    height:65,
+
+    speed:
+      knifeSpeed *
+      (.8 + Math.random()*.55),
+
+    rotation:
+      Math.random()*Math.PI,
+
+    spin:
+      (Math.random()-.5)*.08
+
+  });
+
+}
+
+
+/* COIN */
+
+function spawnCoin(){
+
+  coinObjects.push({
+
+    x:
+      30 + Math.random()*(W-60),
+
+    y:-25,
+
+    radius:12,
+
+    speed:
+      2 + Math.random()*1.5,
+
+    rotation:0,
+
+    collected:false
+
+  });
+
+}
+
+
+/* COLLISION */
+
+function checkCollisions(){
+
+  const px =
+    player.x;
+
+  const py =
+    player.y;
+
+  for(const k of knives){
+
+    const dx =
+      Math.abs(
+        px-k.x
+      );
+
+    const dy =
+      Math.abs(
+        py-(k.y+25)
+      );
+
+    if(
+      dx < 30 &&
+      dy < 34
+    ){
+
+      createParticles(
+        px,
+        py,
+        "#ff1744",
+        35
+      );
+
+      beep(
+        120,
+        .25,
+        "sawtooth",
+        .06
+      );
+
+      endGame();
+
+      return;
+
+    }
+
+  }
+
+
+  for(const c of coinObjects){
+
+    if(c.collected) continue;
+
+    const dx =
+      px-c.x;
+
+    const dy =
+      py-c.y;
+
+    const distance =
+      Math.sqrt(
+        dx*dx+dy*dy
+      );
+
+    if(distance < 35){
+
+      c.collected = true;
+
+      coins++;
+
+      combo++;
+
+      score +=
+        25 + combo*3;
+
+      createParticles(
+        c.x,
+        c.y,
+        "#ffd43b",
+        15
+      );
+
+      beep(
+        900+combo*30,
+        .08,
+        "triangle",
+        .045
+      );
+
+      updateStats();
+
+    }
+
+  }
+
+}
+
+
+/* DRAW */
+
+function draw(){
+
+  drawBackground();
+
+  drawCoinObjects();
+
+  drawKnives();
+
+  drawPlayer();
+
+  drawParticles();
+
+
+  if(!running && !ended){
+
+    ctx.fillStyle =
+      "rgba(0,0,0,.3)";
+
+    ctx.fillRect(
+      0,
+      0,
+      W,
+      H
+    );
+
+    ctx.textAlign =
+      "center";
+
+    ctx.fillStyle =
+      "#fff";
+
+    ctx.font =
+      "bold 30px Arial";
+
+    ctx.fillText(
+      "KNIFE DODGE",
+      W/2,
+      H/2-20
+    );
+
+    ctx.font =
+      "16px Arial";
+
+    ctx.fillStyle =
+      "#9aa7cc";
+
+    ctx.fillText(
+      "Press Start to survive",
+      W/2,
+      H/2+15
+    );
+
+  }
+
+}
+
+
+/* BACKGROUND */
+
+function drawBackground(){
+
+  const gradient =
+    ctx.createLinearGradient(
+      0,
+      0,
+      0,
+      H
+    );
+
+  gradient.addColorStop(
+    0,
+    "#111632"
+  );
+
+  gradient.addColorStop(
+    1,
+    "#03050f"
+  );
+
+  ctx.fillStyle =
+    gradient;
+
+  ctx.fillRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+
+  /* grid */
+
+  ctx.strokeStyle =
+    "rgba(255,255,255,.035)";
+
+  ctx.lineWidth = 1;
+
+  for(let x=0;x<W;x+=40){
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,0);
+
+    ctx.lineTo(x,H);
+
+    ctx.stroke();
+
+  }
+
+  for(let y=0;y<H;y+=40){
+
+    ctx.beginPath();
+
+    ctx.moveTo(0,y);
+
+    ctx.lineTo(W,y);
+
+    ctx.stroke();
+
+  }
+
+
+  /* danger glow */
+
+  const danger =
+    ctx.createRadialGradient(
+      W/2,
+      H,
+      20,
+      W/2,
+      H,
+      300
+    );
+
+  danger.addColorStop(
+    0,
+    "rgba(255,30,80,.12)"
+  );
+
+  danger.addColorStop(
+    1,
+    "rgba(255,30,80,0)"
+  );
+
+  ctx.fillStyle =
+    danger;
+
+  ctx.fillRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+}
+
+
+/* PLAYER */
+
+function drawPlayer(){
+
+  ctx.save();
+
+  ctx.translate(
+    player.x,
+    player.y
+  );
+
+  ctx.shadowColor =
+    "#00eaff";
+
+  ctx.shadowBlur = 20;
+
+  ctx.fillStyle =
+    "#00eaff";
+
+  ctx.beginPath();
+
+  ctx.moveTo(
+    0,
+    -23
+  );
+
+  ctx.lineTo(
+    20,
+    17
+  );
+
+  ctx.lineTo(
+    0,
+    10
+  );
+
+  ctx.lineTo(
+    -20,
+    17
+  );
+
+  ctx.closePath();
+
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle =
+    "#fff";
+
+  ctx.beginPath();
+
+  ctx.arc(
+    0,
+    -3,
+    5,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+  ctx.restore();
+
+}
+
+
+/* KNIVES */
+
+function drawKnives(){
+
+  knives.forEach(k=>{
+
+    ctx.save();
+
+    ctx.translate(
+      k.x,
+      k.y
+    );
+
+    ctx.rotate(
+      k.rotation
+    );
+
+    ctx.shadowColor =
+      "#ff1744";
+
+    ctx.shadowBlur = 15;
+
+    /* blade */
+
+    ctx.fillStyle =
+      "#e8ecf7";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      0,
+      -32
+    );
+
+    ctx.lineTo(
+      7,
+      20
+    );
+
+    ctx.lineTo(
+      0,
+      28
+    );
+
+    ctx.lineTo(
+      -7,
+      20
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+
+
+    /* handle */
+
+    ctx.fillStyle =
+      "#ff1744";
+
+    ctx.fillRect(
+      -7,
+      24,
+      14,
+      20
+    );
+
+
+    ctx.fillStyle =
+      "#151a2e";
+
+    ctx.fillRect(
+      -9,
+      42,
+      18,
+      5
+    );
+
+    ctx.restore();
+
+  });
+
+}
+
+
+/* COINS */
+
+function drawCoinObjects(){
+
+  coinObjects.forEach(c=>{
+
+    if(c.collected) return;
+
+    ctx.save();
+
+    ctx.translate(
+      c.x,
+      c.y
+    );
+
+    ctx.rotate(
+      c.rotation
+    );
+
+    ctx.shadowColor =
+      "#ffd43b";
+
+    ctx.shadowBlur = 18;
+
+    ctx.fillStyle =
+      "#ffd43b";
+
+    ctx.beginPath();
+
+    ctx.arc(
+      0,
+      0,
+      c.radius,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle =
+      "#8b5d00";
+
+    ctx.font =
+      "bold 13px Arial";
+
+    ctx.textAlign =
+      "center";
+
+    ctx.textBaseline =
+      "middle";
+
+    ctx.fillText(
+      "$",
+      0,
+      1
+    );
+
+    ctx.restore();
+
+  });
+
+}
+
+
+/* PARTICLES */
+
+function createParticles(
+  x,
+  y,
+  color,
+  amount
+){
+
+  for(
+    let i=0;
+    i<amount;
+    i++
+  ){
+
+    const angle =
+      Math.random() *
+      Math.PI*2;
+
+    const speed =
+      1 + Math.random()*4;
+
+    particles.push({
+
+      x:x,
+      y:y,
+
+      vx:
+        Math.cos(angle)*speed,
+
+      vy:
+        Math.sin(angle)*speed,
+
+      life:1,
+
+      color:color,
+
+      size:
+        2+Math.random()*4
+
+    });
+
+  }
+
+}
+
+
+function updateParticles(delta){
+
+  particles.forEach(p=>{
+
+    p.x +=
+      p.vx*delta;
+
+    p.y +=
+      p.vy*delta;
+
+    p.vy +=
+      .08*delta;
+
+    p.life -=
+      .025*delta;
+
+  });
+
+  particles =
+    particles.filter(
+      p=>p.life>0
+    );
+
+}
+
+
+function drawParticles(){
+
+  particles.forEach(p=>{
+
+    ctx.save();
+
+    ctx.globalAlpha =
+      p.life;
+
+    ctx.fillStyle =
+      p.color;
+
+    ctx.shadowColor =
+      p.color;
+
+    ctx.shadowBlur = 10;
+
+    ctx.fillRect(
+      p.x,
+      p.y,
+      p.size,
+      p.size
+    );
+
+    ctx.restore();
+
+  });
+
+}
+
+
+/* GAME OVER */
+
+function endGame(){
+
+  running = false;
+  ended = true;
+
+  cancelAnimationFrame(
+    animationId
+  );
+
+  startBtn.textContent =
+    "▶ Start";
+
+  if(score > best){
+
+    best = score;
+
+    localStorage.setItem(
+      "knifeDodgeBest",
+      best
+    );
+
+    finalText.textContent =
+      "🔥 NEW HIGH SCORE! Incredible dodge skills!";
+
+  }else if(score >= 1000){
+
+    finalText.textContent =
+      "⚡ Amazing! You survived the storm.";
+
+  }else if(score >= 500){
+
+    finalText.textContent =
+      "🔥 Great run! Can you go even higher?";
+
+  }else{
+
+    finalText.textContent =
+      "Keep moving! Your next run can be much better.";
+
+  }
+
+  finalScore.textContent =
+    score;
+
+  gameOverBox.style.display =
+    "flex";
+
+  updateStats();
+
+}
+
+
+/* STATS */
+
+function updateStats(){
+
+  scoreEl.textContent =
+    score;
+
+  comboEl.textContent =
+    combo;
+
+  coinsEl.textContent =
+    coins;
+
+  levelEl.textContent =
+    level;
+
+  bestEl.textContent =
+    best;
+
+}
+
+
+/* MOUSE / TOUCH */
+
+function movePlayer(clientX){
+
+  const rect =
+    canvas.getBoundingClientRect();
+
+  const scaleX =
+    W/rect.width;
+
+  player.targetX =
+    (clientX-rect.left)
+    * scaleX;
+
+}
+
+canvas.addEventListener(
+  "pointermove",
+  e=>{
+    movePlayer(e.clientX);
+  }
+);
+
+canvas.addEventListener(
+  "pointerdown",
+  e=>{
+    initAudio();
+    movePlayer(e.clientX);
+  }
+);
+
+
+/* KEYBOARD */
+
+document.addEventListener(
+  "keydown",
+  e=>{
+
+    if(
+      e.code==="ArrowLeft"
+    ){
+
+      e.preventDefault();
+
+      player.targetX -= 55;
+
+    }
+
+    if(
+      e.code==="ArrowRight"
+    ){
+
+      e.preventDefault();
+
+      player.targetX += 55;
+
+    }
+
+    player.targetX =
+      Math.max(
+        25,
+        Math.min(
+          W-25,
+          player.targetX
+        )
+      );
+
+
+    if(e.code==="Space"){
+
+      e.preventDefault();
+
+      if(running){
+        pauseGame();
+      }else{
+        startGame();
+      }
+
+    }
+
+  }
+);
+
+
+/* BUTTONS */
+
+startBtn.addEventListener(
+  "click",
+  ()=>{
+
+    if(running){
+      pauseGame();
+    }else{
+      startGame();
+    }
+
+  }
+);
+
+
+restartBtn.addEventListener(
+  "click",
+  ()=>{
+
+    initAudio();
+
+    resetGame();
+
+    startGame();
+
+  }
+);
+
+
+playAgain.addEventListener(
+  "click",
+  ()=>{
+
+    resetGame();
+
+    startGame();
+
+  }
+);
+
+
+soundBtn.addEventListener(
+  "click",
+  ()=>{
+
+    soundOn =
+      !soundOn;
+
+    soundBtn.textContent =
+      soundOn
+        ? "🔊 Sound ON"
+        : "🔇 Sound OFF";
+
+    if(soundOn){
+      initAudio();
+    }
+
+  }
+);
+
+
+/* START */
+
+resetGame();
+
+</script>
+
+</body>
+</html>
