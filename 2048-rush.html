@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>2048 Rush - Free Online Puzzle Game | GameRush</title>
+<meta name="description" content="Play 2048 Rush free on GameRush. Slide matching tiles, build the 2048 tile, beat your high score and challenge yourself again. Mobile and desktop friendly.">
+<meta name="keywords" content="2048 game, 2048 rush, free puzzle game, online 2048, mobile puzzle game, GameRush">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/2048-rush.html">
+
+<meta property="og:title" content="2048 Rush - GameRush">
+<meta property="og:description" content="Slide, combine and reach 2048 in this addictive free puzzle game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agupta732-cyber.github.io/gamerush/2048-rush.html">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(124,58,237,.22),transparent 30%),
+    radial-gradient(circle at 80% 80%,rgba(6,182,212,.16),transparent 30%),
+    #080b14;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+}
+
+.wrap{
+  width:100%;
+  max-width:620px;
+  padding:18px 14px 35px;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.logo{
+  text-decoration:none;
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{
+  color:#8b5cf6;
+}
+
+.home{
+  text-decoration:none;
+  color:#cbd5e1;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  padding:9px 14px;
+  border-radius:12px;
+  font-size:13px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:16px;
+}
+
+.title h1{
+  font-size:clamp(32px,8vw,52px);
+  line-height:1;
+  margin-bottom:8px;
+  font-weight:900;
+  background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.title p{
+  color:#94a3b8;
+  font-size:14px;
+}
+
+.scoreRow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.scoreBox{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;
+  padding:11px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+
+.scoreLabel{
+  color:#94a3b8;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+
+.score{
+  font-size:25px;
+  font-weight:900;
+}
+
+.buttons{
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  color:#fff;
+  font-weight:800;
+  border-radius:13px;
+  padding:12px 15px;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  box-shadow:0 8px 22px rgba(79,70,229,.28);
+  flex:1;
+  font-size:14px;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+button.secondary{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:none;
+}
+
+.boardWrap{
+  position:relative;
+  width:100%;
+  max-width:560px;
+  margin:auto;
+  touch-action:none;
+}
+
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  padding:10px;
+  border-radius:20px;
+  background:rgba(30,41,59,.9);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.35),
+    inset 0 0 25px rgba(255,255,255,.02);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:10px;
+  width:100%;
+  height:100%;
+}
+
+.cell{
+  border-radius:14px;
+  background:rgba(255,255,255,.055);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(255,255,255,.12);
+  font-size:clamp(22px,8vw,42px);
+  font-weight:900;
+}
+
+.tiles{
+  position:absolute;
+  inset:10px;
+  pointer-events:none;
+}
+
+.tile{
+  position:absolute;
+  width:calc((100% - 30px)/4);
+  height:calc((100% - 30px)/4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  font-size:clamp(22px,8vw,42px);
+  font-weight:900;
+  transition:
+    left .13s ease,
+    top .13s ease,
+    transform .13s ease,
+    opacity .13s ease;
+  text-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+.tile.new{
+  animation:pop .18s ease-out;
+}
+
+.tile.merge{
+  animation:merge .2s ease-out;
+}
+
+@keyframes pop{
+  0%{transform:scale(.2);opacity:.2}
+  80%{transform:scale(1.08)}
+  100%{transform:scale(1);opacity:1}
+}
+
+@keyframes merge{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+
+.tile[data-value="2"]{
+  background:#eee4da;
+  color:#4a3f38;
+}
+
+.tile[data-value="4"]{
+  background:#ede0c8;
+  color:#4a3f38;
+}
+
+.tile[data-value="8"]{
+  background:#f2b179;
+}
+
+.tile[data-value="16"]{
+  background:#f59563;
+}
+
+.tile[data-value="32"]{
+  background:#f67c5f;
+}
+
+.tile[data-value="64"]{
+  background:#f65e3b;
+}
+
+.tile[data-value="128"]{
+  background:#edcf72;
+  box-shadow:0 0 20px rgba(237,207,114,.3);
+}
+
+.tile[data-value="256"]{
+  background:#edcc61;
+  box-shadow:0 0 24px rgba(237,204,97,.35);
+}
+
+.tile[data-value="512"]{
+  background:#edc850;
+  box-shadow:0 0 28px rgba(237,200,80,.4);
+}
+
+.tile[data-value="1024"]{
+  background:#edc53f;
+  box-shadow:0 0 32px rgba(237,197,63,.45);
+}
+
+.tile[data-value="2048"]{
+  background:linear-gradient(135deg,#facc15,#f97316);
+  box-shadow:
+    0 0 25px rgba(250,204,21,.55),
+    0 0 55px rgba(249,115,22,.25);
+  animation:winGlow 1s infinite alternate;
+}
+
+@keyframes winGlow{
+  from{box-shadow:0 0 20px rgba(250,204,21,.4)}
+  to{box-shadow:0 0 45px rgba(250,204,21,.85)}
+}
+
+.tile[data-value="4096"],
+.tile[data-value="8192"]{
+  background:linear-gradient(135deg,#a855f7,#ec4899);
+  box-shadow:0 0 35px rgba(168,85,247,.5);
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  border-radius:20px;
+  background:rgba(4,7,15,.78);
+  backdrop-filter:blur(5px);
+  z-index:20;
+  text-align:center;
+  padding:20px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.overlayCard{
+  width:100%;
+  max-width:340px;
+  padding:25px 20px;
+  border-radius:22px;
+  background:rgba(15,23,42,.95);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+.overlayCard h2{
+  font-size:34px;
+  margin-bottom:8px;
+}
+
+.overlayCard p{
+  color:#94a3b8;
+  margin-bottom:18px;
+}
+
+.info{
+  margin-top:18px;
+  padding:16px;
+  border-radius:17px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.info h2{
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.info p{
+  color:#94a3b8;
+  line-height:1.6;
+  font-size:13px;
+}
+
+.controls{
+  margin-top:13px;
+  text-align:center;
+  color:#64748b;
+  font-size:12px;
+}
+
+.keys{
+  display:inline-flex;
+  gap:5px;
+  margin-top:7px;
+}
+
+.key{
+  min-width:28px;
+  padding:6px 7px;
+  border-radius:7px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.12);
+  padding:10px 16px;
+  border-radius:12px;
+  font-size:13px;
+  transition:.25s;
+  z-index:100;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:430px){
+  .wrap{
+    padding:14px 10px 28px;
+  }
+
+  .board{
+    padding:7px;
+    border-radius:17px;
+  }
+
+  .tiles{
+    inset:7px;
+  }
+
+  .grid{
+    gap:7px;
+  }
+
+  .tile{
+    width:calc((100% - 21px)/4);
+    height:calc((100% - 21px)/4);
+    border-radius:11px;
+  }
+
+  .cell{
+    border-radius:11px;
+  }
+
+  .buttons button{
+    padding:11px 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <a class="logo" href="index.html">Game<span>Rush</span></a>
+    <a class="home" href="index.html">← Games</a>
+  </div>
+
+  <div class="title">
+    <h1>2048 RUSH</h1>
+    <p>Slide • Combine • Reach 2048</p>
+  </div>
+
+  <div class="scoreRow">
+    <div class="scoreBox">
+      <div class="scoreLabel">Score</div>
+      <div class="score" id="score">0</div>
+    </div>
+
+    <div class="scoreBox">
+      <div class="scoreLabel">Best</div>
+      <div class="score" id="best">0</div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button id="newBtn">New Game</button>
+    <button class="secondary" id="undoBtn">↶ Undo</button>
+  </div>
+
+  <div class="boardWrap" id="boardWrap">
+
+    <div class="board">
+
+      <div class="grid">
+        <div class="cell">2</div>
+        <div class="cell">4</div>
+        <div class="cell">8</div>
+        <div class="cell">16</div>
+
+        <div class="cell">32</div>
+        <div class="cell">64</div>
+        <div class="cell">128</div>
+        <div class="cell">256</div>
+
+        <div class="cell">512</div>
+        <div class="cell">1024</div>
+        <div class="cell">2048</div>
+        <div class="cell">4</div>
+
+        <div class="cell">8</div>
+        <div class="cell">16</div>
+        <div class="cell">32</div>
+        <div class="cell">64</div>
+      </div>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="overlay" id="overlay">
+        <div class="overlayCard">
+          <h2 id="overlayTitle">Game Over</h2>
+          <p id="overlayText">No more moves.</p>
+          <button id="overlayBtn">Play Again</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls">
+    Swipe on mobile or use your keyboard
+    <div class="keys">
+      <span class="key">↑</span>
+      <span class="key">↓</span>
+      <span class="key">←</span>
+      <span class="key">→</span>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2>How to Play</h2>
+    <p>
+      Swipe or use the arrow keys to move the tiles.
+      When two tiles with the same number touch, they merge into one.
+      Keep combining numbers and try to create the legendary
+      <strong>2048</strong> tile.
+    </p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Nice move!</div>
+
+<script>
+const SIZE = 4;
+
+let board = [];
+let score = 0;
+let best = Number(localStorage.getItem("gamerush2048Best") || 0);
+let previousState = null;
+let won = false;
+let locked = false;
+
+const tilesEl = document.getElementById("tiles");
+const scoreEl = document.getElementById("score");
+const bestEl = document.getElementById("best");
+const overlay = document.getElementById("overlay");
+const overlayTitle = document.getElementById("overlayTitle");
+const overlayText = document.getElementById("overlayText");
+const overlayBtn = document.getElementById("overlayBtn");
+const toast = document.getElementById("toast");
+
+bestEl.textContent = best;
+
+function emptyBoard(){
+  return Array.from({length:SIZE},()=>Array(SIZE).fill(0));
+}
+
+function startGame(){
+  board = emptyBoard();
+  score = 0;
+  previousState = null;
+  won = false;
+  locked = false;
+
+  overlay.classList.remove("show");
+
+  addRandomTile();
+  addRandomTile();
+
+  update();
+}
+
+function cloneState(){
+  return {
+    board: board.map(row=>row.slice()),
+    score: score
+  };
+}
+
+function restoreState(state){
+  if(!state) return;
+
+  board = state.board.map(row=>row.slice());
+  score = state.score;
+
+  overlay.classList.remove("show");
+  locked = false;
+
+  update();
+}
+
+function emptyCells(){
+  const cells=[];
+
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      if(board[r][c]===0){
+        cells.push({r,c});
+      }
+    }
+  }
+
+  return cells;
+}
+
+function addRandomTile(){
+  const cells=emptyCells();
+
+  if(!cells.length) return;
+
+  const spot=cells[Math.floor(Math.random()*cells.length)];
+
+  board[spot.r][spot.c] = Math.random()<0.9 ? 2 : 4;
+}
+
+function compress(line){
+  return line.filter(v=>v!==0);
+}
+
+function mergeLine(line){
+  let result=[];
+  let gained=0;
+
+  for(let i=0;i<line.length;i++){
+
+    if(line[i]===line[i+1]){
+      const value=line[i]*2;
+
+      result.push(value);
+      gained+=value;
+      i++;
+    }else{
+      result.push(line[i]);
+    }
+
+  }
+
+  while(result.length<SIZE){
+    result.push(0);
+  }
+
+  return {line:result,gained};
+}
+
+function moveLeft(){
+
+  let moved=false;
+  let gained=0;
+
+  for(let r=0;r<SIZE;r++){
+
+    const original=board[r].slice();
+
+    const compact=compress(original);
+    const merged=mergeLine(compact);
+
+    board[r]=merged.line;
+    gained+=merged.gained;
+
+    if(original.join(",")!==board[r].join(",")){
+      moved=true;
+    }
+  }
+
+  return {moved,gained};
+}
+
+function moveRight(){
+
+  let moved=false;
+  let gained=0;
+
+  for(let r=0;r<SIZE;r++){
+
+    const original=board[r].slice();
+
+    const reversed=compress(original.slice().reverse());
+    const merged=mergeLine(reversed);
+
+    board[r]=merged.line.reverse();
+    gained+=merged.gained;
+
+    if(original.join(",")!==board[r].join(",")){
+      moved=true;
+    }
+  }
+
+  return {moved,gained};
+}
+
+function moveUp(){
+
+  let moved=false;
+  let gained=0;
+
+  for(let c=0;c<SIZE;c++){
+
+    let original=[];
+
+    for(let r=0;r<SIZE;r++){
+      original.push(board[r][c]);
+    }
+
+    const compact=compress(original);
+    const merged=mergeLine(compact);
+
+    for(let r=0;r<SIZE;r++){
+      board[r][c]=merged.line[r];
+    }
+
+    gained+=merged.gained;
+
+    if(original.join(",")!==merged.line.join(",")){
+      moved=true;
+    }
+  }
+
+  return {moved,gained};
+}
+
+function moveDown(){
+
+  let moved=false;
+  let gained=0;
+
+  for(let c=0;c<SIZE;c++){
+
+    let original=[];
+
+    for(let r=0;r<SIZE;r++){
+      original.push(board[r][c]);
+    }
+
+    const reversed=compress(original.slice().reverse());
+    const merged=mergeLine(reversed);
+    const result=merged.line.reverse();
+
+    for(let r=0;r<SIZE;r++){
+      board[r][c]=result[r];
+    }
+
+    gained+=merged.gained;
+
+    if(original.join(",")!==result.join(",")){
+      moved=true;
+    }
+  }
+
+  return {moved,gained};
+}
+
+function performMove(direction){
+
+  if(locked) return;
+
+  previousState=cloneState();
+
+  let result;
+
+  if(direction==="left") result=moveLeft();
+  if(direction==="right") result=moveRight();
+  if(direction==="up") result=moveUp();
+  if(direction==="down") result=moveDown();
+
+  if(!result.moved){
+    previousState=null;
+    checkGameOver();
+    return;
+  }
+
+  score+=result.gained;
+
+  if(score>best){
+    best=score;
+    localStorage.setItem("gamerush2048Best",best);
+  }
+
+  addRandomTile();
+
+  playMoveSound();
+
+  if(result.gained>0){
+    showToast("+"+result.gained);
+  }
+
+  update();
+
+  if(!won && has2048()){
+    won=true;
+    setTimeout(()=>{
+      showOverlay(
+        "🎉 2048!",
+        "Amazing! You reached 2048. Keep going or start a new run.",
+        "Keep Playing"
+      );
+    },180);
+  }
+
+  if(!has2048() && has2048()){
+    return;
+  }
+
+  setTimeout(checkGameOver,120);
+}
+
+function has2048(){
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      if(board[r][c]>=2048) return true;
+    }
+  }
+
+  return false;
+}
+
+function canMove(){
+
+  if(emptyCells().length>0) return true;
+
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+
+      const value=board[r][c];
+
+      if(c<SIZE-1 && value===board[r][c+1]) return true;
+      if(r<SIZE-1 && value===board[r+1][c]) return true;
+
+    }
+  }
+
+  return false;
+}
+
+function checkGameOver(){
+
+  if(!canMove()){
+    showOverlay(
+      "Game Over",
+      "No more moves. Your score: "+score,
+      "Play Again"
+    );
+  }
+}
+
+function showOverlay(title,text,buttonText){
+
+  overlayTitle.textContent=title;
+  overlayText.textContent=text;
+  overlayBtn.textContent=buttonText;
+
+  overlay.classList.add("show");
+}
+
+function update(){
+
+  scoreEl.textContent=score;
+  bestEl.textContent=best;
+
+  renderTiles();
+}
+
+function positionFor(row,col){
+
+  return {
+    left:`calc(${col} * (25% + 0px) + ${col*2.5}px)`,
+    top:`calc(${row} * (25% + 0px) + ${row*2.5}px)`
+  };
+}
+
+function renderTiles(){
+
+  tilesEl.innerHTML="";
+
+  for(let r=0;r<SIZE;r++){
+
+    for(let c=0;c<SIZE;c++){
+
+      const value=board[r][c];
+
+      if(!value) continue;
+
+      const tile=document.createElement("div");
+
+      tile.className="tile";
+      tile.dataset.value=value;
+      tile.textContent=value;
+
+      const pos=positionFor(r,c);
+
+      tile.style.left=pos.left;
+      tile.style.top=pos.top;
+
+      if(value===2 || value===4){
+        tile.style.color="#493f38";
+      }
+
+      if(value>=1024){
+        tile.style.fontSize="clamp(17px,6vw,32px)";
+      }
+
+      tilesEl.appendChild(tile);
+    }
+  }
+}
+
+function showToast(message){
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },650);
+}
+
+/* Sound */
+
+let audioCtx=null;
+
+function soundContext(){
+
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if(audioCtx.state==="suspended"){
+    audioCtx.resume();
+  }
+
+  return audioCtx;
+}
+
+function playMoveSound(){
+
+  try{
+
+    const ctx=soundContext();
+
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+
+    osc.type="sine";
+    osc.frequency.value=330;
+
+    gain.gain.setValueAtTime(.035,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime+.08);
+
+  }catch(e){}
+}
+
+function playClickSound(){
+
+  try{
+
+    const ctx=soundContext();
+
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+
+    osc.type="triangle";
+    osc.frequency.value=500;
+
+    gain.gain.setValueAtTime(.04,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.1);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime+.1);
+
+  }catch(e){}
+}
+
+/* Keyboard */
+
+document.addEventListener("keydown",function(e){
+
+  const keys={
+    ArrowLeft:"left",
+    ArrowRight:"right",
+    ArrowUp:"up",
+    ArrowDown:"down"
+  };
+
+  if(keys[e.key]){
+
+    e.preventDefault();
+
+    performMove(keys[e.key]);
+  }
+
+});
+
+/* Touch / Swipe */
+
+let startX=0;
+let startY=0;
+let touching=false;
+
+const boardWrap=document.getElementById("boardWrap");
+
+boardWrap.addEventListener("touchstart",function(e){
+
+  if(!e.touches[0]) return;
+
+  startX=e.touches[0].clientX;
+  startY=e.touches[0].clientY;
+  touching=true;
+
+},{passive:true});
+
+boardWrap.addEventListener("touchmove",function(e){
+
+  if(touching){
+    e.preventDefault();
+  }
+
+},{passive:false});
+
+boardWrap.addEventListener("touchend",function(e){
+
+  if(!touching || !e.changedTouches[0]) return;
+
+  const endX=e.changedTouches[0].clientX;
+  const endY=e.changedTouches[0].clientY;
+
+  const dx=endX-startX;
+  const dy=endY-startY;
+
+  touching=false;
+
+  const distance=Math.max(Math.abs(dx),Math.abs(dy));
+
+  if(distance<25) return;
+
+  if(Math.abs(dx)>Math.abs(dy)){
+    performMove(dx>0 ? "right" : "left");
+  }else{
+    performMove(dy>0 ? "down" : "up");
+  }
+
+},{passive:true});
+
+/* Buttons */
+
+document.getElementById("newBtn").addEventListener("click",function(){
+
+  playClickSound();
+  startGame();
+
+});
+
+document.getElementById("undoBtn").addEventListener("click",function(){
+
+  if(previousState){
+
+    playClickSound();
+    restoreState(previousState);
+    previousState=null;
+
+    showToast("Move undone");
+
+  }else{
+
+    showToast("Nothing to undo");
+
+  }
+
+});
+
+overlayBtn.addEventListener("click",function(){
+
+  playClickSound();
+
+  if(won && overlayTitle.textContent.includes("2048")){
+
+    overlay.classList.remove("show");
+    locked=false;
+
+  }else{
+
+    startGame();
+
+  }
+
+});
+
+/* Start */
+
+startGame();
+
+</script>
+
+</body>
+</html>
