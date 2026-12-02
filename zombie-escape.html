@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Zombie Escape - GameRush</title>
+<meta name="description" content="Play Zombie Escape free online. Run, dodge zombies, collect coins and survive as long as possible.">
+<meta name="robots" content="index,follow">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#050713;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.top{
+  width:100%;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#080d20;
+  border-bottom:1px solid #182244;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:900;
+  color:#00eaff;
+  text-decoration:none;
+}
+
+.home{
+  color:#9ba8d1;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.wrap{
+  width:min(850px,94%);
+  margin:20px auto 40px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.title h1{
+  font-size:34px;
+  margin-bottom:6px;
+}
+
+.title p{
+  color:#8e9abe;
+  font-size:13px;
+}
+
+.hud{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+  margin-bottom:10px;
+}
+
+.box{
+  background:#0d1430;
+  border:1px solid #1b2850;
+  border-radius:10px;
+  padding:9px 4px;
+  text-align:center;
+}
+
+.box small{
+  display:block;
+  color:#7180aa;
+  font-size:9px;
+  text-transform:uppercase;
+  margin-bottom:3px;
+}
+
+.box strong{
+  font-size:16px;
+}
+
+#game{
+  width:100%;
+  display:block;
+  background:#080d18;
+  border:2px solid #1c2a50;
+  border-radius:15px;
+  box-shadow:0 0 35px rgba(0,234,255,.08);
+  touch-action:none;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+
+button{
+  border:0;
+  border-radius:11px;
+  padding:11px 18px;
+  background:#111b3b;
+  color:#fff;
+  border:1px solid #25345f;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#172653;
+}
+
+.start{
+  background:linear-gradient(135deg,#00d9ff,#006eff);
+  color:#03101a;
+}
+
+.info{
+  text-align:center;
+  color:#7886ad;
+  font-size:12px;
+  margin-top:12px;
+}
+
+.touch{
+  display:none;
+  width:230px;
+  margin:15px auto 0;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.touch button{
+  height:52px;
+  font-size:20px;
+  padding:0;
+  background:#101a39;
+}
+
+.touch .up{grid-column:2}
+.touch .left{grid-column:1}
+.touch .down{grid-column:2}
+.touch .right{grid-column:3}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(2,4,12,.82);
+  backdrop-filter:blur(7px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:50;
+}
+
+.panel{
+  width:min(400px,100%);
+  text-align:center;
+  background:#0b1230;
+  border:1px solid #263664;
+  border-radius:22px;
+  padding:30px 22px;
+  box-shadow:0 20px 80px #000;
+}
+
+.panel .emoji{
+  font-size:55px;
+  margin-bottom:10px;
+}
+
+.panel h2{
+  font-size:28px;
+  margin-bottom:8px;
+}
+
+.panel p{
+  color:#8997bd;
+  line-height:1.6;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.big{
+  width:100%;
+  padding:14px;
+  background:linear-gradient(135deg,#00eaff,#006eff);
+  color:#03101a;
+  font-size:15px;
+}
+
+.hidden{
+  display:none;
+}
+
+@media(max-width:600px){
+
+  .hud{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .box:nth-child(4),
+  .box:nth-child(5){
+    display:none;
+  }
+
+  .title h1{
+    font-size:28px;
+  }
+
+  .touch{
+    display:grid;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <a class="logo" href="index.html">🎮 GameRush</a>
+  <a class="home" href="index.html">← All Games</a>
+</header>
+
+<main class="wrap">
+
+  <div class="title">
+    <h1>🧟 Zombie Escape</h1>
+    <p>Run. Dodge. Survive. How long can you escape?</p>
+  </div>
+
+  <div class="hud">
+
+    <div class="box">
+      <small>Score</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="box">
+      <small>Coins</small>
+      <strong id="coins">0</strong>
+    </div>
+
+    <div class="box">
+      <small>Level</small>
+      <strong id="level">1</strong>
+    </div>
+
+    <div class="box">
+      <small>Health</small>
+      <strong id="health">❤️❤️❤️</strong>
+    </div>
+
+    <div class="box">
+      <small>Best</small>
+      <strong id="best">0</strong>
+    </div>
+
+  </div>
+
+  <canvas id="game" width="800" height="500"></canvas>
+
+  <div class="controls">
+
+    <button class="start" id="startBtn">
+      ▶ Start Game
+    </button>
+
+    <button id="pauseBtn">
+      ⏸ Pause
+    </button>
+
+    <button id="soundBtn">
+      🔊 Sound
+    </button>
+
+  </div>
+
+  <div class="touch">
+    <button class="up" data-key="ArrowUp">▲</button>
+    <button class="left" data-key="ArrowLeft">◀</button>
+    <button class="down" data-key="ArrowDown">▼</button>
+    <button class="right" data-key="ArrowRight">▶</button>
+  </div>
+
+  <div class="info">
+    Keyboard: Arrow Keys / WASD · Collect coins · Avoid zombies · Survive!
+  </div>
+
+</main>
+
+
+<div class="overlay" id="overlay">
+
+  <div class="panel">
+
+    <div class="emoji">🧟</div>
+
+    <h2 id="panelTitle">
+      Zombie Escape
+    </h2>
+
+    <p id="panelText">
+      Zombies are coming! Move around the arena, collect coins and survive
+      for as long as possible.
+    </p>
+
+    <button class="big" id="panelBtn">
+      ▶ START ESCAPE
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const scoreEl = document.getElementById("score");
+const coinsEl = document.getElementById("coins");
+const levelEl = document.getElementById("level");
+const healthEl = document.getElementById("health");
+const bestEl = document.getElementById("best");
+
+const overlay = document.getElementById("overlay");
+const panelTitle = document.getElementById("panelTitle");
+const panelText = document.getElementById("panelText");
+const panelBtn = document.getElementById("panelBtn");
+
+const startBtn = document.getElementById("startBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const soundBtn = document.getElementById("soundBtn");
+
+let W = canvas.width;
+let H = canvas.height;
+
+let running = false;
+let paused = false;
+let soundOn = true;
+
+let score = 0;
+let coins = 0;
+let level = 1;
+let health = 3;
+
+let best = Number(localStorage.getItem("zombieEscapeBest") || 0);
+
+bestEl.textContent = best;
+
+const keys = {};
+
+let zombies = [];
+let coinItems = [];
+let particles = [];
+let powerups = [];
+
+let lastTime = 0;
+let spawnTimer = 0;
+let coinTimer = 0;
+let powerTimer = 0;
+let survivalTimer = 0;
+
+let audioCtx = null;
+
+const player = {
+  x:W/2,
+  y:H/2,
+  r:15,
+  speed:230,
+  inv:0
+};
+
+
+function resizeCanvas(){
+
+  const ratio = W/H;
+
+  let width =
+    Math.min(800, window.innerWidth * .94);
+
+  canvas.style.width = width + "px";
+  canvas.style.height =
+    (width / ratio) + "px";
+
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+
+
+function initAudio(){
+
+  if(!audioCtx){
+    audioCtx =
+      new (window.AudioContext ||
+      window.webkitAudioContext)();
+  }
+
+}
+
+
+function beep(freq,duration,type="sine"){
+
+  if(!soundOn) return;
+
+  try{
+
+    initAudio();
+
+    const osc =
+      audioCtx.createOscillator();
+
+    const gain =
+      audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(
+      .05,
+      audioCtx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioCtx.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+
+    osc.stop(
+      audioCtx.currentTime + duration
+    );
+
+  }catch(e){}
+
+}
+
+
+function resetGame(){
+
+  score = 0;
+  coins = 0;
+  level = 1;
+  health = 3;
+
+  zombies = [];
+  coinItems = [];
+  particles = [];
+  powerups = [];
+
+  spawnTimer = 0;
+  coinTimer = 0;
+  powerTimer = 0;
+  survivalTimer = 0;
+
+  player.x = W/2;
+  player.y = H/2;
+  player.inv = 0;
+
+  updateHUD();
+
+}
+
+
+function updateHUD(){
+
+  scoreEl.textContent =
+    Math.floor(score);
+
+  coinsEl.textContent =
+    coins;
+
+  levelEl.textContent =
+    level;
+
+  healthEl.textContent =
+    "❤️".repeat(Math.max(0,health));
+
+}
+
+
+function startGame(){
+
+  initAudio();
+
+  resetGame();
+
+  running = true;
+  paused = false;
+
+  overlay.classList.add("hidden");
+
+  lastTime = performance.now();
+
+  requestAnimationFrame(loop);
+
+}
+
+
+function gameOver(){
+
+  running = false;
+
+  const finalScore =
+    Math.floor(score);
+
+  if(finalScore > best){
+
+    best = finalScore;
+
+    localStorage.setItem(
+      "zombieEscapeBest",
+      best
+    );
+
+  }
+
+  bestEl.textContent = best;
+
+  panelTitle.textContent =
+    "💀 GAME OVER";
+
+  panelText.innerHTML =
+    "You survived to level <b>" +
+    level +
+    "</b> and scored <b>" +
+    finalScore +
+    "</b> points.<br><br>" +
+    "🪙 Coins: " + coins +
+    "<br>🏆 Best: " + best;
+
+  panelBtn.textContent =
+    "🔄 PLAY AGAIN";
+
+  overlay.classList.remove("hidden");
+
+  beep(120,.35,"sawtooth");
+
+}
+
+
+function togglePause(){
+
+  if(!running) return;
+
+  paused = !paused;
+
+  pauseBtn.textContent =
+    paused ? "▶ Resume" : "⏸ Pause";
+
+  if(!paused){
+
+    lastTime =
+      performance.now();
+
+    requestAnimationFrame(loop);
+
+  }
+
+}
+
+
+function spawnZombie(){
+
+  const side =
+    Math.floor(Math.random()*4);
+
+  let x,y;
+
+  if(side===0){
+    x=Math.random()*W;
+    y=-30;
+  }
+
+  if(side===1){
+    x=W+30;
+    y=Math.random()*H;
+  }
+
+  if(side===2){
+    x=Math.random()*W;
+    y=H+30;
+  }
+
+  if(side===3){
+    x=-30;
+    y=Math.random()*H;
+  }
+
+  const typeRoll =
+    Math.random();
+
+  let type="normal";
+
+  if(level>=4 && typeRoll<.18)
+    type="fast";
+
+  if(level>=7 && typeRoll<.10)
+    type="tank";
+
+  zombies.push({
+    x,
+    y,
+    r:type==="tank"?20:15,
+    type,
+    speed:
+      type==="fast"
+      ? 115 + level*4
+      : type==="tank"
+      ? 48 + level*2
+      : 65 + level*3
+  });
+
+}
+
+
+function spawnCoin(){
+
+  coinItems.push({
+    x:30 + Math.random()*(W-60),
+    y:30 + Math.random()*(H-60),
+    r:8,
+    pulse:Math.random()*Math.PI*2
+  });
+
+}
+
+
+function spawnPowerup(){
+
+  powerups.push({
+    x:35 + Math.random()*(W-70),
+    y:35 + Math.random()*(H-70),
+    r:11,
+    type:
+      Math.random()<.5
+      ? "health"
+      : "shield",
+    life:8
+  });
+
+}
+
+
+function distance(a,b){
+
+  return Math.hypot(
+    a.x-b.x,
+    a.y-b.y
+  );
+
+}
+
+
+function addParticles(x,y,type){
+
+  for(let i=0;i<12;i++){
+
+    const angle =
+      Math.random()*Math.PI*2;
+
+    const speed =
+      30+Math.random()*120;
+
+    particles.push({
+      x,
+      y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:.5+Math.random()*.5,
+      type
+    });
+
+  }
+
+}
+
+
+function hurtPlayer(){
+
+  if(player.inv>0)
+    return;
+
+  health--;
+
+  player.inv = 1.2;
+
+  addParticles(
+    player.x,
+    player.y,
+    "hit"
+  );
+
+  beep(90,.15,"square");
+
+  if(health<=0){
+
+    gameOver();
+    return;
+
+  }
+
+  updateHUD();
+
+}
+
+
+function collectCoin(index){
+
+  const c =
+    coinItems[index];
+
+  coins++;
+
+  score +=
+    50 + level*5;
+
+  addParticles(
+    c.x,
+    c.y,
+    "coin"
+  );
+
+  beep(700,.08,"sine");
+
+  coinItems.splice(index,1);
+
+  updateHUD();
+
+}
+
+
+function collectPowerup(index){
+
+  const p =
+    powerups[index];
+
+  if(p.type==="health"){
+
+    health =
+      Math.min(3,health+1);
+
+    beep(500,.15,"sine");
+
+  }else{
+
+    player.inv =
+      Math.max(player.inv,5);
+
+    beep(900,.2,"triangle");
+
+  }
+
+  score +=100;
+
+  addParticles(
+    p.x,
+    p.y,
+    "power"
+  );
+
+  powerups.splice(index,1);
+
+  updateHUD();
+
+}
+
+
+function update(dt){
+
+  survivalTimer += dt;
+
+  score +=
+    dt * (8 + level*2);
+
+  const nextLevel =
+    Math.floor(survivalTimer/15)+1;
+
+  if(nextLevel > level){
+
+    level = nextLevel;
+
+    beep(500,.12,"square");
+
+  }
+
+  player.inv =
+    Math.max(0,player.inv-dt);
+
+  let dx=0;
+  let dy=0;
+
+  if(keys.ArrowUp || keys.w) dy--;
+  if(keys.ArrowDown || keys.s) dy++;
+  if(keys.ArrowLeft || keys.a) dx--;
+  if(keys.ArrowRight || keys.d) dx++;
+
+  if(dx!==0 || dy!==0){
+
+    const length =
+      Math.hypot(dx,dy);
+
+    dx/=length;
+    dy/=length;
+
+    player.x +=
+      dx * player.speed * dt;
+
+    player.y +=
+      dy * player.speed * dt;
+
+  }
+
+  player.x =
+    Math.max(player.r,
+      Math.min(W-player.r,player.x));
+
+  player.y =
+    Math.max(player.r,
+      Math.min(H-player.r,player.y));
+
+
+  spawnTimer += dt;
+
+  const spawnDelay =
+    Math.max(
+      .28,
+      1.25 - level*.07
+    );
+
+  if(spawnTimer>=spawnDelay){
+
+    spawnTimer=0;
+
+    const count =
+      level>=8 && Math.random()<.2
+      ? 2
+      : 1;
+
+    for(let i=0;i<count;i++)
+      spawnZombie();
+
+  }
+
+
+  coinTimer += dt;
+
+  if(coinTimer>=1.8){
+
+    coinTimer=0;
+
+    if(coinItems.length<7)
+      spawnCoin();
+
+  }
+
+
+  powerTimer += dt;
+
+  if(powerTimer>=12){
+
+    powerTimer=0;
+
+    if(powerups.length<1)
+      spawnPowerup();
+
+  }
+
+
+  for(let i=zombies.length-1;i>=0;i--){
+
+    const z =
+      zombies[i];
+
+    const dx =
+      player.x-z.x;
+
+    const dy =
+      player.y-z.y;
+
+    const d =
+      Math.hypot(dx,dy)||1;
+
+    z.x +=
+      dx/d*z.speed*dt;
+
+    z.y +=
+      dy/d*z.speed*dt;
+
+    if(d < player.r+z.r){
+
+      hurtPlayer();
+
+      z.x -=
+        dx/d*35;
+
+      z.y -=
+        dy/d*35;
+
+    }
+
+  }
+
+
+  for(let i=coinItems.length-1;i>=0;i--){
+
+    const c =
+      coinItems[i];
+
+    c.pulse += dt*5;
+
+    if(distance(player,c) <
+      player.r+c.r){
+
+      collectCoin(i);
+
+    }
+
+  }
+
+
+  for(let i=powerups.length-1;i>=0;i--){
+
+    const p =
+      powerups[i];
+
+    p.life -= dt;
+
+    if(p.life<=0){
+
+      powerups.splice(i,1);
+      continue;
+
+    }
+
+    if(distance(player,p) <
+      player.r+p.r){
+
+      collectPowerup(i);
+
+    }
+
+  }
+
+
+  for(let i=particles.length-1;i>=0;i--){
+
+    const p =
+      particles[i];
+
+    p.x += p.vx*dt;
+    p.y += p.vy*dt;
+
+    p.life -= dt;
+
+    if(p.life<=0)
+      particles.splice(i,1);
+
+  }
+
+
+  updateHUD();
+
+}
+
+
+function drawBackground(){
+
+  ctx.fillStyle="#070c18";
+  ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle="rgba(0,234,255,.045)";
+  ctx.lineWidth=1;
+
+  const grid=40;
+
+  for(let x=0;x<W;x+=grid){
+
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,H);
+    ctx.stroke();
+
+  }
+
+  for(let y=0;y<H;y+=grid){
+
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(W,y);
+    ctx.stroke();
+
+  }
+
+  const g =
+    ctx.createRadialGradient(
+      W/2,H/2,30,
+      W/2,H/2,W*.7
+    );
+
+  g.addColorStop(
+    0,
+    "rgba(0,234,255,.04)"
+  );
+
+  g.addColorStop(
+    1,
+    "rgba(0,0,0,.25)"
+  );
+
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,W,H);
+
+}
+
+
+function drawPlayer(){
+
+  if(player.inv>0 &&
+     Math.floor(player.inv*12)%2===0)
+    return;
+
+  ctx.save();
+
+  if(player.inv>0){
+
+    ctx.beginPath();
+    ctx.arc(
+      player.x,
+      player.y,
+      player.r+8,
+      0,
+      Math.PI*2
+    );
+
+    ctx.strokeStyle="#00eaff";
+    ctx.lineWidth=3;
+    ctx.stroke();
+
+  }
+
+  ctx.beginPath();
+  ctx.arc(
+    player.x,
+    player.y,
+    player.r,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fillStyle="#00eaff";
+  ctx.shadowBlur=20;
+  ctx.shadowColor="#00eaff";
+  ctx.fill();
+
+  ctx.shadowBlur=0;
+
+  ctx.fillStyle="#06101b";
+
+  ctx.beginPath();
+  ctx.arc(
+    player.x-5,
+    player.y-3,
+    2.5,
+    0,
+    Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(
+    player.x+5,
+    player.y-3,
+    2.5,
+    0,
+    Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.restore();
+
+}
+
+
+function drawZombie(z){
+
+  ctx.save();
+
+  ctx.shadowBlur=14;
+  ctx.shadowColor =
+    z.type==="tank"
+    ? "#ff355e"
+    : z.type==="fast"
+    ? "#ff9d00"
+    : "#39ff88";
+
+  ctx.fillStyle =
+    z.type==="tank"
+    ? "#b91c3b"
+    : z.type==="fast"
+    ? "#d87800"
+    : "#27a85c";
+
+  ctx.beginPath();
+  ctx.arc(
+    z.x,
+    z.y,
+    z.r,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+  ctx.shadowBlur=0;
+
+  ctx.fillStyle="#fff";
+
+  ctx.beginPath();
+  ctx.arc(
+    z.x-5,
+    z.y-3,
+    3,
+    0,
+    Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(
+    z.x+5,
+    z.y-3,
+    3,
+    0,
+    Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.fillStyle="#111";
+
+  ctx.beginPath();
+  ctx.arc(
+    z.x-5,
+    z.y-3,
+    1.5,
+    0,
+    Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(
+    z.x+5,
+    z.y-3,
+    1.5,
+    0,
+    Math.PI*2
+  );
+  ctx.fill();
+
+  ctx.strokeStyle="#07100c";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+  ctx.moveTo(z.x-6,z.y+6);
+  ctx.lineTo(z.x+6,z.y+6);
+  ctx.stroke();
+
+  ctx.restore();
+
+}
+
+
+function drawCoin(c){
+
+  const pulse =
+    Math.sin(c.pulse)*2;
+
+  ctx.save();
+
+  ctx.shadowBlur=15;
+  ctx.shadowColor="#ffd43b";
+
+  ctx.fillStyle="#ffd43b";
+
+  ctx.beginPath();
+  ctx.arc(
+    c.x,
+    c.y,
+    c.r+pulse,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+  ctx.fillStyle="#8a5a00";
+  ctx.font="bold 10px Arial";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillText("$",c.x,c.y);
+
+  ctx.restore();
+
+}
+
+
+function drawPowerup(p){
+
+  ctx.save();
+
+  ctx.shadowBlur=20;
+  ctx.shadowColor =
+    p.type==="health"
+    ? "#ff3d71"
+    : "#00eaff";
+
+  ctx.fillStyle =
+    p.type==="health"
+    ? "#ff3d71"
+    : "#00eaff";
+
+  ctx.beginPath();
+
+  ctx.arc(
+    p.x,
+    p.y,
+    p.r,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fill();
+
+  ctx.fillStyle="#06101b";
+  ctx.font="bold 12px Arial";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+
+  ctx.fillText(
+    p.type==="health" ? "+" : "S",
+    p.x,
+    p.y
+  );
+
+  ctx.restore();
+
+}
+
+
+function drawParticles(){
+
+  for(const p of particles){
+
+    ctx.globalAlpha =
+      Math.max(0,p.life);
+
+    ctx.fillStyle =
+      p.type==="coin"
+      ? "#ffd43b"
+      : p.type==="power"
+      ? "#00eaff"
+      : "#ff426d";
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      2.5,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+
+  }
+
+  ctx.globalAlpha=1;
+
+}
+
+
+function draw(){
+
+  drawBackground();
+
+  for(const c of coinItems)
+    drawCoin(c);
+
+  for(const p of powerups)
+    drawPowerup(p);
+
+  for(const z of zombies)
+    drawZombie(z);
+
+  drawPlayer();
+
+  drawParticles();
+
+  if(paused && running){
+
+    ctx.fillStyle="rgba(0,0,0,.5)";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle="#fff";
+    ctx.textAlign="center";
+    ctx.font="bold 36px Arial";
+    ctx.fillText(
+      "PAUSED",
+      W/2,
+      H/2
+    );
+
+  }
+
+}
+
+
+function loop(time){
+
+  if(!running)
+    return;
+
+  if(paused){
+
+    draw();
+    return;
+
+  }
+
+  const dt =
+    Math.min(
+      .033,
+      (time-lastTime)/1000
+    );
+
+  lastTime=time;
+
+  update(dt);
+  draw();
+
+  requestAnimationFrame(loop);
+
+}
+
+
+window.addEventListener(
+  "keydown",
+  e=>{
+
+    if([
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      " "
+    ].includes(e.key)){
+
+      e.preventDefault();
+
+    }
+
+    keys[e.key]=true;
+
+    if(e.key==="p")
+      togglePause();
+
+  }
+);
+
+
+window.addEventListener(
+  "keyup",
+  e=>{
+    keys[e.key]=false;
+  }
+);
+
+
+document
+.querySelectorAll(".touch button")
+.forEach(button=>{
+
+  const key =
+    button.dataset.key;
+
+  button.addEventListener(
+    "pointerdown",
+    e=>{
+
+      e.preventDefault();
+      keys[key]=true;
+
+    }
+  );
+
+  button.addEventListener(
+    "pointerup",
+    e=>{
+
+      e.preventDefault();
+      keys[key]=false;
+
+    }
+  );
+
+  button.addEventListener(
+    "pointercancel",
+    ()=>{
+      keys[key]=false;
+    }
+  );
+
+  button.addEventListener(
+    "pointerleave",
+    ()=>{
+      keys[key]=false;
+    }
+  );
+
+});
+
+
+startBtn.addEventListener(
+  "click",
+  startGame
+);
+
+
+panelBtn.addEventListener(
+  "click",
+  startGame
+);
+
+
+pauseBtn.addEventListener(
+  "click",
+  togglePause
+);
+
+
+soundBtn.addEventListener(
+  "click",
+  ()=>{
+
+    soundOn=!soundOn;
+
+    soundBtn.textContent =
+      soundOn
+      ? "🔊 Sound"
+      : "🔇 Sound";
+
+    if(soundOn)
+      beep(500,.08);
+
+  }
+);
+
+
+draw();
+
+</script>
+
+</body>
+</html>
