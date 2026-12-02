@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stack Master - Addictive Block Stacking Game | GameRush</title>
+<meta name="description" content="Play Stack Master on GameRush. Stack moving blocks, build perfect combos, beat your high score and survive as the game gets faster. Free browser game.">
+<meta name="keywords" content="Stack Master, stacking game, block game, arcade game, free browser game, GameRush">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at top,#16245c 0%,#080b20 45%,#03040d 100%);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+.game-wrap{
+  width:100%;
+  max-width:900px;
+  text-align:center;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:900;
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+
+.logo span{
+  color:#00eaff;
+}
+
+.subtitle{
+  color:#aeb9dc;
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.panel{
+  background:rgba(10,15,45,.86);
+  border:1px solid rgba(0,234,255,.25);
+  border-radius:22px;
+  padding:15px;
+  box-shadow:0 0 40px rgba(0,234,255,.08);
+  backdrop-filter:blur(10px);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.stat{
+  background:#11183b;
+  border-radius:12px;
+  padding:9px 5px;
+}
+
+.stat small{
+  display:block;
+  color:#8996c4;
+  font-size:10px;
+  margin-bottom:3px;
+  text-transform:uppercase;
+}
+
+.stat strong{
+  font-size:18px;
+}
+
+#gameCanvas{
+  width:100%;
+  max-width:760px;
+  height:auto;
+  display:block;
+  margin:auto;
+  border-radius:16px;
+  background:#070a19;
+  border:1px solid rgba(255,255,255,.08);
+  touch-action:none;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+
+button{
+  border:0;
+  border-radius:12px;
+  padding:11px 18px;
+  font-weight:800;
+  color:#fff;
+  background:#18224c;
+  cursor:pointer;
+  transition:.15s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  background:#24336c;
+}
+
+#startBtn{
+  background:linear-gradient(135deg,#00d9ff,#006eff);
+}
+
+#restartBtn{
+  background:linear-gradient(135deg,#ff3c9e,#ff1744);
+}
+
+#soundBtn{
+  background:#202b58;
+}
+
+.help{
+  margin-top:12px;
+  color:#8f9bc1;
+  font-size:12px;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(2,4,15,.78);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:10;
+}
+
+.overlay-box{
+  width:min(420px,100%);
+  background:#101638;
+  border:1px solid rgba(0,234,255,.3);
+  border-radius:22px;
+  padding:28px 20px;
+  text-align:center;
+  box-shadow:0 0 60px rgba(0,0,0,.5);
+}
+
+.overlay-box h2{
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.final-score{
+  font-size:48px;
+  font-weight:900;
+  color:#00eaff;
+  margin:10px 0;
+}
+
+.message{
+  color:#aeb9dc;
+  margin-bottom:20px;
+}
+
+@media(max-width:600px){
+  body{
+    padding:8px;
+  }
+
+  .logo{
+    font-size:23px;
+  }
+
+  .panel{
+    padding:10px;
+    border-radius:17px;
+  }
+
+  .stats{
+    gap:5px;
+  }
+
+  .stat{
+    padding:7px 3px;
+  }
+
+  .stat strong{
+    font-size:15px;
+  }
+
+  button{
+    padding:10px 14px;
+    font-size:12px;
+  }
+
+  .help{
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-wrap">
+
+  <div class="logo">🎮 <span>GameRush</span></div>
+  <div class="subtitle">Stack Master — How high can you build?</div>
+
+  <div class="panel">
+
+    <div class="stats">
+      <div class="stat">
+        <small>Score</small>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Level</small>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="stat">
+        <small>Combo</small>
+        <strong id="combo">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Best</small>
+        <strong id="best">0</strong>
+      </div>
+    </div>
+
+    <canvas id="gameCanvas" width="760" height="600"></canvas>
+
+    <div class="controls">
+      <button id="startBtn">▶ Start Game</button>
+      <button id="restartBtn">↻ Restart</button>
+      <button id="soundBtn">🔊 Sound ON</button>
+    </div>
+
+    <div class="help">
+      Tap / Click / Press SPACE to drop the block • Perfect placement gives bonus points
+    </div>
+
+  </div>
+</div>
+
+<div class="overlay" id="gameOver">
+
+  <div class="overlay-box">
+
+    <h2>🏆 Game Over</h2>
+
+    <div class="final-score" id="finalScore">0</div>
+
+    <div class="message" id="finalMessage">
+      Great stack! Try to beat your record.
+    </div>
+
+    <button id="playAgain">▶ Play Again</button>
+
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const scoreEl = document.getElementById("score");
+const levelEl = document.getElementById("level");
+const comboEl = document.getElementById("combo");
+const bestEl = document.getElementById("best");
+
+const startBtn = document.getElementById("startBtn");
+const restartBtn = document.getElementById("restartBtn");
+const soundBtn = document.getElementById("soundBtn");
+
+const gameOverEl = document.getElementById("gameOver");
+const finalScoreEl = document.getElementById("finalScore");
+const finalMessageEl = document.getElementById("finalMessage");
+const playAgainBtn = document.getElementById("playAgain");
+
+let audioCtx = null;
+let soundOn = true;
+
+let gameRunning = false;
+let gameOver = false;
+
+let score = 0;
+let level = 1;
+let combo = 0;
+
+let best = Number(localStorage.getItem("stackMasterBest") || 0);
+bestEl.textContent = best;
+
+const W = canvas.width;
+const H = canvas.height;
+
+const blockHeight = 28;
+const baseY = H - 55;
+
+let blocks = [];
+let current = null;
+
+let speed = 3;
+let direction = 1;
+
+let lastTime = 0;
+let animationId = null;
+
+let particles = [];
+
+const colors = [
+  "#00eaff",
+  "#7c4dff",
+  "#ff3cac",
+  "#ff4d4d",
+  "#ffd43b",
+  "#00f5a0",
+  "#ff7a00"
+];
+
+function initAudio(){
+  if(!soundOn) return;
+
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if(audioCtx.state === "suspended"){
+    audioCtx.resume();
+  }
+}
+
+function beep(freq,duration=.07,type="sine",volume=.035){
+  if(!soundOn) return;
+
+  initAudio();
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = type;
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioCtx.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function resetGame(){
+
+  cancelAnimationFrame(animationId);
+
+  score = 0;
+  level = 1;
+  combo = 0;
+
+  speed = 3;
+
+  blocks = [];
+
+  particles = [];
+
+  gameRunning = false;
+  gameOver = false;
+
+  gameOverEl.style.display = "none";
+
+  const baseWidth = 250;
+
+  blocks.push({
+    x:(W-baseWidth)/2,
+    y:baseY,
+    width:baseWidth,
+    color:"#00eaff"
+  });
+
+  createCurrentBlock();
+
+  updateStats();
+  draw();
+
+}
+
+function createCurrentBlock(){
+
+  const previous = blocks[blocks.length-1];
+
+  const width = Math.max(
+    60,
+    previous.width
+  );
+
+  current = {
+    x:40,
+    y:previous.y-blockHeight,
+    width:width,
+    height:blockHeight,
+    color:colors[Math.floor(Math.random()*colors.length)]
+  };
+
+  direction = 1;
+
+}
+
+function startGame(){
+
+  initAudio();
+
+  if(gameRunning) return;
+
+  if(gameOver){
+    resetGame();
+  }
+
+  gameRunning = true;
+  gameOver = false;
+
+  startBtn.textContent = "⏸ Pause";
+
+  lastTime = performance.now();
+
+  animationId = requestAnimationFrame(loop);
+
+  beep(500,.08,"square");
+
+}
+
+function pauseGame(){
+
+  if(!gameRunning) return;
+
+  gameRunning = false;
+
+  cancelAnimationFrame(animationId);
+
+  startBtn.textContent = "▶ Resume";
+
+  draw();
+
+}
+
+function loop(time){
+
+  if(!gameRunning) return;
+
+  const delta = Math.min(
+    (time-lastTime)/16.67,
+    2
+  );
+
+  lastTime = time;
+
+  update(delta);
+  draw();
+
+  animationId = requestAnimationFrame(loop);
+
+}
+
+function update(delta){
+
+  if(!current) return;
+
+  current.x += speed * direction * delta;
+
+  if(current.x + current.width >= W-25){
+    current.x = W-25-current.width;
+    direction = -1;
+  }
+
+  if(current.x <= 25){
+    current.x = 25;
+    direction = 1;
+  }
+
+  updateParticles(delta);
+
+}
+
+function dropBlock(){
+
+  if(!gameRunning) return;
+
+  const previous = blocks[blocks.length-1];
+
+  const currentLeft = current.x;
+  const currentRight = current.x + current.width;
+
+  const previousLeft = previous.x;
+  const previousRight = previous.x + previous.width;
+
+  const overlapLeft = Math.max(
+    currentLeft,
+    previousLeft
+  );
+
+  const overlapRight = Math.min(
+    currentRight,
+    previousRight
+  );
+
+  const overlap = overlapRight-overlapLeft;
+
+  if(overlap <= 0){
+
+    createParticles(
+      current.x + current.width/2,
+      current.y,
+      current.color,
+      20
+    );
+
+    endGame();
+
+    return;
+  }
+
+  const perfectTolerance = 8;
+
+  const isPerfect =
+    Math.abs(currentLeft-previousLeft) <= perfectTolerance &&
+    Math.abs(currentRight-previousRight) <= perfectTolerance;
+
+  let newWidth = overlap;
+
+  let newX = overlapLeft;
+
+  let points = 10;
+
+  if(isPerfect){
+
+    newWidth = previous.width;
+    newX = previous.x;
+
+    combo++;
+
+    points = 30 + combo*10;
+
+    createParticles(
+      newX + newWidth/2,
+      current.y,
+      "#ffffff",
+      25
+    );
+
+    beep(900 + combo*40,.12,"triangle",.05);
+
+  }else{
+
+    combo = 0;
+
+    beep(500,.07,"square",.035);
+
+  }
+
+  score += points;
+
+  if(score > best){
+
+    best = score;
+
+    localStorage.setItem(
+      "stackMasterBest",
+      best
+    );
+
+  }
+
+  blocks.push({
+    x:newX,
+    y:current.y,
+    width:newWidth,
+    color:current.color
+  });
+
+  level = Math.floor(blocks.length/5)+1;
+
+  speed = Math.min(
+    10,
+    3 + (level-1)*0.45
+  );
+
+  if(blocks.length > 15){
+    cameraOffset = Math.min(
+      220,
+      (blocks.length-15)*blockHeight
+    );
+  }
+
+  updateStats();
+
+  createCurrentBlock();
+
+}
+
+let cameraOffset = 0;
+
+function createParticles(x,y,color,count){
+
+  for(let i=0;i<count;i++){
+
+    const angle =
+      Math.random()*Math.PI*2;
+
+    const velocity =
+      1 + Math.random()*4;
+
+    particles.push({
+      x:x,
+      y:y,
+      vx:Math.cos(angle)*velocity,
+      vy:Math.sin(angle)*velocity,
+      life:1,
+      color:color,
+      size:2+Math.random()*4
+    });
+
+  }
+
+}
+
+function updateParticles(delta){
+
+  particles.forEach(p=>{
+
+    p.x += p.vx*delta;
+    p.y += p.vy*delta;
+
+    p.vy += .08*delta;
+
+    p.life -= .025*delta;
+
+  });
+
+  particles =
+    particles.filter(p=>p.life>0);
+
+}
+
+function drawBackground(){
+
+  const gradient =
+    ctx.createLinearGradient(
+      0,0,0,H
+    );
+
+  gradient.addColorStop(
+    0,
+    "#0c1230"
+  );
+
+  gradient.addColorStop(
+    1,
+    "#03050f"
+  );
+
+  ctx.fillStyle = gradient;
+
+  ctx.fillRect(
+    0,0,W,H
+  );
+
+  ctx.strokeStyle =
+    "rgba(255,255,255,.035)";
+
+  ctx.lineWidth = 1;
+
+  for(let x=0;x<W;x+=40){
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,H);
+
+    ctx.stroke();
+
+  }
+
+  for(let y=0;y<H;y+=40){
+
+    ctx.beginPath();
+
+    ctx.moveTo(0,y);
+    ctx.lineTo(W,y);
+
+    ctx.stroke();
+
+  }
+
+}
+
+function drawBlock(block){
+
+  const y =
+    block.y + cameraOffset;
+
+  if(y < -50 || y > H+50) return;
+
+  ctx.save();
+
+  ctx.shadowColor = block.color;
+  ctx.shadowBlur = 18;
+
+  ctx.fillStyle = block.color;
+
+  ctx.fillRect(
+    block.x,
+    y,
+    block.width,
+    blockHeight
+  );
+
+  ctx.shadowBlur = 0;
+
+  ctx.fillStyle =
+    "rgba(255,255,255,.25)";
+
+  ctx.fillRect(
+    block.x,
+    y,
+    block.width,
+    5
+  );
+
+  ctx.restore();
+
+}
+
+function draw(){
+
+  drawBackground();
+
+  blocks.forEach(drawBlock);
+
+  if(current){
+
+    const temp = {
+      x:current.x,
+      y:current.y,
+      width:current.width,
+      color:current.color
+    };
+
+    drawBlock(temp);
+
+  }
+
+  particles.forEach(p=>{
+
+    ctx.save();
+
+    ctx.globalAlpha = p.life;
+
+    ctx.fillStyle = p.color;
+
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 10;
+
+    ctx.fillRect(
+      p.x,
+      p.y + cameraOffset,
+      p.size,
+      p.size
+    );
+
+    ctx.restore();
+
+  });
+
+  if(!gameRunning && !gameOver){
+
+    ctx.fillStyle =
+      "rgba(0,0,0,.28)";
+
+    ctx.fillRect(
+      0,0,W,H
+    );
+
+    ctx.fillStyle="#fff";
+
+    ctx.textAlign="center";
+
+    ctx.font="bold 28px Arial";
+
+    ctx.fillText(
+      "STACK MASTER",
+      W/2,
+      H/2-20
+    );
+
+    ctx.font="16px Arial";
+
+    ctx.fillStyle="#9eabd3";
+
+    ctx.fillText(
+      "Press Start to begin",
+      W/2,
+      H/2+15
+    );
+
+  }
+
+}
+
+function endGame(){
+
+  gameRunning = false;
+  gameOver = true;
+
+  cancelAnimationFrame(animationId);
+
+  startBtn.textContent = "▶ Start Game";
+
+  finalScoreEl.textContent = score;
+
+  if(score >= best && score > 0){
+
+    finalMessageEl.textContent =
+      "🔥 NEW HIGH SCORE! You're a Stack Master!";
+
+  }else if(score >= 300){
+
+    finalMessageEl.textContent =
+      "Amazing stack! Can you go even higher?";
+
+  }else if(score >= 100){
+
+    finalMessageEl.textContent =
+      "Great job! Try building a bigger tower.";
+
+  }else{
+
+    finalMessageEl.textContent =
+      "Keep practicing — your next tower can be huge!";
+
+  }
+
+  gameOverEl.style.display = "flex";
+
+  beep(180,.18,"sawtooth",.05);
+
+}
+
+function updateStats(){
+
+  scoreEl.textContent = score;
+  levelEl.textContent = level;
+  comboEl.textContent = combo;
+  bestEl.textContent = best;
+
+}
+
+function toggleSound(){
+
+  soundOn = !soundOn;
+
+  soundBtn.textContent =
+    soundOn
+      ? "🔊 Sound ON"
+      : "🔇 Sound OFF";
+
+}
+
+function handleAction(){
+
+  initAudio();
+
+  if(!gameRunning){
+
+    if(gameOver){
+      resetGame();
+      startGame();
+    }else{
+      startGame();
+    }
+
+    return;
+  }
+
+  dropBlock();
+
+}
+
+startBtn.addEventListener("click",()=>{
+
+  if(gameRunning){
+    pauseGame();
+  }else{
+    startGame();
+  }
+
+});
+
+restartBtn.addEventListener("click",()=>{
+
+  initAudio();
+
+  resetGame();
+
+  startGame();
+
+});
+
+soundBtn.addEventListener(
+  "click",
+  toggleSound
+);
+
+playAgainBtn.addEventListener(
+  "click",
+  ()=>{
+    resetGame();
+    startGame();
+  }
+);
+
+canvas.addEventListener(
+  "pointerdown",
+  e=>{
+    e.preventDefault();
+    handleAction();
+  }
+);
+
+document.addEventListener(
+  "keydown",
+  e=>{
+
+    if(
+      e.code==="Space" ||
+      e.code==="ArrowDown" ||
+      e.code==="Enter"
+    ){
+
+      e.preventDefault();
+
+      handleAction();
+
+    }
+
+    if(e.code==="KeyP"){
+
+      if(gameRunning){
+        pauseGame();
+      }else{
+        startGame();
+      }
+
+    }
+
+  }
+);
+
+resetGame();
+
+</script>
+
+</body>
+</html>
