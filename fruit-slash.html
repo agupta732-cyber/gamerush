@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<title>Fruit Slash - Free Online Game | GameRush</title>
+<meta name="description" content="Play Fruit Slash free on GameRush. Slice falling fruit, build combos and avoid bombs.">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  min-height:100vh;
+  background:#070b14;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex;
+  justify-content:center;
+}
+
+.wrap{
+  width:100%;
+  max-width:620px;
+  padding:16px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.logo{
+  color:#fff;
+  text-decoration:none;
+  font-size:25px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#8b5cf6;
+}
+
+.home{
+  color:#cbd5e1;
+  text-decoration:none;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  padding:9px 13px;
+  border-radius:11px;
+  font-size:13px;
+}
+
+h1{
+  text-align:center;
+  font-size:44px;
+  margin:10px 0 5px;
+  font-weight:900;
+  background:linear-gradient(
+    90deg,
+    #f472b6,
+    #facc15,
+    #4ade80
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.subtitle{
+  text-align:center;
+  color:#94a3b8;
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.stat{
+  text-align:center;
+  padding:11px 5px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+}
+
+.stat small{
+  display:block;
+  color:#64748b;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+}
+
+.stat strong{
+  display:block;
+  margin-top:4px;
+  font-size:22px;
+}
+
+.game{
+  position:relative;
+  width:100%;
+  height:560px;
+  margin-top:12px;
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      #1e293b,
+      #080b13 75%
+    );
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+
+button{
+  border:0;
+  padding:14px;
+  border-radius:13px;
+  color:#fff;
+  background:linear-gradient(
+    135deg,
+    #ec4899,
+    #8b5cf6
+  );
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+button.secondary{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+.info{
+  margin-top:17px;
+  padding:16px;
+  border-radius:17px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
+  color:#94a3b8;
+  font-size:13px;
+  line-height:1.65;
+}
+
+.info strong{
+  color:#fff;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(3,7,18,.84);
+  backdrop-filter:blur(6px);
+  text-align:center;
+  padding:20px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.card{
+  width:88%;
+  max-width:360px;
+  padding:28px 20px;
+  background:#111827;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:22px;
+  box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+
+.card h2{
+  font-size:30px;
+  margin-bottom:9px;
+}
+
+.card p{
+  color:#94a3b8;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+@media(max-width:430px){
+
+  .wrap{
+    padding:10px;
+  }
+
+  h1{
+    font-size:37px;
+  }
+
+  .game{
+    height:520px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+
+    <a href="index.html" class="logo">
+      Game<span>Rush</span>
+    </a>
+
+    <a href="index.html" class="home">
+      ← Games
+    </a>
+
+  </div>
+
+  <h1>FRUIT SLASH</h1>
+
+  <div class="subtitle">
+    Slice • Combo • Survive
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <small>Score</small>
+      <strong id="score">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>Combo</small>
+      <strong id="combo">0</strong>
+    </div>
+
+    <div class="stat">
+      <small>Best</small>
+      <strong id="best">0</strong>
+    </div>
+
+  </div>
+
+  <div class="game">
+
+    <canvas id="canvas"></canvas>
+
+    <div class="overlay" id="overlay">
+
+      <div class="card">
+
+        <h2 id="resultTitle">
+          BOOM! 💥
+        </h2>
+
+        <p id="resultText">
+          Try again!
+        </p>
+
+        <button onclick="startGame()">
+          🍉 PLAY AGAIN
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls">
+
+    <button onclick="startGame()">
+      🔄 NEW GAME
+    </button>
+
+    <button
+      class="secondary"
+      onclick="clearCombo()">
+      ⚡ RESET COMBO
+    </button>
+
+  </div>
+
+  <div class="info">
+
+    <strong>How to Play</strong><br>
+
+    Swipe across the falling fruits to slice them.
+    Build consecutive hits to increase your combo.
+
+    <br><br>
+
+    ⚠️ <strong>Don't slice the bombs!</strong>
+
+  </div>
+
+</div>
+
+<script>
+
+const canvas =
+  document.getElementById("canvas");
+
+const ctx =
+  canvas.getContext("2d");
+
+let W=0;
+let H=0;
+
+let objects=[];
+
+let score=0;
+let combo=0;
+
+let best=
+  Number(
+    localStorage.getItem("fruitSlashBest")
+  ) || 0;
+
+let running=false;
+
+let lastTime=0;
+let spawnTimer=0;
+
+let pointerDown=false;
+
+let slashPoints=[];
+
+let audioCtx=null;
+
+const fruits=[
+  "🍎",
+  "🍊",
+  "🍉",
+  "🍓",
+  "🍌",
+  "🥝",
+  "🍍",
+  "🍑"
+];
+
+document
+  .getElementById("best")
+  .textContent=best;
+
+
+/* =========================
+   RESIZE
+========================= */
+
+function resizeCanvas(){
+
+  const rect=
+    canvas.getBoundingClientRect();
+
+  canvas.width=
+    rect.width*devicePixelRatio;
+
+  canvas.height=
+    rect.height*devicePixelRatio;
+
+  ctx.setTransform(
+    devicePixelRatio,
+    0,
+    0,
+    devicePixelRatio,
+    0,
+    0
+  );
+
+  W=rect.width;
+  H=rect.height;
+
+}
+
+window.addEventListener(
+  "resize",
+  resizeCanvas
+);
+
+resizeCanvas();
+
+
+/* =========================
+   SOUND
+========================= */
+
+function sound(
+  frequency,
+  duration,
+  type="sine"
+){
+
+  try{
+
+    if(!audioCtx){
+
+      audioCtx=
+        new(
+          window.AudioContext ||
+          window.webkitAudioContext
+        )();
+
+    }
+
+    const oscillator=
+      audioCtx.createOscillator();
+
+    const gain=
+      audioCtx.createGain();
+
+    oscillator.type=type;
+
+    oscillator.frequency.value=
+      frequency;
+
+    gain.gain.setValueAtTime(
+      .05,
+      audioCtx.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioCtx.currentTime+duration
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(
+      audioCtx.destination
+    );
+
+    oscillator.start();
+
+    oscillator.stop(
+      audioCtx.currentTime+duration
+    );
+
+  }catch(e){}
+
+}
+
+
+/* =========================
+   START GAME
+========================= */
+
+function startGame(){
+
+  objects=[];
+
+  score=0;
+
+  combo=0;
+
+  spawnTimer=0;
+
+  slashPoints=[];
+
+  running=true;
+
+  lastTime=
+    performance.now();
+
+  document
+    .getElementById("score")
+    .textContent=0;
+
+  document
+    .getElementById("combo")
+    .textContent=0;
+
+  document
+    .getElementById("overlay")
+    .classList.remove("show");
+
+  requestAnimationFrame(
+    gameLoop
+  );
+
+}
+
+
+/* =========================
+   CREATE OBJECT
+========================= */
+
+function createObject(){
+
+  const bomb=
+    Math.random()<0.16;
+
+  const size=
+    25+Math.random()*10;
+
+  objects.push({
+
+    x:
+      35+
+      Math.random()*
+      Math.max(
+        20,
+        W-70
+      ),
+
+    y:
+      H+50,
+
+    vx:
+      (Math.random()-.5)*
+      180,
+
+    vy:
+      -500-
+      Math.random()*180,
+
+    radius:size,
+
+    rotation:
+      Math.random()*Math.PI*2,
+
+    rotationSpeed:
+      (Math.random()-.5)*6,
+
+    bomb:bomb,
+
+    fruit:
+      fruits[
+        Math.floor(
+          Math.random()*
+          fruits.length
+        )
+      ],
+
+    sliced:false
+
+  });
+
+}
+
+
+/* =========================
+   GAME LOOP
+========================= */
+
+function gameLoop(time){
+
+  if(!running)
+    return;
+
+  const dt=
+    Math.min(
+      .033,
+      (time-lastTime)/1000
+    );
+
+  lastTime=time;
+
+  update(dt);
+
+  draw();
+
+  requestAnimationFrame(
+    gameLoop
+  );
+
+}
+
+
+/* =========================
+   UPDATE
+========================= */
+
+function update(dt){
+
+  spawnTimer+=dt;
+
+  const interval=
+    Math.max(
+      .38,
+      .68-
+      score*.006
+    );
+
+  if(
+    spawnTimer>=interval
+  ){
+
+    spawnTimer=0;
+
+    createObject();
+
+    if(
+      score>12 &&
+      Math.random()<.25
+    ){
+
+      createObject();
+
+    }
+
+  }
+
+
+  for(
+    let i=objects.length-1;
+    i>=0;
+    i--
+  ){
+
+    const o=
+      objects[i];
+
+    o.vy+=
+      850*dt;
+
+    o.x+=
+      o.vx*dt;
+
+    o.y+=
+      o.vy*dt;
+
+    o.rotation+=
+      o.rotationSpeed*dt;
+
+
+    /* Remove missed fruit */
+
+    if(
+      o.y>
+      H+70
+    ){
+
+      if(!o.bomb){
+
+        combo=0;
+
+        updateStats();
+
+      }
+
+      objects.splice(i,1);
+
+    }
+
+  }
+
+
+  /* Combo slowly expires */
+
+  if(
+    combo>0 &&
+    slashPoints.length===0
+  ){
+
+    /* Nothing needed here */
+
+  }
+
+}
+
+
+/* =========================
+   DRAW
+========================= */
+
+function draw(){
+
+  ctx.clearRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+
+  /* Background */
+
+  const gradient=
+    ctx.createRadialGradient(
+      W/2,
+      H*.35,
+      20,
+      W/2,
+      H*.5,
+      H
+    );
+
+  gradient.addColorStop(
+    0,
+    "#1e293b"
+  );
+
+  gradient.addColorStop(
+    1,
+    "#070b14"
+  );
+
+  ctx.fillStyle=
+    gradient;
+
+  ctx.fillRect(
+    0,
+    0,
+    W,
+    H
+  );
+
+
+  /* Stars */
+
+  ctx.fillStyle=
+    "rgba(255,255,255,.12)";
+
+  for(
+    let i=0;
+    i<30;
+    i++
+  ){
+
+    const x=
+      (i*97)%W;
+
+    const y=
+      (i*53)%H;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      x,
+      y,
+      1.5,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+
+  }
+
+
+  /* Objects */
+
+  objects.forEach(
+    drawObject
+  );
+
+
+  /* Slash trail */
+
+  if(
+    slashPoints.length>1
+  ){
+
+    ctx.save();
+
+    ctx.lineWidth=5;
+
+    ctx.lineCap="round";
+
+    ctx.lineJoin="round";
+
+    ctx.strokeStyle=
+      "rgba(255,255,255,.9)";
+
+    ctx.shadowColor=
+      "#22d3ee";
+
+    ctx.shadowBlur=15;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      slashPoints[0].x,
+      slashPoints[0].y
+    );
+
+    for(
+      let i=1;
+      i<slashPoints.length;
+      i++
+    ){
+
+      ctx.lineTo(
+        slashPoints[i].x,
+        slashPoints[i].y
+      );
+
+    }
+
+    ctx.stroke();
+
+    ctx.restore();
+
+  }
+
+}
+
+
+/* =========================
+   DRAW OBJECT
+========================= */
+
+function drawObject(o){
+
+  ctx.save();
+
+  ctx.translate(
+    o.x,
+    o.y
+  );
+
+  ctx.rotate(
+    o.rotation
+  );
+
+
+  if(o.bomb){
+
+    /* Bomb */
+
+    ctx.shadowColor=
+      "#ef4444";
+
+    ctx.shadowBlur=20;
+
+    ctx.font=
+      "42px Arial";
+
+    ctx.textAlign=
+      "center";
+
+    ctx.textBaseline=
+      "middle";
+
+    ctx.fillText(
+      "💣",
+      0,
+      0
+    );
+
+  }else{
+
+    /* Fruit */
+
+    ctx.shadowColor=
+      "rgba(255,255,255,.2)";
+
+    ctx.shadowBlur=15;
+
+    ctx.font=
+      Math.round(
+        o.radius*2
+      )+"px Arial";
+
+    ctx.textAlign=
+      "center";
+
+    ctx.textBaseline=
+      "middle";
+
+    ctx.fillText(
+      o.fruit,
+      0,
+      0
+    );
+
+  }
+
+  ctx.restore();
+
+}
+
+
+/* =========================
+   POINTER POSITION
+========================= */
+
+function getPointerPosition(e){
+
+  const rect=
+    canvas.getBoundingClientRect();
+
+  return{
+
+    x:
+      e.clientX-
+      rect.left,
+
+    y:
+      e.clientY-
+      rect.top
+
+  };
+
+}
+
+
+/* =========================
+   POINTER DOWN
+========================= */
+
+canvas.addEventListener(
+  "pointerdown",
+  function(e){
+
+    pointerDown=true;
+
+    slashPoints=[];
+
+    const p=
+      getPointerPosition(e);
+
+    slashPoints.push(p);
+
+    sliceAt(
+      p.x,
+      p.y
+    );
+
+  }
+);
+
+
+/* =========================
+   POINTER MOVE
+========================= */
+
+canvas.addEventListener(
+  "pointermove",
+  function(e){
+
+    if(!pointerDown)
+      return;
+
+    const p=
+      getPointerPosition(e);
+
+    slashPoints.push(p);
+
+    if(
+      slashPoints.length>12
+    ){
+
+      slashPoints.shift();
+
+    }
+
+    sliceAt(
+      p.x,
+      p.y
+    );
+
+  }
+);
+
+
+/* =========================
+   POINTER UP
+========================= */
+
+window.addEventListener(
+  "pointerup",
+  function(){
+
+    pointerDown=false;
+
+    setTimeout(
+      function(){
+
+        slashPoints=[];
+
+      },
+      100
+    );
+
+  }
+);
+
+
+/* =========================
+   SLICE
+========================= */
+
+function sliceAt(
+  x,
+  y
+){
+
+  if(!running)
+    return;
+
+  for(
+    let i=objects.length-1;
+    i>=0;
+    i--
+  ){
+
+    const o=
+      objects[i];
+
+    if(o.sliced)
+      continue;
+
+    const distance=
+      Math.hypot(
+        x-o.x,
+        y-o.y
+      );
+
+    if(
+      distance<
+      o.radius+22
+    ){
+
+      o.sliced=true;
+
+
+      if(o.bomb){
+
+        sound(
+          100,
+          .25,
+          "sawtooth"
+        );
+
+        gameOver();
+
+        return;
+
+      }
+
+
+      /* Fruit hit */
+
+      combo++;
+
+      const comboBonus=
+        Math.min(
+          10,
+          combo
+        );
+
+      score+=
+        1+
+        comboBonus;
+
+      sound(
+        500+
+        combo*35,
+        .06,
+        "sine"
+      );
+
+
+      /* Remove fruit */
+
+      objects.splice(
+        i,
+        1
+      );
+
+      updateStats();
+
+    }
+
+  }
+
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+function updateStats(){
+
+  document
+    .getElementById("score")
+    .textContent=
+      score;
+
+  document
+    .getElementById("combo")
+    .textContent=
+      combo;
+
+}
+
+
+/* =========================
+   RESET COMBO
+========================= */
+
+function clearCombo(){
+
+  combo=0;
+
+  updateStats();
+
+}
+
+
+/* =========================
+   GAME OVER
+========================= */
+
+function gameOver(){
+
+  if(!running)
+    return;
+
+  running=false;
+
+  slashPoints=[];
+
+
+  if(
+    score>best
+  ){
+
+    best=score;
+
+    localStorage.setItem(
+      "fruitSlashBest",
+      best
+    );
+
+    document
+      .getElementById("resultTitle")
+      .textContent=
+        "🏆 NEW BEST!";
+
+  }else{
+
+    document
+      .getElementById("resultTitle")
+      .textContent=
+        "💥 BOOM!";
+
+  }
+
+
+  document
+    .getElementById("best")
+    .textContent=
+      best;
+
+
+  document
+    .getElementById("resultText")
+    .textContent=
+      "Score: "+
+      score+
+      " • Best: "+
+      best;
+
+
+  document
+    .getElementById("overlay")
+    .classList.add("show");
+
+}
+
+
+/* START */
+
+startGame();
+
+</script>
+
+</body>
+</html>
