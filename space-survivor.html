@@ -17,6 +17,16 @@ href="https://agupta732-cyber.github.io/gamerush/space-survivor.html">
 
 <meta name="theme-color" content="#070b18">
 
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
 <meta property="og:title"
 content="Space Survivor - Free Online Space Survival Game">
 
@@ -290,7 +300,6 @@ padding:8px;
 
 </header>
 
-
 <main class="game-wrap">
 
 <div class="game-header">
@@ -304,11 +313,9 @@ bosses. How long can you survive?
 
 </div>
 
-
 <div class="game-box">
 
 <canvas id="game" width="900" height="600"></canvas>
-
 
 <div class="stats">
 
@@ -339,7 +346,6 @@ bosses. How long can you survive?
 
 </div>
 
-
 <div class="controls">
 
 <button id="startBtn">
@@ -356,7 +362,6 @@ bosses. How long can you survive?
 
 </div>
 
-
 <div class="mobile-controls">
 
 <button class="empty"></button>
@@ -370,7 +375,6 @@ bosses. How long can you survive?
 </div>
 
 </div>
-
 
 <div class="instructions">
 
@@ -392,7 +396,6 @@ Control your spaceship and survive as long as possible.
 </ul>
 
 </div>
-
 
 <div class="seo-content">
 
@@ -432,7 +435,6 @@ make the game easier to play on mobile devices.
 
 </main>
 
-
 <footer>
 
 <div>
@@ -449,7 +451,6 @@ make the game easier to play on mobile devices.
 
 </footer>
 
-
 <script>
 
 const canvas = document.getElementById("game");
@@ -465,12 +466,10 @@ const startBtn = document.getElementById("startBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const restartBtn = document.getElementById("restartBtn");
 
-
 let bestScore =
 Number(localStorage.getItem("spaceSurvivorBest") || 0);
 
 bestEl.textContent = bestScore;
-
 
 let running = false;
 let paused = false;
@@ -493,7 +492,6 @@ let coinObjects = [];
 
 const keys = {};
 
-
 const player = {
 x: canvas.width / 2,
 y: canvas.height - 80,
@@ -501,7 +499,6 @@ w: 32,
 h: 40,
 speed: 5
 };
-
 
 function resetGame(){
 
@@ -530,7 +527,6 @@ updateUI();
 
 }
 
-
 function updateUI(){
 
 scoreEl.textContent = score;
@@ -541,7 +537,6 @@ healthEl.textContent = Math.max(0, Math.floor(health));
 
 }
 
-
 function startGame(){
 
 resetGame();
@@ -551,7 +546,6 @@ running = true;
 startBtn.textContent = "🎮 Playing";
 
 }
-
 
 function endGame(){
 
@@ -575,7 +569,6 @@ startBtn.textContent = "🚀 Start Game";
 
 }
 
-
 function togglePause(){
 
 if(!running) return;
@@ -586,7 +579,6 @@ pauseBtn.textContent =
 paused ? "▶ Resume" : "⏸ Pause";
 
 }
-
 
 function shoot(){
 
@@ -601,14 +593,12 @@ radius:4
 
 }
 
-
 function spawnEnemy(){
 
 const type =
 Math.random() < 0.15 ? "fast" :
 Math.random() < 0.12 ? "tank" :
 "normal";
-
 
 let hp = 1;
 
@@ -636,7 +626,6 @@ shootTimer:80 + Math.random()*120
 
 }
 
-
 function spawnCoin(){
 
 coinObjects.push({
@@ -649,7 +638,6 @@ speed:1.5 + wave*.04
 });
 
 }
-
 
 function createExplosion(x,y){
 
@@ -670,7 +658,6 @@ size:2 + Math.random()*3
 
 }
 
-
 function damagePlayer(amount){
 
 health -= amount;
@@ -689,7 +676,6 @@ updateUI();
 
 }
 
-
 function distance(a,b){
 
 const dx=a.x-b.x;
@@ -698,7 +684,6 @@ const dy=a.y-b.y;
 return Math.sqrt(dx*dx+dy*dy);
 
 }
-
 
 function rectCollision(a,b){
 
@@ -711,7 +696,6 @@ a.y+a.h/2 > b.y-b.h/2
 
 }
 
-
 function update(){
 
 if(!running || paused) return;
@@ -720,9 +704,6 @@ frame++;
 
 wave =
 Math.floor(score / 100) + 1;
-
-
-/* PLAYER */
 
 if(keys["ArrowLeft"] || keys["a"])
 player.x -= player.speed;
@@ -736,24 +717,17 @@ player.y -= player.speed;
 if(keys["ArrowDown"] || keys["s"])
 player.y += player.speed;
 
-
 player.x =
 Math.max(20,Math.min(canvas.width-20,player.x));
 
 player.y =
 Math.max(30,Math.min(canvas.height-30,player.y));
 
-
-/* AUTO SHOOT */
-
 if(frame % 14 === 0){
 
 shoot();
 
 }
-
-
-/* ENEMIES */
 
 spawnTimer--;
 
@@ -765,7 +739,6 @@ spawnTimer =
 Math.max(15,55-wave*2);
 
 }
-
 
 enemies.forEach(enemy=>{
 
@@ -794,24 +767,17 @@ enemy.shootTimer =
 
 });
 
-
-/* BULLETS */
-
 bullets.forEach(b=>{
 
 b.y -= b.speed;
 
 });
 
-
 enemyBullets.forEach(b=>{
 
 b.y += b.speed;
 
 });
-
-
-/* BULLET COLLISIONS */
 
 for(let i=enemies.length-1;i>=0;i--){
 
@@ -861,9 +827,6 @@ break;
 
 }
 
-
-/* ENEMY PLAYER COLLISION */
-
 for(let i=enemies.length-1;i>=0;i--){
 
 if(rectCollision(player,enemies[i])){
@@ -879,9 +842,6 @@ enemies.splice(i,1);
 }
 
 }
-
-
-/* ENEMY BULLET PLAYER COLLISION */
 
 for(let i=enemyBullets.length-1;i>=0;i--){
 
@@ -900,9 +860,6 @@ enemyBullets.splice(i,1);
 
 }
 
-
-/* COINS */
-
 coinTimer--;
 
 if(coinTimer<=0){
@@ -912,7 +869,6 @@ spawnCoin();
 coinTimer=150;
 
 }
-
 
 for(let i=coinObjects.length-1;i>=0;i--){
 
@@ -938,9 +894,6 @@ coinObjects.splice(i,1);
 
 }
 
-
-/* CLEAN */
-
 bullets =
 bullets.filter(b=>b.y>-20);
 
@@ -949,9 +902,6 @@ enemyBullets.filter(b=>b.y<canvas.height+20);
 
 enemies =
 enemies.filter(e=>e.y<canvas.height+80);
-
-
-/* PARTICLES */
 
 particles.forEach(p=>{
 
@@ -964,11 +914,9 @@ p.life--;
 particles =
 particles.filter(p=>p.life>0);
 
-
 updateUI();
 
 }
-
 
 function drawBackground(){
 
@@ -980,9 +928,6 @@ ctx.fillRect(
 canvas.width,
 canvas.height
 );
-
-
-/* STARS */
 
 for(let i=0;i<90;i++){
 
@@ -1005,9 +950,6 @@ y,
 );
 
 }
-
-
-/* GRID */
 
 ctx.strokeStyle="rgba(100,130,220,.07)";
 ctx.lineWidth=1;
@@ -1032,7 +974,6 @@ ctx.stroke();
 
 }
 
-
 function drawPlayer(){
 
 ctx.save();
@@ -1042,12 +983,8 @@ player.x,
 player.y
 );
 
-
-/* glow */
-
 ctx.shadowBlur=20;
 ctx.shadowColor="#20d9ff";
-
 
 ctx.fillStyle="#20d9ff";
 
@@ -1060,7 +997,6 @@ ctx.lineTo(17,18);
 ctx.closePath();
 
 ctx.fill();
-
 
 ctx.shadowBlur=0;
 
@@ -1078,9 +1014,6 @@ Math.PI*2
 
 ctx.fill();
 
-
-/* engine */
-
 ctx.fillStyle="#ffb84d";
 
 ctx.beginPath();
@@ -1095,7 +1028,6 @@ ctx.fill();
 ctx.restore();
 
 }
-
 
 function drawEnemies(){
 
@@ -1182,7 +1114,6 @@ ctx.restore();
 
 }
 
-
 function drawBullets(){
 
 bullets.forEach(b=>{
@@ -1208,7 +1139,6 @@ ctx.shadowBlur=0;
 
 });
 
-
 enemyBullets.forEach(b=>{
 
 ctx.fillStyle="#ff466e";
@@ -1228,7 +1158,6 @@ ctx.fill();
 });
 
 }
-
 
 function drawCoins(){
 
@@ -1257,6 +1186,7 @@ ctx.fillStyle="#8a6500";
 
 ctx.font="bold 9px Arial";
 ctx.textAlign="center";
+
 ctx.fillText(
 "$",
 c.x,
@@ -1266,7 +1196,6 @@ c.y+3
 });
 
 }
-
 
 function drawParticles(){
 
@@ -1290,10 +1219,10 @@ ctx.globalAlpha=1;
 
 }
 
-
 function drawHUD(){
 
 ctx.fillStyle="rgba(5,8,23,.75)";
+
 ctx.fillRect(
 15,
 15,
@@ -1302,6 +1231,7 @@ ctx.fillRect(
 );
 
 ctx.fillStyle="#ffffff";
+
 ctx.font="bold 15px Arial";
 
 ctx.fillText(
@@ -1382,7 +1312,6 @@ ctx.textAlign="left";
 
 }
 
-
 function draw(){
 
 drawBackground();
@@ -1395,7 +1324,6 @@ drawHUD();
 
 }
 
-
 function loop(){
 
 update();
@@ -1404,7 +1332,6 @@ draw();
 requestAnimationFrame(loop);
 
 }
-
 
 document.addEventListener(
 "keydown",
@@ -1430,7 +1357,6 @@ togglePause();
 
 });
 
-
 document.addEventListener(
 "keyup",
 e=>{
@@ -1438,7 +1364,6 @@ e=>{
 keys[e.key]=false;
 
 });
-
 
 document.querySelectorAll(
 ".mobile-controls button[data-key]"
@@ -1454,7 +1379,6 @@ right:"ArrowRight"
 };
 
 const actual=keyMap[key];
-
 
 function press(e){
 
@@ -1501,18 +1425,15 @@ release
 
 });
 
-
 startBtn.addEventListener(
 "click",
 startGame
 );
 
-
 pauseBtn.addEventListener(
 "click",
 togglePause
 );
-
 
 restartBtn.addEventListener(
 "click",
@@ -1520,9 +1441,7 @@ restartBtn.addEventListener(
 
 startGame();
 
-}
-);
-
+});
 
 canvas.addEventListener(
 "touchmove",
@@ -1549,7 +1468,6 @@ e.preventDefault();
 },
 {passive:false}
 );
-
 
 resetGame();
 
