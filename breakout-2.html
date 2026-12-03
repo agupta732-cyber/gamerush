@@ -1,11 +1,315 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Breakout 2 — GameRush</title><style>
-*{box-sizing:border-box}body{margin:0;background:#050811;color:#fff;font-family:Arial;text-align:center}.wrap{width:min(520px,96%);margin:auto;padding:14px}h1{margin:5px}.top{display:flex;justify-content:space-around;padding:10px;background:#101727;border-radius:12px}.top span{font-size:12px;color:#8795ad}.top b{display:block;color:#fff;font-size:18px}canvas{width:min(500px,94vw);height:min(650px,122vw);display:block;margin:12px auto;border-radius:18px;background:#090f1d;border:1px solid #293652;touch-action:none}</style></head><body><div class="wrap"><h1>🧱 Breakout 2</h1><div class="top"><span>SCORE<b id="score">0</b></span><span>LEVEL<b id="level">1</b></span><span>LIVES<b id="lives">3</b></span></div><canvas id="c" width="500" height="650"></canvas></div><script>
-const c=document.querySelector('#c'),ctx=c.getContext('2d');let W=500,H=650,p,ball,bricks,score,lives,level,run,keys={};function setup(){p={x:220,y:610,w:70,h:12};ball={x:250,y:590,vx:3.2,vy:-4.2,r:7};score=0;lives=3;level=1;run=true;makeBricks();requestAnimationFrame(loop)}
-function makeBricks(){bricks=[];let rows=Math.min(4+level,8);for(let r=0;r<rows;r++)for(let col=0;col<7;col++)bricks.push({x:18+col*67,y:55+r*27,w:58,h:18,on:true})}
-function resetBall(){ball={x:250,y:590,vx:(Math.random()<.5?-1:1)*(3+level*.2),vy:-4.5-level*.25,r:7}}
-function loop(){if(!run)return;update();draw();requestAnimationFrame(loop)}
-function update(){p.x+=(keys.left?-6:0)+(keys.right?6:0);p.x=Math.max(0,Math.min(W-p.w,p.x));ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<ball.r||ball.x>W-ball.r)ball.vx*=-1;if(ball.y<ball.r)ball.vy*=-1;if(ball.y>H){lives--;document.querySelector('#lives').textContent=lives;if(lives<=0){run=false;return}resetBall()}if(ball.y+ball.r>p.y&&ball.y<p.y+p.h&&ball.x>p.x&&ball.x<p.x+p.w){ball.vy=-Math.abs(ball.vy);ball.vx+=(ball.x-(p.x+p.w/2))/30}
-let left=0;bricks.forEach(b=>{if(!b.on)return;left++;if(ball.x>b.x&&ball.x<b.x+b.w&&ball.y>b.y&&ball.y<b.y+b.h){b.on=false;ball.vy*=-1;score+=10}});if(!left){level++;makeBricks();resetBall()}document.querySelector('#score').textContent=score;document.querySelector('#level').textContent=level}
-function draw(){ctx.fillStyle='#080e1b';ctx.fillRect(0,0,W,H);bricks.forEach((b,i)=>{if(b.on){ctx.fillStyle=i%3===0?'#7c5cff':i%3===1?'#25d7ff':'#ff5da8';ctx.fillRect(b.x,b.y,b.w,b.h)}});ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,7);ctx.fill()}
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=true;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=true});addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=false});c.addEventListener('pointermove',e=>{let r=c.getBoundingClientRect();p.x=(e.clientX-r.left)/r.width*W-p.w/2;p.x=Math.max(0,Math.min(W-p.w,p.x))});setup();
-</script></body></html>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+
+<title>Breakout 2 — GameRush</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050811;color:#fff;font-family:Arial;text-align:center}
+.wrap{width:min(520px,96%);margin:auto;padding:14px}
+h1{margin:5px}
+.top{display:flex;justify-content:space-around;padding:10px;background:#101727;border-radius:12px}
+.top span{font-size:12px;color:#8795ad}
+.top b{display:block;color:#fff;font-size:18px}
+canvas{
+width:min(500px,94vw);
+height:min(650px,122vw);
+display:block;
+margin:12px auto;
+border-radius:18px;
+background:#090f1d;
+border:1px solid #293652;
+touch-action:none
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>🧱 Breakout 2</h1>
+
+<div class="top">
+<span>SCORE<b id="score">0</b></span>
+<span>LEVEL<b id="level">1</b></span>
+<span>LIVES<b id="lives">3</b></span>
+</div>
+
+<canvas id="c" width="500" height="650"></canvas>
+
+</div>
+
+<script>
+
+const c=document.querySelector('#c'),
+ctx=c.getContext('2d');
+
+let W=500,H=650,p,ball,bricks,score,lives,level,run,keys={};
+
+function setup(){
+
+p={
+x:220,
+y:610,
+w:70,
+h:12
+};
+
+ball={
+x:250,
+y:590,
+vx:3.2,
+vy:-4.2,
+r:7
+};
+
+score=0;
+lives=3;
+level=1;
+run=true;
+
+makeBricks();
+
+requestAnimationFrame(loop);
+
+}
+
+function makeBricks(){
+
+bricks=[];
+
+let rows=Math.min(4+level,8);
+
+for(let r=0;r<rows;r++)
+for(let col=0;col<7;col++)
+bricks.push({
+x:18+col*67,
+y:55+r*27,
+w:58,
+h:18,
+on:true
+});
+
+}
+
+function resetBall(){
+
+ball={
+x:250,
+y:590,
+vx:(Math.random()<.5?-1:1)*(3+level*.2),
+vy:-4.5-level*.25,
+r:7
+};
+
+}
+
+function loop(){
+
+if(!run)return;
+
+update();
+draw();
+
+requestAnimationFrame(loop);
+
+}
+
+function update(){
+
+p.x+=(keys.left?-6:0)+(keys.right?6:0);
+
+p.x=Math.max(
+0,
+Math.min(W-p.w,p.x)
+);
+
+ball.x+=ball.vx;
+ball.y+=ball.vy;
+
+if(ball.x<ball.r||ball.x>W-ball.r)
+ball.vx*=-1;
+
+if(ball.y<ball.r)
+ball.vy*=-1;
+
+if(ball.y>H){
+
+lives--;
+
+document.querySelector('#lives').textContent=lives;
+
+if(lives<=0){
+run=false;
+return;
+}
+
+resetBall();
+
+}
+
+if(
+ball.y+ball.r>p.y&&
+ball.y<p.y+p.h&&
+ball.x>p.x&&
+ball.x<p.x+p.w
+){
+
+ball.vy=-Math.abs(ball.vy);
+
+ball.vx+=(ball.x-(p.x+p.w/2))/30;
+
+}
+
+let left=0;
+
+bricks.forEach(b=>{
+
+if(!b.on)return;
+
+left++;
+
+if(
+ball.x>b.x&&
+ball.x<b.x+b.w&&
+ball.y>b.y&&
+ball.y<b.y+b.h
+){
+
+b.on=false;
+ball.vy*=-1;
+score+=10;
+
+}
+
+});
+
+if(!left){
+
+level++;
+makeBricks();
+resetBall();
+
+}
+
+document.querySelector('#score').textContent=score;
+document.querySelector('#level').textContent=level;
+
+}
+
+function draw(){
+
+ctx.fillStyle='#080e1b';
+ctx.fillRect(0,0,W,H);
+
+bricks.forEach((b,i)=>{
+
+if(b.on){
+
+ctx.fillStyle=
+i%3===0?'#7c5cff':
+i%3===1?'#25d7ff':
+'#ff5da8';
+
+ctx.fillRect(
+b.x,
+b.y,
+b.w,
+b.h
+);
+
+}
+
+});
+
+ctx.fillStyle='#fff';
+
+ctx.fillRect(
+p.x,
+p.y,
+p.w,
+p.h
+);
+
+ctx.beginPath();
+
+ctx.arc(
+ball.x,
+ball.y,
+ball.r,
+0,
+7
+);
+
+ctx.fill();
+
+}
+
+addEventListener('keydown',e=>{
+
+if(
+e.key==='ArrowLeft'||
+e.key.toLowerCase()==='a'
+)
+keys.left=true;
+
+if(
+e.key==='ArrowRight'||
+e.key.toLowerCase()==='d'
+)
+keys.right=true;
+
+});
+
+addEventListener('keyup',e=>{
+
+if(
+e.key==='ArrowLeft'||
+e.key.toLowerCase()==='a'
+)
+keys.left=false;
+
+if(
+e.key==='ArrowRight'||
+e.key.toLowerCase()==='d'
+)
+keys.right=false;
+
+});
+
+c.addEventListener('pointermove',e=>{
+
+let r=c.getBoundingClientRect();
+
+p.x=
+(e.clientX-r.left)/
+r.width*W-
+p.w/2;
+
+p.x=Math.max(
+0,
+Math.min(W-p.w,p.x)
+);
+
+});
+
+setup();
+
+</script>
+
+</body>
+</html>
