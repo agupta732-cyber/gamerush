@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
 <title>Fruit Slash - Free Online Game | GameRush</title>
 <meta name="description" content="Play Fruit Slash free on GameRush. Slice falling fruit, build combos and avoid bombs.">
 
@@ -374,9 +384,7 @@ document
   .textContent=best;
 
 
-/* =========================
-   RESIZE
-========================= */
+/* RESIZE */
 
 function resizeCanvas(){
 
@@ -411,9 +419,7 @@ window.addEventListener(
 resizeCanvas();
 
 
-/* =========================
-   SOUND
-========================= */
+/* SOUND */
 
 function sound(
   frequency,
@@ -471,9 +477,7 @@ function sound(
 }
 
 
-/* =========================
-   START GAME
-========================= */
+/* START GAME */
 
 function startGame(){
 
@@ -511,9 +515,7 @@ function startGame(){
 }
 
 
-/* =========================
-   CREATE OBJECT
-========================= */
+/* CREATE OBJECT */
 
 function createObject(){
 
@@ -569,9 +571,7 @@ function createObject(){
 }
 
 
-/* =========================
-   GAME LOOP
-========================= */
+/* GAME LOOP */
 
 function gameLoop(time){
 
@@ -597,9 +597,7 @@ function gameLoop(time){
 }
 
 
-/* =========================
-   UPDATE
-========================= */
+/* UPDATE */
 
 function update(dt){
 
@@ -654,8 +652,6 @@ function update(dt){
       o.rotationSpeed*dt;
 
 
-    /* Remove missed fruit */
-
     if(
       o.y>
       H+70
@@ -675,24 +671,10 @@ function update(dt){
 
   }
 
-
-  /* Combo slowly expires */
-
-  if(
-    combo>0 &&
-    slashPoints.length===0
-  ){
-
-    /* Nothing needed here */
-
-  }
-
 }
 
 
-/* =========================
-   DRAW
-========================= */
+/* DRAW */
 
 function draw(){
 
@@ -703,8 +685,6 @@ function draw(){
     H
   );
 
-
-  /* Background */
 
   const gradient=
     ctx.createRadialGradient(
@@ -737,8 +717,6 @@ function draw(){
   );
 
 
-  /* Stars */
-
   ctx.fillStyle=
     "rgba(255,255,255,.12)";
 
@@ -769,14 +747,10 @@ function draw(){
   }
 
 
-  /* Objects */
-
   objects.forEach(
     drawObject
   );
 
-
-  /* Slash trail */
 
   if(
     slashPoints.length>1
@@ -827,9 +801,7 @@ function draw(){
 }
 
 
-/* =========================
-   DRAW OBJECT
-========================= */
+/* DRAW OBJECT */
 
 function drawObject(o){
 
@@ -846,8 +818,6 @@ function drawObject(o){
 
 
   if(o.bomb){
-
-    /* Bomb */
 
     ctx.shadowColor=
       "#ef4444";
@@ -870,8 +840,6 @@ function drawObject(o){
     );
 
   }else{
-
-    /* Fruit */
 
     ctx.shadowColor=
       "rgba(255,255,255,.2)";
@@ -902,9 +870,7 @@ function drawObject(o){
 }
 
 
-/* =========================
-   POINTER POSITION
-========================= */
+/* POINTER POSITION */
 
 function getPointerPosition(e){
 
@@ -926,9 +892,7 @@ function getPointerPosition(e){
 }
 
 
-/* =========================
-   POINTER DOWN
-========================= */
+/* POINTER DOWN */
 
 canvas.addEventListener(
   "pointerdown",
@@ -952,9 +916,7 @@ canvas.addEventListener(
 );
 
 
-/* =========================
-   POINTER MOVE
-========================= */
+/* POINTER MOVE */
 
 canvas.addEventListener(
   "pointermove",
@@ -985,9 +947,7 @@ canvas.addEventListener(
 );
 
 
-/* =========================
-   POINTER UP
-========================= */
+/* POINTER UP */
 
 window.addEventListener(
   "pointerup",
@@ -1008,9 +968,7 @@ window.addEventListener(
 );
 
 
-/* =========================
-   SLICE
-========================= */
+/* SLICE */
 
 function sliceAt(
   x,
@@ -1061,8 +1019,6 @@ function sliceAt(
       }
 
 
-      /* Fruit hit */
-
       combo++;
 
       const comboBonus=
@@ -1083,8 +1039,6 @@ function sliceAt(
       );
 
 
-      /* Remove fruit */
-
       objects.splice(
         i,
         1
@@ -1099,9 +1053,7 @@ function sliceAt(
 }
 
 
-/* =========================
-   STATS
-========================= */
+/* STATS */
 
 function updateStats(){
 
@@ -1118,9 +1070,7 @@ function updateStats(){
 }
 
 
-/* =========================
-   RESET COMBO
-========================= */
+/* RESET COMBO */
 
 function clearCombo(){
 
@@ -1131,9 +1081,7 @@ function clearCombo(){
 }
 
 
-/* =========================
-   GAME OVER
-========================= */
+/* GAME OVER */
 
 function gameOver(){
 
