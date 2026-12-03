@@ -16,8 +16,7 @@ gtag('config', 'G-2L1ERMJ3Q9');
 
 <title>Fruit Slash - Free Online Game | GameRush</title>
 
-<meta name="description" content="Play Fruit Slash free online on GameRush. Slice fruit, build huge combos, collect bonus fruit and avoid dangerous bombs.">
-
+<meta name="description" content="Play Fruit Slash free online on GameRush. Slice colorful fruit, build combos, collect bonuses and avoid bombs.">
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/fruit-slash.html">
@@ -44,8 +43,7 @@ body{
   justify-content:center;
 }
 
-button,
-a{
+button,a{
   -webkit-user-select:none;
   user-select:none;
 }
@@ -93,10 +91,10 @@ h1{
   letter-spacing:-1.5px;
   background:linear-gradient(
     90deg,
-    #fb7185,
-    #facc15,
-    #4ade80,
-    #22d3ee
+    #ff3366,
+    #ffd000,
+    #22e66b,
+    #00d9ff
   );
   -webkit-background-clip:text;
   background-clip:text;
@@ -122,7 +120,6 @@ h1{
   background:rgba(255,255,255,.055);
   border:1px solid rgba(255,255,255,.08);
   border-radius:13px;
-  box-shadow:0 8px 25px rgba(0,0,0,.12);
 }
 
 .stat small{
@@ -140,7 +137,7 @@ h1{
 }
 
 #combo{
-  color:#facc15;
+  color:#ffd000;
 }
 
 #level{
@@ -148,7 +145,7 @@ h1{
 }
 
 #lives{
-  color:#fb7185;
+  color:#ff5577;
 }
 
 .game{
@@ -187,10 +184,10 @@ canvas{
 .badge{
   padding:7px 10px;
   border-radius:999px;
-  background:rgba(0,0,0,.28);
-  border:1px solid rgba(255,255,255,.09);
+  background:rgba(0,0,0,.34);
+  border:1px solid rgba(255,255,255,.1);
   backdrop-filter:blur(8px);
-  color:#cbd5e1;
+  color:#dbeafe;
   font-size:10px;
   font-weight:800;
 }
@@ -329,17 +326,13 @@ button:active{
   font-size:18px;
 }
 
-#pauseOverlay .card h2{
-  color:#facc15;
-}
-
 .flash{
   position:absolute;
   inset:0;
   z-index:3;
   pointer-events:none;
   opacity:0;
-  background:rgba(239,68,68,.22);
+  background:rgba(255,30,60,.25);
 }
 
 .flash.active{
@@ -359,10 +352,6 @@ button:active{
 
   h1{
     font-size:37px;
-  }
-
-  .stats{
-    grid-template-columns:repeat(5,1fr);
   }
 
   .stat{
@@ -385,7 +374,6 @@ button:active{
   .controls button:first-child{
     grid-column:1 / -1;
   }
-
 }
 
 @media(max-width:360px){
@@ -405,7 +393,6 @@ button:active{
   .stat strong{
     font-size:14px;
   }
-
 }
 </style>
 </head>
@@ -414,265 +401,267 @@ button:active{
 
 <div class="wrap">
 
-  <div class="top">
+<div class="top">
 
-    <a href="index.html" class="logo">
-      Game<span>Rush</span>
-    </a>
+<a href="index.html" class="logo">
+Game<span>Rush</span>
+</a>
 
-    <a href="index.html" class="home">
-      ← Games
-    </a>
-
-  </div>
-
-  <h1>FRUIT SLASH</h1>
-
-  <div class="subtitle">
-    Slice fast • Build combos • Avoid bombs
-  </div>
-
-  <div class="stats">
-
-    <div class="stat">
-      <small>Score</small>
-      <strong id="score">0</strong>
-    </div>
-
-    <div class="stat">
-      <small>Combo</small>
-      <strong id="combo">0</strong>
-    </div>
-
-    <div class="stat">
-      <small>Level</small>
-      <strong id="level">1</strong>
-    </div>
-
-    <div class="stat">
-      <small>Lives</small>
-      <strong id="lives">3</strong>
-    </div>
-
-    <div class="stat">
-      <small>Best</small>
-      <strong id="best">0</strong>
-    </div>
-
-  </div>
-
-  <div class="game">
-
-    <canvas id="canvas"></canvas>
-
-    <div class="game-top">
-      <div class="badge" id="statusBadge">
-        READY
-      </div>
-
-      <div class="badge" id="powerBadge">
-        ✨ BONUS FRUIT
-      </div>
-    </div>
-
-    <div class="flash" id="flash"></div>
-
-    <!-- START -->
-    <div class="overlay show" id="startOverlay">
-
-      <div class="card">
-
-        <div class="card-icon">🍉</div>
-
-        <h2>FRUIT SLASH</h2>
-
-        <p>
-          Swipe through the fruit to score points.
-          Build combos for bigger rewards.
-          But don't touch the bombs!
-        </p>
-
-        <button onclick="startGame()">
-          🍉 START GAME
-        </button>
-
-      </div>
-
-    </div>
-
-    <!-- PAUSE -->
-    <div class="overlay" id="pauseOverlay">
-
-      <div class="card">
-
-        <div class="card-icon">⏸️</div>
-
-        <h2>PAUSED</h2>
-
-        <p>
-          Take a breath. Your game is waiting.
-        </p>
-
-        <button onclick="togglePause()">
-          ▶️ RESUME
-        </button>
-
-      </div>
-
-    </div>
-
-    <!-- GAME OVER -->
-    <div class="overlay" id="gameOverOverlay">
-
-      <div class="card">
-
-        <div class="card-icon" id="resultIcon">
-          💥
-        </div>
-
-        <h2 id="resultTitle">
-          GAME OVER
-        </h2>
-
-        <p id="resultText">
-          Nice slicing!
-        </p>
-
-        <div class="result-grid">
-
-          <div class="result-box">
-            <small>Score</small>
-            <strong id="resultScore">0</strong>
-          </div>
-
-          <div class="result-box">
-            <small>Best Combo</small>
-            <strong id="resultCombo">0</strong>
-          </div>
-
-          <div class="result-box">
-            <small>Level</small>
-            <strong id="resultLevel">1</strong>
-          </div>
-
-        </div>
-
-        <button onclick="startGame()">
-          🔄 PLAY AGAIN
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="controls">
-
-    <button onclick="startGame()">
-      🔄 NEW GAME
-    </button>
-
-    <button
-      class="secondary"
-      onclick="togglePause()">
-      ⏸️ PAUSE
-    </button>
-
-    <button
-      class="secondary"
-      onclick="toggleSound()"
-      id="soundButton">
-      🔊 SOUND
-    </button>
-
-  </div>
-
-  <div class="info">
-
-    <strong>How to Play</strong><br>
-
-    Swipe across falling fruit to slice it.
-    Consecutive slices create combos and increase your score.
-
-    <div class="legend">
-      <span>🍎 Normal +10</span>
-      <span>🌟 Golden +30</span>
-      <span>💎 Bonus +50</span>
-      <span>💣 Bomb = Life Lost</span>
-      <span>❤️ 3 Lives</span>
-    </div>
-
-    <br>
-
-    <strong>Keyboard:</strong>
-    Space = Pause • R = New Game • M = Sound
-
-  </div>
+<a href="index.html" class="home">
+← Games
+</a>
 
 </div>
 
+<h1>FRUIT SLASH</h1>
+
+<div class="subtitle">
+Slice fast • Build combos • Avoid bombs
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<small>Score</small>
+<strong id="score">0</strong>
+</div>
+
+<div class="stat">
+<small>Combo</small>
+<strong id="combo">0</strong>
+</div>
+
+<div class="stat">
+<small>Level</small>
+<strong id="level">1</strong>
+</div>
+
+<div class="stat">
+<small>Lives</small>
+<strong id="lives">3</strong>
+</div>
+
+<div class="stat">
+<small>Best</small>
+<strong id="best">0</strong>
+</div>
+
+</div>
+
+<div class="game">
+
+<canvas id="canvas"></canvas>
+
+<div class="game-top">
+
+<div class="badge" id="statusBadge">
+READY
+</div>
+
+<div class="badge">
+🍉 BRIGHT FRUIT MODE
+</div>
+
+</div>
+
+<div class="flash" id="flash"></div>
+
+
+<div class="overlay show" id="startOverlay">
+
+<div class="card">
+
+<div class="card-icon">🍉</div>
+
+<h2>FRUIT SLASH</h2>
+
+<p>
+Swipe through the colorful fruit.
+Build combos and collect bonus fruit.
+Avoid the bombs!
+</p>
+
+<button onclick="startGame()">
+🍉 START GAME
+</button>
+
+</div>
+
+</div>
+
+
+<div class="overlay" id="pauseOverlay">
+
+<div class="card">
+
+<div class="card-icon">⏸️</div>
+
+<h2>PAUSED</h2>
+
+<p>
+Your game is waiting.
+</p>
+
+<button onclick="togglePause()">
+▶️ RESUME
+</button>
+
+</div>
+
+</div>
+
+
+<div class="overlay" id="gameOverOverlay">
+
+<div class="card">
+
+<div class="card-icon" id="resultIcon">
+💥
+</div>
+
+<h2 id="resultTitle">
+GAME OVER
+</h2>
+
+<p id="resultText">
+Nice slicing!
+</p>
+
+<div class="result-grid">
+
+<div class="result-box">
+<small>Score</small>
+<strong id="resultScore">0</strong>
+</div>
+
+<div class="result-box">
+<small>Best Combo</small>
+<strong id="resultCombo">0</strong>
+</div>
+
+<div class="result-box">
+<small>Level</small>
+<strong id="resultLevel">1</strong>
+</div>
+
+</div>
+
+<button onclick="startGame()">
+🔄 PLAY AGAIN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="controls">
+
+<button onclick="startGame()">
+🔄 NEW GAME
+</button>
+
+<button class="secondary" onclick="togglePause()">
+⏸️ PAUSE
+</button>
+
+<button class="secondary" onclick="toggleSound()" id="soundButton">
+🔊 SOUND
+</button>
+
+</div>
+
+
+<div class="info">
+
+<strong>How to Play</strong><br>
+
+Swipe across falling fruit to slice it.
+Build consecutive hits for bigger combos.
+
+<div class="legend">
+<span>🍎 Red +10</span>
+<span>🍊 Orange +10</span>
+<span>🍉 Green +12</span>
+<span>🍓 Pink +15</span>
+<span>🍌 Yellow +15</span>
+<span>🥝 Lime +18</span>
+<span>🍍 Gold +20</span>
+<span>🍑 Peach +18</span>
+<span>💣 Bomb = Life Lost</span>
+</div>
+
+<br>
+
+<strong>Keyboard:</strong>
+Space = Pause • R = New Game • M = Sound
+
+</div>
+
+</div>
+
+
 <script>
 
-const canvas =
-  document.getElementById("canvas");
+const canvas=
+document.getElementById("canvas");
 
-const ctx =
-  canvas.getContext("2d");
+const ctx=
+canvas.getContext("2d");
 
-const scoreEl =
-  document.getElementById("score");
 
-const comboEl =
-  document.getElementById("combo");
+const scoreEl=
+document.getElementById("score");
 
-const levelEl =
-  document.getElementById("level");
+const comboEl=
+document.getElementById("combo");
 
-const livesEl =
-  document.getElementById("lives");
+const levelEl=
+document.getElementById("level");
 
-const bestEl =
-  document.getElementById("best");
+const livesEl=
+document.getElementById("lives");
 
-const statusBadge =
-  document.getElementById("statusBadge");
+const bestEl=
+document.getElementById("best");
 
-const powerBadge =
-  document.getElementById("powerBadge");
+const statusBadge=
+document.getElementById("statusBadge");
 
-const startOverlay =
-  document.getElementById("startOverlay");
+const startOverlay=
+document.getElementById("startOverlay");
 
-const pauseOverlay =
-  document.getElementById("pauseOverlay");
+const pauseOverlay=
+document.getElementById("pauseOverlay");
 
-const gameOverOverlay =
-  document.getElementById("gameOverOverlay");
+const gameOverOverlay=
+document.getElementById("gameOverOverlay");
 
-const flash =
-  document.getElementById("flash");
+const flash=
+document.getElementById("flash");
 
-const resultIcon =
-  document.getElementById("resultIcon");
+const resultIcon=
+document.getElementById("resultIcon");
 
-const resultTitle =
-  document.getElementById("resultTitle");
+const resultTitle=
+document.getElementById("resultTitle");
 
-const resultText =
-  document.getElementById("resultText");
+const resultText=
+document.getElementById("resultText");
 
-const resultScore =
-  document.getElementById("resultScore");
+const resultScore=
+document.getElementById("resultScore");
 
-const resultCombo =
-  document.getElementById("resultCombo");
+const resultCombo=
+document.getElementById("resultCombo");
 
-const resultLevel =
-  document.getElementById("resultLevel");
+const resultLevel=
+document.getElementById("resultLevel");
 
-const soundButton =
-  document.getElementById("soundButton");
+const soundButton=
+document.getElementById("soundButton");
 
 
 let W=0;
@@ -690,9 +679,9 @@ let level=1;
 let lives=3;
 
 let best=
-  Number(
-    localStorage.getItem("fruitSlashBest")
-  ) || 0;
+Number(
+localStorage.getItem("fruitSlashBest")
+)||0;
 
 let running=false;
 let paused=false;
@@ -701,71 +690,86 @@ let lastTime=0;
 let spawnTimer=0;
 
 let pointerDown=false;
-let activePointerId=null;
 
 let audioCtx=null;
 
 let soundEnabled=
-  localStorage.getItem(
-    "fruitSlashSound"
-  ) !== "off";
+localStorage.getItem(
+"fruitSlashSound"
+)!=="off";
 
 let shake=0;
 
 let bgStars=[];
 
 
-/* FRUITS */
+/* FRUIT DATA */
 
 const fruits=[
-  {
-    emoji:"🍎",
-    points:10,
-    color:"#ef4444",
-    weight:24
-  },
-  {
-    emoji:"🍊",
-    points:10,
-    color:"#fb923c",
-    weight:20
-  },
-  {
-    emoji:"🍉",
-    points:12,
-    color:"#22c55e",
-    weight:18
-  },
-  {
-    emoji:"🍓",
-    points:15,
-    color:"#f43f5e",
-    weight:14
-  },
-  {
-    emoji:"🍌",
-    points:15,
-    color:"#facc15",
-    weight:10
-  },
-  {
-    emoji:"🥝",
-    points:18,
-    color:"#84cc16",
-    weight:7
-  },
-  {
-    emoji:"🍍",
-    points:20,
-    color:"#eab308",
-    weight:5
-  },
-  {
-    emoji:"🍑",
-    points:18,
-    color:"#fb7185",
-    weight:8
-  }
+{
+type:"apple",
+points:10,
+color:"#ff1738",
+dark:"#b80022",
+light:"#ff6b7d",
+weight:24
+},
+{
+type:"orange",
+points:10,
+color:"#ff8a00",
+dark:"#e35400",
+light:"#ffd166",
+weight:20
+},
+{
+type:"watermelon",
+points:12,
+color:"#16d95a",
+dark:"#078b38",
+light:"#7cff9d",
+weight:18
+},
+{
+type:"strawberry",
+points:15,
+color:"#ff2456",
+dark:"#b90031",
+light:"#ff8aa2",
+weight:14
+},
+{
+type:"banana",
+points:15,
+color:"#ffd21a",
+dark:"#e89b00",
+light:"#fff59b",
+weight:10
+},
+{
+type:"kiwi",
+points:18,
+color:"#75d600",
+dark:"#397b00",
+light:"#c8ff65",
+weight:7
+},
+{
+type:"pineapple",
+points:20,
+color:"#ffbd00",
+dark:"#e27400",
+light:"#fff176",
+weight:5
+},
+{
+type:"peach",
+points:18,
+color:"#ff6f61",
+dark:"#d73742",
+light:"#ffb39e",
+weight:8
+}
 ];
 
 
@@ -773,74 +777,59 @@ const fruits=[
 
 function resizeCanvas(){
 
-  const rect=
-    canvas.getBoundingClientRect();
+const rect=
+canvas.getBoundingClientRect();
 
-  const dpr=
-    Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
+const dpr=
+Math.min(
+window.devicePixelRatio||1,
+2
+);
 
-  canvas.width=
-    Math.round(rect.width*dpr);
+canvas.width=
+Math.round(rect.width*dpr);
 
-  canvas.height=
-    Math.round(rect.height*dpr);
+canvas.height=
+Math.round(rect.height*dpr);
 
-  ctx.setTransform(
-    dpr,
-    0,
-    0,
-    dpr,
-    0,
-    0
-  );
+ctx.setTransform(
+dpr,0,0,dpr,0,0
+);
 
-  W=rect.width;
-  H=rect.height;
+W=rect.width;
+H=rect.height;
 
-  createStars();
+createStars();
 
 }
 
 window.addEventListener(
-  "resize",
-  resizeCanvas
+"resize",
+resizeCanvas
 );
 
 resizeCanvas();
 
 
-/* BACKGROUND STARS */
+/* STARS */
 
 function createStars(){
 
-  bgStars=[];
+bgStars=[];
 
-  for(let i=0;i<65;i++){
+for(let i=0;i<65;i++){
 
-    bgStars.push({
+bgStars.push({
 
-      x:Math.random()*W,
+x:Math.random()*W,
+y:Math.random()*H,
+size:.5+Math.random()*1.8,
+alpha:.25+Math.random()*.5,
+speed:5+Math.random()*18
 
-      y:Math.random()*H,
+});
 
-      size:
-        .5+
-        Math.random()*1.8,
-
-      alpha:
-        .2+
-        Math.random()*.5,
-
-      speed:
-        5+
-        Math.random()*18
-
-    });
-
-  }
+}
 
 }
 
@@ -848,89 +837,85 @@ function createStars(){
 /* SOUND */
 
 function sound(
-  frequency,
-  duration,
-  type="sine",
-  volume=.045
+frequency,
+duration,
+type="sine",
+volume=.045
 ){
 
-  if(!soundEnabled)
-    return;
+if(!soundEnabled)return;
 
-  try{
+try{
 
-    if(!audioCtx){
+if(!audioCtx){
 
-      audioCtx=
-        new(
-          window.AudioContext ||
-          window.webkitAudioContext
-        )();
+audioCtx=
+new(
+window.AudioContext||
+window.webkitAudioContext
+)();
 
-    }
+}
 
-    if(
-      audioCtx.state==="suspended"
-    ){
-      audioCtx.resume();
-    }
+if(
+audioCtx.state==="suspended"
+){
+audioCtx.resume();
+}
 
-    const oscillator=
-      audioCtx.createOscillator();
+const osc=
+audioCtx.createOscillator();
 
-    const gain=
-      audioCtx.createGain();
+const gain=
+audioCtx.createGain();
 
-    oscillator.type=type;
+osc.type=type;
 
-    oscillator.frequency.setValueAtTime(
-      frequency,
-      audioCtx.currentTime
-    );
+osc.frequency.value=
+frequency;
 
-    gain.gain.setValueAtTime(
-      volume,
-      audioCtx.currentTime
-    );
+gain.gain.setValueAtTime(
+volume,
+audioCtx.currentTime
+);
 
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioCtx.currentTime+duration
-    );
+gain.gain.exponentialRampToValueAtTime(
+.001,
+audioCtx.currentTime+duration
+);
 
-    oscillator.connect(gain);
-    gain.connect(audioCtx.destination);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
 
-    oscillator.start();
+osc.start();
 
-    oscillator.stop(
-      audioCtx.currentTime+duration
-    );
+osc.stop(
+audioCtx.currentTime+duration
+);
 
-  }catch(e){}
+}catch(e){}
 
 }
 
 
-/* TOGGLE SOUND */
+/* SOUND TOGGLE */
 
 function toggleSound(){
 
-  soundEnabled=!soundEnabled;
+soundEnabled=!soundEnabled;
 
-  localStorage.setItem(
-    "fruitSlashSound",
-    soundEnabled ? "on" : "off"
-  );
+localStorage.setItem(
+"fruitSlashSound",
+soundEnabled?"on":"off"
+);
 
-  soundButton.textContent=
-    soundEnabled
-      ? "🔊 SOUND"
-      : "🔇 SOUND";
+soundButton.textContent=
+soundEnabled
+?"🔊 SOUND"
+:"🔇 SOUND";
 
-  if(soundEnabled){
-    sound(700,.08,"sine");
-  }
+if(soundEnabled)
+sound(700,.08);
 
 }
 
@@ -939,67 +924,66 @@ function toggleSound(){
 
 function randomFruit(){
 
-  let total=0;
+let total=0;
 
-  fruits.forEach(
-    f=>total+=f.weight
-  );
+fruits.forEach(
+f=>total+=f.weight
+);
 
-  let r=
-    Math.random()*total;
+let r=
+Math.random()*total;
 
-  for(const f of fruits){
+for(const f of fruits){
 
-    r-=f.weight;
+r-=f.weight;
 
-    if(r<=0)
-      return f;
+if(r<=0)
+return f;
 
-  }
+}
 
-  return fruits[0];
+return fruits[0];
 
 }
 
 
-/* START GAME */
+/* START */
 
 function startGame(){
 
-  objects=[];
-  particles=[];
-  floatingTexts=[];
-  slashPoints=[];
+objects=[];
+particles=[];
+floatingTexts=[];
+slashPoints=[];
 
-  score=0;
-  combo=0;
-  bestCombo=0;
-  level=1;
-  lives=3;
+score=0;
+combo=0;
+bestCombo=0;
+level=1;
+lives=3;
 
-  spawnTimer=0;
-  shake=0;
+spawnTimer=0;
+shake=0;
 
-  running=true;
-  paused=false;
+running=true;
+paused=false;
 
-  startOverlay.classList.remove("show");
-  pauseOverlay.classList.remove("show");
-  gameOverOverlay.classList.remove("show");
+startOverlay.classList.remove("show");
+pauseOverlay.classList.remove("show");
+gameOverOverlay.classList.remove("show");
 
-  statusBadge.textContent="SLICE!";
-  powerBadge.textContent="✨ BONUS FRUIT";
+statusBadge.textContent="SLICE!";
 
-  updateStats();
+updateStats();
 
-  lastTime=
-    performance.now();
+lastTime=
+performance.now();
 
-  sound(520,.08,"triangle");
+sound(520,.08,"triangle");
 
-  requestAnimationFrame(
-    gameLoop
-  );
+requestAnimationFrame(
+gameLoop
+);
 
 }
 
@@ -1008,31 +992,30 @@ function startGame(){
 
 function togglePause(){
 
-  if(!running)
-    return;
+if(!running)return;
 
-  paused=!paused;
+paused=!paused;
 
-  pauseOverlay.classList.toggle(
-    "show",
-    paused
-  );
+pauseOverlay.classList.toggle(
+"show",
+paused
+);
 
-  statusBadge.textContent=
-    paused
-      ? "PAUSED"
-      : "SLICE!";
+statusBadge.textContent=
+paused
+?"PAUSED"
+:"SLICE!";
 
-  if(!paused){
+if(!paused){
 
-    lastTime=
-      performance.now();
+lastTime=
+performance.now();
 
-    requestAnimationFrame(
-      gameLoop
-    );
+requestAnimationFrame(
+gameLoop
+);
 
-  }
+}
 
 }
 
@@ -1041,144 +1024,100 @@ function togglePause(){
 
 function createObject(){
 
-  const bombChance=
-    Math.min(
-      .23,
-      .10+
-      level*.012
-    );
+const bombChance=
+Math.min(
+.23,
+.10+level*.012
+);
 
-  const specialRoll=
-    Math.random();
+const special=
+Math.random();
 
-  let type="fruit";
+let type="fruit";
+let fruit=randomFruit();
 
-  let fruit=
-    randomFruit();
+if(special<.04){
 
-  let points=
-    fruit.points;
+type="diamond";
 
-  let color=
-    fruit.color;
+}else if(special<.12){
 
-  let emoji=
-    fruit.emoji;
+type="gold";
 
-  /*
-    8% Golden Fruit
-    4% Diamond Bonus
-  */
+}else if(
+Math.random()<bombChance
+){
 
-  if(
-    specialRoll<.04
-  ){
+type="bomb";
 
-    type="diamond";
-    emoji="💎";
-    points=50;
-    color="#22d3ee";
+}
 
-  }else if(
-    specialRoll<.12
-  ){
+const radius=
+25+Math.random()*8;
 
-    type="gold";
-    emoji="🌟";
-    points=30;
-    color="#facc15";
+const difficulty=
+1+level*.07;
 
-  }else if(
-    Math.random()<bombChance
-  ){
+objects.push({
 
-    type="bomb";
-    emoji="💣";
-    points=0;
-    color="#ef4444";
+x:
+35+
+Math.random()*
+Math.max(25,W-70),
 
-  }
+y:H+55,
 
-  const radius=
-    24+
-    Math.random()*8;
+vx:
+(Math.random()-.5)*
+(130+level*4),
 
-  const difficulty=
-    1+
-    level*.07;
+vy:
+-(470+Math.random()*150)*
+difficulty,
 
-  objects.push({
+radius,
 
-    x:
-      35+
-      Math.random()*
-      Math.max(
-        25,
-        W-70
-      ),
+rotation:
+Math.random()*Math.PI*2,
 
-    y:
-      H+55,
+rotationSpeed:
+(Math.random()-.5)*6,
 
-    vx:
-      (Math.random()-.5)*
-      (130+
-      level*4),
+type,
 
-    vy:
-      -(470+
-      Math.random()*150)*
-      difficulty,
+fruit,
 
-    radius,
+sliced:false
 
-    rotation:
-      Math.random()*Math.PI*2,
-
-    rotationSpeed:
-      (Math.random()-.5)*6,
-
-    type,
-
-    emoji,
-
-    points,
-
-    color,
-
-    sliced:false,
-
-    age:0
-
-  });
+});
 
 }
 
 
-/* GAME LOOP */
+/* LOOP */
 
 function gameLoop(time){
 
-  if(!running || paused)
-    return;
+if(!running||paused)
+return;
 
-  const dt=
-    Math.min(
-      .032,
-      Math.max(
-        .001,
-        (time-lastTime)/1000
-      )
-    );
+const dt=
+Math.min(
+.032,
+Math.max(
+.001,
+(time-lastTime)/1000
+)
+);
 
-  lastTime=time;
+lastTime=time;
 
-  update(dt);
-  draw();
+update(dt);
+draw();
 
-  requestAnimationFrame(
-    gameLoop
-  );
+requestAnimationFrame(
+gameLoop
+);
 
 }
 
@@ -1187,195 +1126,152 @@ function gameLoop(time){
 
 function update(dt){
 
-  /* Stars */
+bgStars.forEach(s=>{
 
-  bgStars.forEach(
-    s=>{
+s.y+=s.speed*dt;
 
-      s.y+=
-        s.speed*dt;
+if(s.y>H)s.y=0;
 
-      if(s.y>H)
-        s.y=0;
-
-    }
-  );
+});
 
 
-  /* Spawn */
+spawnTimer+=dt;
 
-  spawnTimer+=dt;
+const interval=
+Math.max(
+.28,
+.70-level*.025-score*.001
+);
 
-  const interval=
-    Math.max(
-      .28,
-      .70-
-      level*.025-
-      score*.001
-    );
+if(
+spawnTimer>=interval
+){
 
-  if(
-    spawnTimer>=interval
-  ){
+spawnTimer=0;
 
-    spawnTimer=0;
+createObject();
 
-    createObject();
+if(
+level>=3 &&
+Math.random()<.24
+)
+createObject();
 
-    if(
-      level>=3 &&
-      Math.random()<.24
-    ){
-      createObject();
-    }
+if(
+level>=7 &&
+Math.random()<.12
+)
+createObject();
 
-    if(
-      level>=7 &&
-      Math.random()<.12
-    ){
-      createObject();
-    }
-
-  }
+}
 
 
-  /* Objects */
+for(
+let i=objects.length-1;
+i>=0;
+i--
+){
 
-  for(
-    let i=objects.length-1;
-    i>=0;
-    i--
-  ){
+const o=objects[i];
 
-    const o=
-      objects[i];
+o.vy+=
+(820+level*16)*dt;
 
-    o.age+=dt;
+o.x+=o.vx*dt;
+o.y+=o.vy*dt;
 
-    o.vy+=
-      (820+
-      level*16)*dt;
-
-    o.x+=
-      o.vx*dt;
-
-    o.y+=
-      o.vy*dt;
-
-    o.rotation+=
-      o.rotationSpeed*dt;
+o.rotation+=
+o.rotationSpeed*dt;
 
 
-    /* Side bounce */
+if(
+o.x<o.radius
+){
 
-    if(
-      o.x<
-      o.radius
-    ){
+o.x=o.radius;
+o.vx=Math.abs(o.vx);
 
-      o.x=
-        o.radius;
+}
 
-      o.vx=
-        Math.abs(o.vx);
+if(
+o.x>W-o.radius
+){
 
-    }
+o.x=W-o.radius;
+o.vx=-Math.abs(o.vx);
 
-    if(
-      o.x>
-      W-o.radius
-    ){
-
-      o.x=
-        W-o.radius;
-
-      o.vx=
-        -Math.abs(o.vx);
-
-    }
+}
 
 
-    /* Missed fruit */
+if(
+o.y>H+80
+){
 
-    if(
-      o.y>
-      H+80
-    ){
+if(
+o.type!=="bomb"
+){
 
-      if(
-        o.type!=="bomb"
-      ){
+combo=0;
+updateStats();
 
-        combo=0;
+}
 
-        updateStats();
+objects.splice(i,1);
 
-      }
+}
 
-      objects.splice(i,1);
-
-    }
-
-  }
+}
 
 
-  updateParticles(dt);
-  updateFloatingTexts(dt);
+updateParticles(dt);
+updateFloatingTexts(dt);
 
-  slashPoints.forEach(
-    p=>{
-      p.life-=dt;
-    }
-  );
+slashPoints.forEach(
+p=>p.life-=dt
+);
 
-  slashPoints=
-    slashPoints.filter(
-      p=>p.life>0
-    );
+slashPoints=
+slashPoints.filter(
+p=>p.life>0
+);
 
-  shake=
-    Math.max(
-      0,
-      shake-
-      dt*28
-    );
+shake=
+Math.max(
+0,
+shake-dt*28
+);
 
 
-  /* Level */
+const newLevel=
+Math.min(
+15,
+1+Math.floor(score/100)
+);
 
-  const newLevel=
-    Math.min(
-      15,
-      1+
-      Math.floor(score/100)
-    );
+if(newLevel!==level){
 
-  if(
-    newLevel!==level
-  ){
+level=newLevel;
 
-    level=newLevel;
+statusBadge.textContent=
+"LEVEL "+level;
 
-    statusBadge.textContent=
-      "LEVEL "+level;
+sound(
+750,
+.16,
+"triangle"
+);
 
-    sound(
-      750,
-      .16,
-      "triangle"
-    );
+addFloatingText(
+W/2,
+90,
+"LEVEL "+level+"!",
+"#4ade80",
+1.3
+);
 
-    addFloatingText(
-      W/2,
-      90,
-      "LEVEL "+level+"!",
-      "#4ade80",
-      1.3
-    );
+updateStats();
 
-    updateStats();
-
-  }
+}
 
 }
 
@@ -1384,587 +1280,1653 @@ function update(dt){
 
 function draw(){
 
-  ctx.save();
+ctx.save();
 
-  let sx=0;
-  let sy=0;
+let sx=0;
+let sy=0;
 
-  if(shake>0){
+if(shake>0){
 
-    sx=
-      (Math.random()-.5)*
-      shake;
+sx=(Math.random()-.5)*shake;
+sy=(Math.random()-.5)*shake;
 
-    sy=
-      (Math.random()-.5)*
-      shake;
+}
 
-  }
-
-  ctx.translate(
-    sx,
-    sy
-  );
+ctx.translate(sx,sy);
 
 
-  /* Background */
+/* BACKGROUND */
 
-  const gradient=
-    ctx.createRadialGradient(
-      W*.5,
-      H*.25,
-      20,
-      W*.5,
-      H*.55,
-      H
-    );
+const bg=
+ctx.createRadialGradient(
+W*.5,
+H*.25,
+20,
+W*.5,
+H*.55,
+H
+);
 
-  gradient.addColorStop(
-    0,
-    "#17243d"
-  );
+bg.addColorStop(
+0,
+"#17243d"
+);
 
-  gradient.addColorStop(
-    .45,
-    "#0b1222"
-  );
+bg.addColorStop(
+.45,
+"#0b1222"
+);
 
-  gradient.addColorStop(
-    1,
-    "#05070d"
-  );
+bg.addColorStop(
+1,
+"#05070d"
+);
 
-  ctx.fillStyle=
-    gradient;
+ctx.fillStyle=bg;
 
-  ctx.fillRect(
-    0,
-    0,
-    W,
-    H
-  );
-
-
-  /* Stars */
-
-  bgStars.forEach(
-    s=>{
-
-      ctx.globalAlpha=
-        s.alpha;
-
-      ctx.fillStyle="#fff";
-
-      ctx.beginPath();
-
-      ctx.arc(
-        s.x,
-        s.y,
-        s.size,
-        0,
-        Math.PI*2
-      );
-
-      ctx.fill();
-
-    }
-  );
-
-  ctx.globalAlpha=1;
+ctx.fillRect(
+0,
+0,
+W,
+H
+);
 
 
-  /* Top glow */
+/* STARS */
 
-  const glow=
-    ctx.createRadialGradient(
-      W/2,
-      70,
-      10,
-      W/2,
-      70,
-      260
-    );
+bgStars.forEach(s=>{
 
-  glow.addColorStop(
-    0,
-    "rgba(34,211,238,.12)"
-  );
+ctx.globalAlpha=s.alpha;
 
-  glow.addColorStop(
-    1,
-    "rgba(34,211,238,0)"
-  );
+ctx.fillStyle="#fff";
 
-  ctx.fillStyle=glow;
+ctx.beginPath();
 
-  ctx.fillRect(
-    0,
-    0,
-    W,
-    260
-  );
+ctx.arc(
+s.x,
+s.y,
+s.size,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+});
+
+ctx.globalAlpha=1;
 
 
-  /* Objects */
+/* FRUITS */
 
-  objects.forEach(
-    drawObject
-  );
-
-
-  /* Particles */
-
-  drawParticles();
+objects.forEach(
+drawObject
+);
 
 
-  /* Floating texts */
+/* PARTICLES */
 
-  drawFloatingTexts();
-
-
-  /* Slash */
-
-  if(
-    slashPoints.length>1
-  ){
-
-    ctx.save();
-
-    ctx.lineWidth=7;
-    ctx.lineCap="round";
-    ctx.lineJoin="round";
-
-    ctx.shadowColor="#22d3ee";
-    ctx.shadowBlur=20;
-
-    const path=
-      slashPoints;
-
-    const grad=
-      ctx.createLinearGradient(
-        path[0].x,
-        path[0].y,
-        path[path.length-1].x,
-        path[path.length-1].y
-      );
-
-    grad.addColorStop(
-      0,
-      "rgba(255,255,255,0)"
-    );
-
-    grad.addColorStop(
-      .35,
-      "#67e8f9"
-    );
-
-    grad.addColorStop(
-      1,
-      "#fff"
-    );
-
-    ctx.strokeStyle=grad;
-
-    ctx.beginPath();
-
-    ctx.moveTo(
-      path[0].x,
-      path[0].y
-    );
-
-    for(
-      let i=1;
-      i<path.length;
-      i++
-    ){
-
-      ctx.lineTo(
-        path[i].x,
-        path[i].y
-      );
-
-    }
-
-    ctx.stroke();
-
-    ctx.restore();
-
-  }
+drawParticles();
 
 
-  ctx.restore();
+/* FLOATING */
+
+drawFloatingTexts();
+
+
+/* SLASH */
+
+if(
+slashPoints.length>1
+){
+
+ctx.save();
+
+ctx.lineWidth=7;
+ctx.lineCap="round";
+ctx.lineJoin="round";
+
+ctx.shadowColor="#00eaff";
+ctx.shadowBlur=18;
+
+const path=slashPoints;
+
+const grad=
+ctx.createLinearGradient(
+path[0].x,
+path[0].y,
+path[path.length-1].x,
+path[path.length-1].y
+);
+
+grad.addColorStop(
+0,
+"rgba(255,255,255,0)"
+);
+
+grad.addColorStop(
+.35,
+"#67e8f9"
+);
+
+grad.addColorStop(
+1,
+"#fff"
+);
+
+ctx.strokeStyle=grad;
+
+ctx.beginPath();
+
+ctx.moveTo(
+path[0].x,
+path[0].y
+);
+
+for(
+let i=1;
+i<path.length;
+i++
+){
+
+ctx.lineTo(
+path[i].x,
+path[i].y
+);
+
+}
+
+ctx.stroke();
+
+ctx.restore();
+
+}
+
+ctx.restore();
 
 }
 
 
-/* DRAW OBJECT */
+/* DRAW BRIGHT FRUIT */
 
 function drawObject(o){
 
-  ctx.save();
+ctx.save();
 
-  ctx.translate(
-    o.x,
-    o.y
-  );
+ctx.translate(
+o.x,
+o.y
+);
 
-  ctx.rotate(
-    o.rotation
-  );
-
-
-  /* Glow */
-
-  ctx.shadowColor=
-    o.color;
-
-  ctx.shadowBlur=
-    o.type==="bomb"
-      ? 25
-      : 18;
+ctx.rotate(
+o.rotation
+);
 
 
-  if(
-    o.type==="diamond"
-  ){
+/* BOMB */
 
-    ctx.beginPath();
+if(o.type==="bomb"){
 
-    ctx.arc(
-      0,
-      0,
-      o.radius+4,
-      0,
-      Math.PI*2
-    );
+drawBomb(
+o.radius
+);
 
-    ctx.fillStyle=
-      "rgba(34,211,238,.13)";
+ctx.restore();
 
-    ctx.fill();
+return;
 
-  }
+}
 
 
-  ctx.font=
-    Math.round(
-      o.radius*2
-    )+
-    "px Arial";
+/* SPECIAL */
 
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
+if(o.type==="gold"){
 
-  ctx.fillText(
-    o.emoji,
-    0,
-    0
-  );
+drawGoldenFruit(
+o.radius
+);
 
+ctx.restore();
 
-  /* Special ring */
+return;
 
-  if(
-    o.type==="gold" ||
-    o.type==="diamond"
-  ){
+}
 
-    ctx.shadowColor=
-      o.color;
+if(o.type==="diamond"){
 
-    ctx.shadowBlur=20;
+drawDiamond(
+o.radius
+);
 
-    ctx.strokeStyle=
-      o.color;
+ctx.restore();
 
-    ctx.lineWidth=2;
+return;
 
-    ctx.globalAlpha=
-      .65+
-      Math.sin(
-        performance.now()*.01
-      )*.2;
-
-    ctx.beginPath();
-
-    ctx.arc(
-      0,
-      0,
-      o.radius+8,
-      0,
-      Math.PI*2
-    );
-
-    ctx.stroke();
-
-  }
+}
 
 
-  ctx.restore();
+/* NORMAL FRUIT */
+
+switch(o.fruit.type){
+
+case "apple":
+drawApple(o.radius,o.fruit);
+break;
+
+case "orange":
+drawOrange(o.radius,o.fruit);
+break;
+
+case "watermelon":
+drawWatermelon(o.radius,o.fruit);
+break;
+
+case "strawberry":
+drawStrawberry(o.radius,o.fruit);
+break;
+
+case "banana":
+drawBanana(o.radius,o.fruit);
+break;
+
+case "kiwi":
+drawKiwi(o.radius,o.fruit);
+break;
+
+case "pineapple":
+drawPineapple(o.radius,o.fruit);
+break;
+
+case "peach":
+drawPeach(o.radius,o.fruit);
+break;
+
+}
+
+ctx.restore();
+
+}
+
+
+/* COMMON GLOW */
+
+function fruitGlow(color,r){
+
+ctx.save();
+
+ctx.globalAlpha=1;
+
+ctx.shadowColor=color;
+ctx.shadowBlur=24;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.78,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle=color;
+
+ctx.globalAlpha=.16;
+
+ctx.fill();
+
+ctx.restore();
+
+}
+
+
+/* APPLE */
+
+function drawApple(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createRadialGradient(
+-r*.25,
+-r*.35,
+r*.1,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#ffffff");
+g.addColorStop(.12,f.light);
+g.addColorStop(.48,f.color);
+g.addColorStop(1,f.dark);
+
+ctx.shadowColor=f.color;
+ctx.shadowBlur=20;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.moveTo(0,r*.82);
+
+ctx.bezierCurveTo(
+-r*1.05,r*.55,
+-r*1.02,-r*.45,
+-r*.42,-r*.58
+);
+
+ctx.bezierCurveTo(
+-r*.15,-r*.66,
+-r*.08,-r*.38,
+0,-r*.45
+);
+
+ctx.bezierCurveTo(
+r*.08,-r*.38,
+r*.15,-r*.66,
+r*.42,-r*.58
+);
+
+ctx.bezierCurveTo(
+r*1.02,-r*.45,
+r*1.05,r*.55,
+0,r*.82
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* stem */
+
+ctx.strokeStyle="#6b3b16";
+ctx.lineWidth=Math.max(3,r*.12);
+
+ctx.beginPath();
+
+ctx.moveTo(0,-r*.45);
+ctx.lineTo(r*.08,-r*.9);
+
+ctx.stroke();
+
+
+/* leaf */
+
+ctx.fillStyle="#20c957";
+
+ctx.beginPath();
+
+ctx.ellipse(
+r*.28,
+-r*.72,
+r*.32,
+r*.12,
+-.35,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* shine */
+
+ctx.fillStyle="rgba(255,255,255,.82)";
+
+ctx.beginPath();
+
+ctx.ellipse(
+-r*.42,
+-r*.22,
+r*.12,
+r*.24,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* ORANGE */
+
+function drawOrange(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createRadialGradient(
+-r*.3,
+-r*.4,
+r*.08,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#fff4c2");
+g.addColorStop(.16,f.light);
+g.addColorStop(.5,f.color);
+g.addColorStop(1,f.dark);
+
+ctx.shadowColor=f.color;
+ctx.shadowBlur=22;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.78,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* dimples */
+
+ctx.fillStyle="rgba(120,45,0,.24)";
+
+for(let i=0;i<16;i++){
+
+const a=
+i*Math.PI*2/16;
+
+const x=
+Math.cos(a)*r*.5;
+
+const y=
+Math.sin(a)*r*.5;
+
+ctx.beginPath();
+
+ctx.arc(
+x,
+y,
+1.3,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* leaf */
+
+ctx.fillStyle="#20d45b";
+
+ctx.beginPath();
+
+ctx.ellipse(
+r*.2,
+-r*.77,
+r*.3,
+r*.12,
+-.5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* shine */
+
+ctx.fillStyle="#fff";
+
+ctx.globalAlpha=.85;
+
+ctx.beginPath();
+
+ctx.ellipse(
+-r*.3,
+-r*.25,
+r*.11,
+r*.2,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.globalAlpha=1;
+
+}
+
+
+/* WATERMELON */
+
+function drawWatermelon(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createRadialGradient(
+-r*.3,
+-r*.35,
+r*.05,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#d5ffb0");
+g.addColorStop(.15,"#72ff91");
+g.addColorStop(.48,"#18dc59");
+g.addColorStop(1,"#05833a");
+
+ctx.shadowColor="#20ff65";
+ctx.shadowBlur=22;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.82,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* stripes */
+
+ctx.strokeStyle="rgba(0,90,35,.4)";
+ctx.lineWidth=r*.1;
+
+for(let i=-2;i<=2;i++){
+
+ctx.beginPath();
+
+ctx.moveTo(
+i*r*.28,
+-r*.72
+);
+
+ctx.quadraticCurveTo(
+i*r*.05,
+0,
+i*r*.28,
+r*.72
+);
+
+ctx.stroke();
+
+}
+
+
+/* seeds */
+
+ctx.fillStyle="#151515";
+
+for(let i=0;i<7;i++){
+
+const a=
+i*.9+.5;
+
+const x=
+Math.cos(a)*r*.4;
+
+const y=
+Math.sin(a)*r*.42;
+
+ctx.beginPath();
+
+ctx.ellipse(
+x,
+y,
+r*.045,
+r*.09,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* shine */
+
+ctx.fillStyle="rgba(255,255,255,.7)";
+
+ctx.beginPath();
+
+ctx.ellipse(
+-r*.35,
+-r*.3,
+r*.1,
+r*.2,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* STRAWBERRY */
+
+function drawStrawberry(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createRadialGradient(
+-r*.25,
+-r*.35,
+r*.05,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#ffb3c1");
+g.addColorStop(.18,"#ff526f");
+g.addColorStop(.55,"#ff1744");
+g.addColorStop(1,"#a9002c");
+
+ctx.shadowColor="#ff1744";
+ctx.shadowBlur=25;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.moveTo(
+0,
+r*.88
+);
+
+ctx.bezierCurveTo(
+-r*.82,
+r*.3,
+-r*.82,
+-r*.55,
+0,
+-r*.35
+);
+
+ctx.bezierCurveTo(
+r*.82,
+-r*.55,
+r*.82,
+r*.3,
+0,
+r*.88
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* leaves */
+
+ctx.fillStyle="#22c55e";
+
+for(let i=0;i<5;i++){
+
+const a=
+Math.PI+
+(i-2)*.38;
+
+ctx.beginPath();
+
+ctx.ellipse(
+Math.cos(a)*r*.28,
+-r*.5+Math.sin(a)*r*.12,
+r*.3,
+r*.1,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* seeds */
+
+ctx.fillStyle="#ffe7a3";
+
+for(let i=0;i<9;i++){
+
+const a=
+i*.72;
+
+const x=
+Math.cos(a)*r*.42;
+
+const y=
+Math.sin(a)*r*.45;
+
+ctx.beginPath();
+
+ctx.ellipse(
+x,
+y,
+r*.035,
+r*.07,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+}
+
+
+/* BANANA */
+
+function drawBanana(r,f){
+
+fruitGlow(f.color,r);
+
+ctx.shadowColor="#ffd000";
+ctx.shadowBlur=22;
+
+ctx.lineCap="round";
+ctx.lineWidth=r*.34;
+
+const grad=
+ctx.createLinearGradient(
+-r,
+-r,
+r,
+r
+);
+
+grad.addColorStop(0,"#fff7a0");
+grad.addColorStop(.35,"#ffe11a");
+grad.addColorStop(.7,"#ffbf00");
+grad.addColorStop(1,"#d88600");
+
+ctx.strokeStyle=grad;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.7,
+-.85,
+2.25
+);
+
+ctx.stroke();
+
+ctx.shadowBlur=0;
+
+
+/* tips */
+
+ctx.fillStyle="#754000";
+
+ctx.beginPath();
+
+ctx.arc(
+-r*.52,
+-r*.45,
+r*.08,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.beginPath();
+
+ctx.arc(
+r*.52,
+r*.45,
+r*.08,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* shine */
+
+ctx.strokeStyle="rgba(255,255,255,.75)";
+ctx.lineWidth=r*.06;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.7,
+-.7,
+.25
+);
+
+ctx.stroke();
+
+}
+
+
+/* KIWI */
+
+function drawKiwi(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createRadialGradient(
+-r*.25,
+-r*.3,
+r*.04,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#efffb5");
+g.addColorStop(.18,"#caff55");
+g.addColorStop(.55,"#78d400");
+g.addColorStop(1,"#397900");
+
+ctx.shadowColor="#7cff00";
+ctx.shadowBlur=22;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.8,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* center */
+
+ctx.fillStyle="#f7ffd0";
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.24,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* seeds */
+
+ctx.fillStyle="#161616";
+
+for(let i=0;i<18;i++){
+
+const a=
+i*Math.PI*2/18;
+
+const rr=
+r*.42;
+
+ctx.beginPath();
+
+ctx.ellipse(
+Math.cos(a)*rr,
+Math.sin(a)*rr,
+r*.025,
+r*.055,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* shine */
+
+ctx.fillStyle="#fff";
+
+ctx.globalAlpha=.8;
+
+ctx.beginPath();
+
+ctx.ellipse(
+-r*.32,
+-r*.28,
+r*.1,
+r*.2,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.globalAlpha=1;
+
+}
+
+
+/* PINEAPPLE */
+
+function drawPineapple(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createLinearGradient(
+-r,
+-r,
+r,
+r
+);
+
+g.addColorStop(0,"#fff37a");
+g.addColorStop(.25,"#ffd21a");
+g.addColorStop(.65,"#ffad00");
+g.addColorStop(1,"#d96b00");
+
+ctx.shadowColor="#ffb000";
+ctx.shadowBlur=25;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.moveTo(
+0,
+-r*.7
+);
+
+ctx.lineTo(
+r*.65,
+-r*.35
+);
+
+ctx.lineTo(
+r*.58,
+r*.58
+);
+
+ctx.lineTo(
+0,
+r*.86
+);
+
+ctx.lineTo(
+-r*.58,
+r*.58
+);
+
+ctx.lineTo(
+-r*.65,
+-r*.35
+);
+
+ctx.closePath();
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* diamond texture */
+
+ctx.strokeStyle="rgba(120,65,0,.42)";
+ctx.lineWidth=1.8;
+
+for(let i=-2;i<=2;i++){
+
+ctx.beginPath();
+
+ctx.moveTo(
+-r*.55,
+i*r*.28
+);
+
+ctx.lineTo(
+r*.55,
+(i+1)*r*.28
+);
+
+ctx.stroke();
+
+ctx.beginPath();
+
+ctx.moveTo(
+-r*.55,
+(i+1)*r*.28
+);
+
+ctx.lineTo(
+r*.55,
+i*r*.28
+);
+
+ctx.stroke();
+
+}
+
+
+/* crown */
+
+ctx.fillStyle="#29c84a";
+
+for(let i=-2;i<=2;i++){
+
+ctx.save();
+
+ctx.rotate(i*.22);
+
+ctx.beginPath();
+
+ctx.moveTo(
+i*r*.15,
+-r*.55
+);
+
+ctx.lineTo(
+i*r*.15-r*.13,
+-r*1.05
+);
+
+ctx.lineTo(
+i*r*.15+r*.13,
+-r*.75
+);
+
+ctx.closePath();
+
+ctx.fill();
+
+ctx.restore();
+
+}
+
+}
+
+
+/* PEACH */
+
+function drawPeach(r,f){
+
+fruitGlow(f.color,r);
+
+const g=
+ctx.createRadialGradient(
+-r*.3,
+-r*.35,
+r*.05,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#ffd0bc");
+g.addColorStop(.18,"#ff9a83");
+g.addColorStop(.52,"#ff6f61");
+g.addColorStop(1,"#c9333d");
+
+ctx.shadowColor="#ff625f";
+ctx.shadowBlur=23;
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.8,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* peach groove */
+
+ctx.strokeStyle="rgba(160,35,45,.38)";
+ctx.lineWidth=r*.06;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.5,
+-.9,
+.9
+);
+
+ctx.stroke();
+
+
+/* leaf */
+
+ctx.fillStyle="#25c94c";
+
+ctx.beginPath();
+
+ctx.ellipse(
+r*.28,
+-r*.7,
+r*.32,
+r*.12,
+-.55,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* shine */
+
+ctx.fillStyle="#fff";
+
+ctx.globalAlpha=.8;
+
+ctx.beginPath();
+
+ctx.ellipse(
+-r*.32,
+-r*.27,
+r*.1,
+r*.2,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.globalAlpha=1;
+
+}
+
+
+/* GOLDEN */
+
+function drawGoldenFruit(r){
+
+ctx.shadowColor="#ffd000";
+ctx.shadowBlur=30;
+
+const g=
+ctx.createRadialGradient(
+-r*.3,
+-r*.35,
+r*.04,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#fffde0");
+g.addColorStop(.18,"#fff176");
+g.addColorStop(.5,"#ffd000");
+g.addColorStop(1,"#ff8500");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.82,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+ctx.strokeStyle="#fff";
+ctx.lineWidth=3;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.94,
+0,
+Math.PI*2
+);
+
+ctx.stroke();
+
+ctx.fillStyle="#fff";
+
+ctx.beginPath();
+
+ctx.arc(
+-r*.3,
+-r*.28,
+r*.1,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* DIAMOND */
+
+function drawDiamond(r){
+
+ctx.shadowColor="#00eaff";
+ctx.shadowBlur=32;
+
+const g=
+ctx.createLinearGradient(
+-r,
+-r,
+r,
+r
+);
+
+g.addColorStop(0,"#ffffff");
+g.addColorStop(.25,"#67e8f9");
+g.addColorStop(.55,"#00d9ff");
+g.addColorStop(1,"#0077ff");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.moveTo(
+0,
+-r
+);
+
+ctx.lineTo(
+r*.75,
+0
+);
+
+ctx.lineTo(
+0,
+r
+);
+
+ctx.lineTo(
+-r*.75,
+0
+);
+
+ctx.closePath();
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+ctx.strokeStyle="#fff";
+ctx.lineWidth=2;
+
+ctx.stroke();
+
+ctx.fillStyle="rgba(255,255,255,.9)";
+
+ctx.beginPath();
+
+ctx.moveTo(
+0,
+-r*.7
+);
+
+ctx.lineTo(
+r*.3,
+-r*.1
+);
+
+ctx.lineTo(
+0,
+-r*.25
+);
+
+ctx.closePath();
+
+ctx.fill();
+
+}
+
+
+/* BOMB */
+
+function drawBomb(r){
+
+ctx.shadowColor="#ff1744";
+ctx.shadowBlur=28;
+
+const g=
+ctx.createRadialGradient(
+-r*.25,
+-r*.3,
+r*.05,
+0,
+0,
+r
+);
+
+g.addColorStop(0,"#6b7280");
+g.addColorStop(.35,"#30343c");
+g.addColorStop(.75,"#111318");
+g.addColorStop(1,"#020204");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+r*.8,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* fuse */
+
+ctx.strokeStyle="#ffb000";
+ctx.lineWidth=4;
+
+ctx.beginPath();
+
+ctx.moveTo(
+r*.35,
+-r*.65
+);
+
+ctx.quadraticCurveTo(
+r*.7,
+-r*.95,
+r*.78,
+-r*1.12
+);
+
+ctx.stroke();
+
+
+/* spark */
+
+ctx.fillStyle="#fff";
+
+ctx.shadowColor="#ff5a00";
+ctx.shadowBlur=15;
+
+ctx.beginPath();
+
+ctx.arc(
+r*.8,
+-r*1.15,
+r*.1,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.shadowBlur=0;
+
+
+/* bomb highlight */
+
+ctx.fillStyle="#fff";
+
+ctx.globalAlpha=.65;
+
+ctx.beginPath();
+
+ctx.ellipse(
+-r*.3,
+-r*.3,
+r*.1,
+r*.18,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.globalAlpha=1;
 
 }
 
 
 /* SLICE */
 
-function sliceAt(
-  x,
-  y
+function sliceAt(x,y){
+
+if(!running||paused)
+return;
+
+for(
+let i=objects.length-1;
+i>=0;
+i--
 ){
 
-  if(
-    !running ||
-    paused
-  )
-    return;
+const o=objects[i];
 
-  for(
-    let i=objects.length-1;
-    i>=0;
-    i--
-  ){
+if(o.sliced)
+continue;
 
-    const o=
-      objects[i];
+const distance=
+Math.hypot(
+x-o.x,
+y-o.y
+);
 
-    if(o.sliced)
-      continue;
+if(
+distance<
+o.radius+24
+){
 
-    const distance=
-      Math.hypot(
-        x-o.x,
-        y-o.y
-      );
+o.sliced=true;
 
-    if(
-      distance<
-      o.radius+24
-    ){
+if(o.type==="bomb"){
 
-      o.sliced=true;
+bombHit(o);
 
+objects.splice(i,1);
 
-      /* BOMB */
-
-      if(
-        o.type==="bomb"
-      ){
-
-        bombHit(
-          o
-        );
-
-        objects.splice(
-          i,
-          1
-        );
-
-        continue;
-
-      }
-
-
-      /* FRUIT */
-
-      combo++;
-
-      bestCombo=
-        Math.max(
-          bestCombo,
-          combo
-        );
-
-
-      let multiplier=
-        1+
-        Math.floor(
-          combo/5
-        );
-
-      multiplier=
-        Math.min(
-          6,
-          multiplier
-        );
-
-
-      let earned=
-        o.points*
-        multiplier;
-
-
-      score+=earned;
-
-
-      /* Special */
-
-      if(
-        o.type==="gold"
-      ){
-
-        score+=20;
-
-        addFloatingText(
-          o.x,
-          o.y,
-          "+BONUS!",
-          "#facc15",
-          1.1
-        );
-
-      }
-
-
-      if(
-        o.type==="diamond"
-      ){
-
-        score+=35;
-
-        addFloatingText(
-          o.x,
-          o.y,
-          "MEGA +35",
-          "#22d3ee",
-          1.2
-        );
-
-      }
-
-
-      createBurst(
-        o.x,
-        o.y,
-        o.color,
-        o.type==="diamond"
-          ? 24
-          : 14
-      );
-
-
-      addFloatingText(
-        o.x,
-        o.y-15,
-        "+"+
-        earned+
-        (
-          multiplier>1
-            ? " x"+multiplier
-            : ""
-        ),
-        o.color,
-        1
-      );
-
-
-      sound(
-        440+
-        Math.min(
-          600,
-          combo*35
-        ),
-        .07,
-        combo%5===0
-          ? "triangle"
-          : "sine",
-        .055
-      );
-
-
-      if(
-        combo>=5 &&
-        combo%5===0
-      ){
-
-        addFloatingText(
-          W/2,
-          115,
-          combo+" COMBO!",
-          "#facc15",
-          1.25
-        );
-
-        sound(
-          900,
-          .12,
-          "triangle"
-        );
-
-      }
-
-
-      objects.splice(
-        i,
-        1
-      );
-
-      updateStats();
-
-    }
-
-  }
+continue;
 
 }
 
 
-/* BOMB HIT */
+combo++;
+
+bestCombo=
+Math.max(
+bestCombo,
+combo
+);
+
+let multiplier=
+Math.min(
+6,
+1+Math.floor(combo/5)
+);
+
+let earned=
+o.fruit.points*
+multiplier;
+
+if(o.type==="gold")
+earned+=50;
+
+if(o.type==="diamond")
+earned+=100;
+
+score+=earned;
+
+createBurst(
+o.x,
+o.y,
+o.fruit.color,
+o.type==="diamond"?28:16
+);
+
+addFloatingText(
+o.x,
+o.y-15,
+"+"+earned+
+(multiplier>1?" x"+multiplier:""),
+o.fruit.color,
+1
+);
+
+sound(
+440+
+Math.min(
+600,
+combo*35
+),
+.07,
+combo%5===0
+?"triangle"
+:"sine",
+.055
+);
+
+if(
+combo>=5 &&
+combo%5===0
+){
+
+addFloatingText(
+W/2,
+115,
+combo+" COMBO!",
+"#ffd000",
+1.25
+);
+
+sound(
+900,
+.12,
+"triangle"
+);
+
+}
+
+objects.splice(i,1);
+
+updateStats();
+
+}
+
+}
+
+}
+
+
+/* BOMB */
 
 function bombHit(o){
 
-  lives--;
+lives--;
 
-  combo=0;
+combo=0;
 
-  shake=
-    13;
+shake=13;
 
-  createBurst(
-    o.x,
-    o.y,
-    "#ef4444",
-    30
-  );
+createBurst(
+o.x,
+o.y,
+"#ff1744",
+30
+);
 
-  addFloatingText(
-    o.x,
-    o.y,
-    "💥 BOMB!",
-    "#fb7185",
-    1.3
-  );
+addFloatingText(
+o.x,
+o.y,
+"💥 BOMB!",
+"#ff5577",
+1.3
+);
 
-  flash.classList.remove(
-    "active"
-  );
+flash.classList.remove("active");
 
-  void flash.offsetWidth;
+void flash.offsetWidth;
 
-  flash.classList.add(
-    "active"
-  );
+flash.classList.add("active");
 
-  sound(
-    100,
-    .32,
-    "sawtooth",
-    .09
-  );
+sound(
+100,
+.32,
+"sawtooth",
+.09
+);
 
-  updateStats();
+updateStats();
 
+if(lives<=0){
 
-  if(
-    lives<=0
-  ){
+endGame();
 
-    endGame();
+}else{
 
-  }else{
+statusBadge.textContent=
+"⚠️ BOMB!";
 
-    statusBadge.textContent=
-      "⚠️ BOMB!";
-
-  }
+}
 
 }
 
@@ -1972,134 +2934,108 @@ function bombHit(o){
 /* PARTICLES */
 
 function createBurst(
-  x,
-  y,
-  color,
-  amount=14
+x,
+y,
+color,
+amount=14
 ){
 
-  for(
-    let i=0;
-    i<amount;
-    i++
-  ){
+for(
+let i=0;
+i<amount;
+i++
+){
 
-    const angle=
-      Math.random()*
-      Math.PI*2;
+const angle=
+Math.random()*Math.PI*2;
 
-    const speed=
-      80+
-      Math.random()*260;
+const speed=
+80+Math.random()*260;
 
-    particles.push({
+particles.push({
 
-      x,
-      y,
+x:x,
+y:y,
 
-      vx:
-        Math.cos(angle)*
-        speed,
+vx:
+Math.cos(angle)*speed,
 
-      vy:
-        Math.sin(angle)*
-        speed,
+vy:
+Math.sin(angle)*speed,
 
-      size:
-        2+
-        Math.random()*4,
+size:
+2+Math.random()*4,
 
-      life:
-        .35+
-        Math.random()*.5,
+life:
+.35+Math.random()*.5,
 
-      maxLife:
-        .85,
+maxLife:.85,
 
-      color
+color:color
 
-    });
-
-  }
+});
 
 }
 
+}
 
-/* UPDATE PARTICLES */
 
 function updateParticles(dt){
 
-  for(
-    let i=particles.length-1;
-    i>=0;
-    i--
-  ){
+for(
+let i=particles.length-1;
+i>=0;
+i--
+){
 
-    const p=
-      particles[i];
+const p=particles[i];
 
-    p.x+=
-      p.vx*dt;
+p.x+=p.vx*dt;
+p.y+=p.vy*dt;
 
-    p.y+=
-      p.vy*dt;
+p.vy+=420*dt;
+p.vx*=.985;
 
-    p.vy+=
-      420*dt;
+p.life-=dt;
 
-    p.vx*=.985;
+if(p.life<=0){
 
-    p.life-=dt;
+particles.splice(i,1);
 
-    if(
-      p.life<=0
-    ){
+}
 
-      particles.splice(
-        i,
-        1
-      );
-
-    }
-
-  }
+}
 
 }
 
 
-/* DRAW PARTICLES */
-
 function drawParticles(){
 
-  particles.forEach(
-    p=>{
+particles.forEach(p=>{
 
-      ctx.globalAlpha=
-        Math.max(
-          0,
-          p.life/
-          p.maxLife
-        );
+ctx.globalAlpha=
+Math.max(
+0,
+p.life/p.maxLife
+);
 
-      ctx.fillStyle=
-        p.color;
+ctx.fillStyle=p.color;
 
-      ctx.beginPath();
+ctx.beginPath();
 
-      ctx.arc(
-        p.x,
-        p.y,
-        p.size,
-        0,
-        Math.PI*2
-      );
+ctx.arc(
+p.x,
+p.y,
+p.size,
+0,
+Math.PI*2
+);
 
-      ctx.fill();
+ctx.fill();
 
-    }
-  );
+});
 
-  ctx.globalAlpha=1;
+ctx.globalAlpha=1;
 
 }
 
@@ -2107,130 +3043,91 @@ function drawParticles(){
 /* FLOATING TEXT */
 
 function addFloatingText(
-  x,
-  y,
-  text,
-  color,
-  scale=1
+x,y,text,color,scale=1
 ){
 
-  floatingTexts.push({
+floatingTexts.push({
 
-    x,
-    y,
+x:x,
+y:y,
+text:text,
+color:color,
+life:1,
+maxLife:1,
+scale:scale
 
-    text,
-
-    color,
-
-    life:1,
-
-    maxLife:1,
-
-    scale
-
-  });
+});
 
 }
 
-
-/* UPDATE FLOATING TEXT */
 
 function updateFloatingTexts(dt){
 
-  for(
-    let i=floatingTexts.length-1;
-    i>=0;
-    i--
-  ){
+for(
+let i=floatingTexts.length-1;
+i>=0;
+i--
+){
 
-    const f=
-      floatingTexts[i];
+const f=floatingTexts[i];
 
-    f.y-=
-      48*dt;
+f.y-=48*dt;
+f.life-=dt;
 
-    f.life-=
-      dt;
+if(f.life<=0){
 
-    if(
-      f.life<=0
-    ){
+floatingTexts.splice(i,1);
 
-      floatingTexts.splice(
-        i,
-        1
-      );
+}
 
-    }
-
-  }
+}
 
 }
 
 
-/* DRAW FLOATING TEXT */
-
 function drawFloatingTexts(){
 
-  floatingTexts.forEach(
-    f=>{
+floatingTexts.forEach(f=>{
 
-      ctx.save();
+ctx.save();
 
-      ctx.globalAlpha=
-        Math.max(
-          0,
-          f.life/
-          f.maxLife
-        );
+ctx.globalAlpha=
+Math.max(
+0,
+f.life/f.maxLife
+);
 
-      ctx.translate(
-        f.x,
-        f.y
-      );
+ctx.translate(
+f.x,
+f.y
+);
 
-      const s=
-        f.scale*
-        (
-          .9+
-          (1-f.life)*
-          .1
-        );
+const s=
+f.scale*
+(.9+(1-f.life)*.1);
 
-      ctx.scale(
-        s,
-        s
-      );
+ctx.scale(s,s);
 
-      ctx.font=
-        "900 18px Arial";
+ctx.font=
+"900 18px Arial";
 
-      ctx.textAlign=
-        "center";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
 
-      ctx.textBaseline=
-        "middle";
+ctx.shadowColor=f.color;
+ctx.shadowBlur=10;
 
-      ctx.shadowColor=
-        f.color;
+ctx.fillStyle=f.color;
 
-      ctx.shadowBlur=
-        10;
+ctx.fillText(
+f.text,
+0,
+0
+);
 
-      ctx.fillStyle=
-        f.color;
+ctx.restore();
 
-      ctx.fillText(
-        f.text,
-        0,
-        0
-      );
-
-      ctx.restore();
-
-    }
-  );
+});
 
 }
 
@@ -2239,354 +3136,254 @@ function drawFloatingTexts(){
 
 function updateStats(){
 
-  scoreEl.textContent=
-    score;
-
-  comboEl.textContent=
-    combo;
-
-  levelEl.textContent=
-    level;
-
-  livesEl.textContent=
-    lives;
-
-  bestEl.textContent=
-    best;
+scoreEl.textContent=score;
+comboEl.textContent=combo;
+levelEl.textContent=level;
+livesEl.textContent=lives;
+bestEl.textContent=best;
 
 }
 
 
-/* END GAME */
+/* GAME OVER */
 
 function endGame(){
 
-  if(!running)
-    return;
+if(!running)
+return;
 
-  running=false;
-  paused=false;
+running=false;
+paused=false;
+pointerDown=false;
 
-  pointerDown=false;
+slashPoints=[];
 
-  slashPoints=[];
+if(score>best){
 
-  if(
-    score>best
-  ){
+best=score;
 
-    best=score;
+localStorage.setItem(
+"fruitSlashBest",
+best
+);
 
-    localStorage.setItem(
-      "fruitSlashBest",
-      best
-    );
+resultIcon.textContent="🏆";
+resultTitle.textContent="NEW BEST!";
+resultText.textContent=
+"Amazing slicing! You beat your high score.";
 
-    resultIcon.textContent=
-      "🏆";
+}else{
 
-    resultTitle.textContent=
-      "NEW BEST!";
+resultIcon.textContent="💥";
+resultTitle.textContent="GAME OVER";
+resultText.textContent=
+"The bombs got you. Try again!";
 
-    resultText.textContent=
-      "Amazing slicing! You beat your previous high score.";
+}
 
-  }else{
+resultScore.textContent=score;
+resultCombo.textContent=bestCombo;
+resultLevel.textContent=level;
 
-    resultIcon.textContent=
-      "💥";
+bestEl.textContent=best;
 
-    resultTitle.textContent=
-      "GAME OVER";
+gameOverOverlay.classList.add("show");
 
-    resultText.textContent=
-      "The bombs got you. Try again and beat your best!";
+statusBadge.textContent="GAME OVER";
 
-  }
-
-  resultScore.textContent=
-    score;
-
-  resultCombo.textContent=
-    bestCombo;
-
-  resultLevel.textContent=
-    level;
-
-  bestEl.textContent=
-    best;
-
-  gameOverOverlay.classList.add(
-    "show"
-  );
-
-  statusBadge.textContent=
-    "GAME OVER";
-
-  sound(
-    180,
-    .25,
-    "sawtooth",
-    .07
-  );
+sound(
+180,
+.25,
+"sawtooth",
+.07
+);
 
 }
 
 
-/* CLEAR COMBO ON MISSED FRUIT */
-
-function clearCombo(){
-
-  combo=0;
-
-  addFloatingText(
-    W/2,
-    H*.45,
-    "COMBO RESET",
-    "#94a3b8",
-    .9
-  );
-
-  updateStats();
-
-}
-
-
-/* POINTER POSITION */
+/* POINTER */
 
 function getPointerPosition(e){
 
-  const rect=
-    canvas.getBoundingClientRect();
+const rect=
+canvas.getBoundingClientRect();
 
-  return{
+return{
 
-    x:
-      e.clientX-
-      rect.left,
+x:e.clientX-rect.left,
+y:e.clientY-rect.top
 
-    y:
-      e.clientY-
-      rect.top
-
-  };
+};
 
 }
 
 
-/* POINTER DOWN */
-
 canvas.addEventListener(
-  "pointerdown",
-  function(e){
+"pointerdown",
+function(e){
 
-    if(
-      !running ||
-      paused
-    )
-      return;
+if(!running||paused)
+return;
 
-    pointerDown=true;
+pointerDown=true;
 
-    activePointerId=
-      e.pointerId;
+try{
+canvas.setPointerCapture(
+e.pointerId
+);
+}catch(err){}
 
-    try{
-      canvas.setPointerCapture(
-        e.pointerId
-      );
-    }catch(err){}
+slashPoints=[];
 
-    slashPoints=[];
+const p=
+getPointerPosition(e);
 
-    const p=
-      getPointerPosition(e);
+slashPoints.push({
+x:p.x,
+y:p.y,
+life:.25
+});
 
-    slashPoints.push({
+sliceAt(p.x,p.y);
 
-      x:p.x,
-      y:p.y,
-      life:.25
-
-    });
-
-    sliceAt(
-      p.x,
-      p.y
-    );
-
-  }
+}
 );
 
 
-/* POINTER MOVE */
-
 canvas.addEventListener(
-  "pointermove",
-  function(e){
+"pointermove",
+function(e){
 
-    if(
-      !pointerDown ||
-      !running ||
-      paused
-    )
-      return;
+if(
+!pointerDown||
+!running||
+paused
+)
+return;
 
-    const p=
-      getPointerPosition(e);
+const p=
+getPointerPosition(e);
 
-    const last=
-      slashPoints[
-        slashPoints.length-1
-      ];
+const last=
+slashPoints[
+slashPoints.length-1
+];
 
-    if(
-      last &&
-      Math.hypot(
-        p.x-last.x,
-        p.y-last.y
-      )<4
-    ){
-      return;
-    }
+if(
+last &&
+Math.hypot(
+p.x-last.x,
+p.y-last.y
+)<4
+)
+return;
 
-    slashPoints.push({
+slashPoints.push({
+x:p.x,
+y:p.y,
+life:.25
+});
 
-      x:p.x,
-      y:p.y,
-      life:.25
+if(
+slashPoints.length>16
+)
+slashPoints.shift();
 
-    });
+sliceAt(p.x,p.y);
 
-    if(
-      slashPoints.length>16
-    ){
-
-      slashPoints.shift();
-
-    }
-
-    sliceAt(
-      p.x,
-      p.y
-    );
-
-  }
+}
 );
 
-
-/* POINTER UP */
 
 function pointerEnd(){
 
-  pointerDown=false;
+pointerDown=false;
 
-  activePointerId=null;
-
-  setTimeout(
-    function(){
-
-      slashPoints=[];
-
-    },
-    80
-  );
+setTimeout(
+()=>{
+slashPoints=[];
+},
+80
+);
 
 }
 
 canvas.addEventListener(
-  "pointerup",
-  pointerEnd
+"pointerup",
+pointerEnd
 );
 
 canvas.addEventListener(
-  "pointercancel",
-  pointerEnd
-);
-
-canvas.addEventListener(
-  "pointerleave",
-  function(e){
-
-    if(
-      e.pointerType==="mouse"
-    ){
-      pointerDown=false;
-    }
-
-  }
+"pointercancel",
+pointerEnd
 );
 
 
 /* KEYBOARD */
 
 window.addEventListener(
-  "keydown",
-  function(e){
+"keydown",
+function(e){
 
-    if(
-      e.code==="Space"
-    ){
+if(e.code==="Space"){
 
-      e.preventDefault();
+e.preventDefault();
 
-      if(running){
-        togglePause();
-      }else{
-        startGame();
-      }
+if(running)
+togglePause();
+else
+startGame();
 
-    }
+}
 
-    if(
-      e.key.toLowerCase()==="r"
-    ){
+if(
+e.key.toLowerCase()==="r"
+){
 
-      startGame();
+startGame();
 
-    }
+}
 
-    if(
-      e.key.toLowerCase()==="m"
-    ){
+if(
+e.key.toLowerCase()==="m"
+){
 
-      toggleSound();
+toggleSound();
 
-    }
+}
 
-  }
+}
 );
 
 
 /* AUTO PAUSE */
 
 document.addEventListener(
-  "visibilitychange",
-  function(){
+"visibilitychange",
+function(){
 
-    if(
-      document.hidden &&
-      running &&
-      !paused
-    ){
+if(
+document.hidden&&
+running&&
+!paused
+){
 
-      togglePause();
+togglePause();
 
-    }
+}
 
-  }
+}
 );
 
 
 /* INITIAL */
 
-bestEl.textContent=
-  best;
+bestEl.textContent=best;
 
 soundButton.textContent=
-  soundEnabled
-    ? "🔊 SOUND"
-    : "🔇 SOUND";
+soundEnabled
+?"🔊 SOUND"
+:"🔇 SOUND";
 
 updateStats();
 
