@@ -4,17 +4,19 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-      content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 
 <title>Fruit Slash - Free Online Game | GameRush</title>
 
 <meta name="description"
-content="Play Fruit Slash free online on GameRush. Slice bright colorful fruit, build combos, collect bonus fruit and avoid bombs.">
+content="Play Fruit Slash free online on GameRush. Slice colorful fruit, build combos and avoid bombs.">
 
 <meta name="robots" content="index,follow">
 
 <link rel="canonical"
 href="https://agupta732-cyber.github.io/gamerush/fruit-slash.html">
+
+<meta name="theme-color" content="#080b18">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
@@ -27,526 +29,644 @@ gtag('config', 'G-2L1ERMJ3Q9');
 <!-- End Google Analytics -->
 
 <style>
+
 *{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
-html{
-  background:#050712;
+html,body{
+width:100%;
+min-height:100%;
 }
 
 body{
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 20% 10%,rgba(255,45,160,.10),transparent 30%),
-    radial-gradient(circle at 80% 20%,rgba(90,70,255,.12),transparent 30%),
-    linear-gradient(180deg,#050712,#080b18 60%,#050712);
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+font-family:Arial,Helvetica,sans-serif;
+background:
+radial-gradient(circle at 50% 0%,#27376b 0%,#11172c 35%,#050711 80%);
+color:#fff;
+overflow-x:hidden;
+-webkit-user-select:none;
+user-select:none;
 }
 
-.header{
-  height:58px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(5,7,18,.86);
-  backdrop-filter:blur(12px);
-  position:sticky;
-  top:0;
-  z-index:20;
+button{
+font-family:inherit;
+-webkit-tap-highlight-color:transparent;
+}
+
+/* HEADER */
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+height:68px;
+background:rgba(5,8,20,.94);
+border-bottom:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(14px);
+}
+
+.nav{
+height:68px;
+max-width:900px;
+margin:auto;
+padding:0 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
 }
 
 .logo{
-  font-size:20px;
-  font-weight:900;
-  letter-spacing:.5px;
+font-size:27px;
+font-weight:1000;
+color:#ff55c8;
+text-decoration:none;
 }
 
-.logo span{
-  color:#ff4db8;
+.games-link{
+font-size:17px;
+font-weight:800;
+color:#c7cde0;
+text-decoration:none;
 }
 
-.back{
-  color:#aaa;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:700;
+/* PAGE */
+
+.page{
+width:min(720px,100%);
+margin:auto;
+padding:22px 14px 50px;
 }
 
-.wrap{
-  width:min(680px,96%);
-  margin:auto;
-  padding:18px 0 40px;
-}
-
-.hero{
-  text-align:center;
-  padding:5px 0 14px;
-}
-
-h1{
-  font-size:clamp(28px,7vw,44px);
-  font-weight:1000;
-  letter-spacing:2px;
-  background:linear-gradient(90deg,#ff3cae,#ff9f1c,#ffe600,#42f5a7,#4ddcff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.title{
+text-align:center;
+font-size:31px;
+font-weight:1000;
+letter-spacing:-1px;
 }
 
 .subtitle{
-  color:#aeb5c8;
-  margin-top:5px;
-  font-size:14px;
-  font-weight:700;
+text-align:center;
+color:#8996b5;
+font-size:13px;
+margin-top:6px;
+margin-bottom:18px;
 }
 
+/* STATS */
+
 .stats{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:9px;
-  margin:12px 0;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:8px;
+margin-bottom:12px;
 }
 
 .stat{
-  min-height:72px;
-  padding:10px 5px;
-  border:1px solid rgba(255,255,255,.10);
-  border-radius:18px;
-  background:linear-gradient(145deg,#151a27,#10141f);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  box-shadow:0 8px 25px rgba(0,0,0,.18);
+padding:12px 5px;
+text-align:center;
+border-radius:15px;
+background:rgba(255,255,255,.055);
+border:1px solid rgba(255,255,255,.09);
 }
 
-.stat small{
-  color:#858da0;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-  margin-bottom:5px;
+.stat-label{
+display:block;
+font-size:9px;
+color:#7d89a6;
+font-weight:800;
+letter-spacing:.7px;
+text-transform:uppercase;
+margin-bottom:4px;
 }
 
-.stat strong{
-  font-size:24px;
-  line-height:1;
+.stat-value{
+font-size:19px;
+font-weight:1000;
 }
 
-.statusrow{
-  display:flex;
-  gap:8px;
-  margin:10px 0;
+/* BADGES */
+
+.badges{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:12px;
 }
 
 .badge{
-  flex:1;
-  padding:9px;
-  text-align:center;
-  border-radius:12px;
-  background:#121725;
-  border:1px solid rgba(255,255,255,.08);
-  color:#aeb6c8;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.6px;
+height:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:15px;
+font-size:13px;
+font-weight:1000;
+letter-spacing:.3px;
+background:rgba(255,255,255,.035);
+border:1px solid rgba(255,255,255,.12);
 }
 
-.badge.live{
-  color:#45f6a1;
-  border-color:rgba(69,246,161,.3);
+.badge.playing{
+color:#55f1a8;
+border-color:rgba(60,240,170,.35);
 }
 
 .badge.bonus{
-  color:#ffd83d;
-  border-color:rgba(255,216,61,.3);
+color:#ffd84a;
+border-color:rgba(255,215,70,.35);
+}
+
+/* GAME */
+
+.game-wrap{
+position:relative;
+width:100%;
+border-radius:25px;
+padding:2px;
+background:
+linear-gradient(135deg,
+rgba(255,70,190,.35),
+rgba(80,160,255,.25),
+rgba(255,210,50,.2));
+box-shadow:
+0 20px 55px rgba(0,0,0,.4);
 }
 
 .game{
-  position:relative;
-  width:100%;
-  height:590px;
-  border-radius:25px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.13);
-  background:#101827;
-  box-shadow:
-    0 20px 60px rgba(0,0,0,.45),
-    inset 0 0 50px rgba(70,100,180,.06);
-  touch-action:none;
+position:relative;
+width:100%;
+overflow:hidden;
+border-radius:23px;
+background:#101a30;
 }
 
 canvas{
-  display:block;
-  width:100%;
-  height:100%;
-  touch-action:none;
+display:block;
+width:100%;
+height:auto;
+aspect-ratio:3 / 5;
+background:#101a30;
+touch-action:none;
 }
 
+/* OVERLAY */
+
 .overlay{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  background:rgba(4,6,15,.58);
-  backdrop-filter:blur(5px);
-  z-index:5;
+position:absolute;
+inset:0;
+z-index:10;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(5,8,20,.72);
+backdrop-filter:blur(5px);
 }
 
 .overlay.hidden{
-  display:none;
+display:none;
 }
 
-.panel{
-  width:min(410px,94%);
-  padding:28px 22px;
-  text-align:center;
-  border-radius:25px;
-  background:linear-gradient(145deg,rgba(24,29,44,.97),rgba(11,15,27,.97));
-  border:1px solid rgba(255,255,255,.13);
-  box-shadow:0 25px 80px rgba(0,0,0,.5);
+.overlay-box{
+width:82%;
+max-width:380px;
+padding:28px;
+text-align:center;
+border-radius:22px;
+background:rgba(17,24,45,.97);
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 20px 60px rgba(0,0,0,.5);
 }
 
-.panel h2{
-  font-size:30px;
-  margin-bottom:8px;
+.overlay-box h2{
+font-size:29px;
+margin-bottom:9px;
 }
 
-.panel p{
-  color:#aeb6c8;
-  line-height:1.55;
-  font-size:14px;
-  margin-bottom:18px;
+.overlay-box p{
+color:#9aa7c2;
+font-size:13px;
+line-height:1.6;
+margin-bottom:20px;
 }
 
-.primary{
-  width:100%;
-  border:0;
-  border-radius:15px;
-  padding:15px;
-  color:#fff;
-  font-weight:1000;
-  font-size:16px;
-  cursor:pointer;
-  background:linear-gradient(135deg,#ff3cae,#7655ff);
-  box-shadow:0 10px 30px rgba(190,55,255,.25);
-}
-
-.primary:active{
-  transform:scale(.98);
-}
+/* BUTTONS */
 
 .controls{
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  gap:10px;
-  margin:12px 0;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:10px;
+margin-top:12px;
 }
 
-.btn{
-  border:1px solid rgba(255,255,255,.10);
-  border-radius:15px;
-  padding:14px 8px;
-  color:#fff;
-  background:#131824;
-  font-weight:900;
-  font-size:14px;
-  cursor:pointer;
+.control{
+height:58px;
+border:0;
+border-radius:16px;
+background:
+linear-gradient(135deg,#20283c,#111725);
+color:#fff;
+font-size:14px;
+font-weight:1000;
+border:1px solid rgba(255,255,255,.1);
+cursor:pointer;
 }
 
-.btn.primaryBtn{
-  background:linear-gradient(135deg,#f52da4,#7354ff);
-  border:0;
+.control.primary{
+background:
+linear-gradient(135deg,#ff38ac,#7355ff);
+box-shadow:0 10px 25px rgba(180,50,255,.22);
 }
 
-.btn:active{
-  transform:scale(.98);
+.control:active{
+transform:scale(.97);
 }
+
+/* HOW TO PLAY */
 
 .info{
-  padding:20px;
-  border-radius:22px;
-  background:#111621;
-  border:1px solid rgba(255,255,255,.08);
-  margin-top:12px;
+margin-top:16px;
+padding:22px;
+border-radius:20px;
+background:rgba(255,255,255,.045);
+border:1px solid rgba(255,255,255,.08);
 }
 
-.info h3{
-  font-size:18px;
-  margin-bottom:13px;
+.info h2{
+font-size:19px;
+margin-bottom:8px;
 }
 
 .info p{
-  color:#aab2c4;
-  font-size:13px;
-  line-height:1.7;
-  margin:5px 0;
+color:#8996b1;
+font-size:13px;
+line-height:1.7;
 }
 
 .legend{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:12px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:14px;
 }
 
 .legend div{
-  padding:9px;
-  border-radius:10px;
-  background:#171c29;
-  color:#c5ccda;
-  font-size:12px;
+padding:10px;
+border-radius:11px;
+background:rgba(255,255,255,.045);
+font-size:11px;
+color:#b9c3d8;
 }
 
-.tip{
-  margin-top:13px;
-  color:#747d92;
-  font-size:11px;
-  text-align:center;
+/* MOBILE */
+
+@media(max-width:600px){
+
+.page{
+padding:18px 10px 40px;
 }
 
-@media(max-width:560px){
-
-  .wrap{
-    width:94%;
-    padding-top:10px;
-  }
-
-  .header{
-    padding:0 14px;
-  }
-
-  .stats{
-    grid-template-columns:repeat(3,1fr);
-  }
-
-  .stat:nth-child(4),
-  .stat:nth-child(5){
-    min-height:62px;
-  }
-
-  .stat:nth-child(4){
-    grid-column:1 / 2;
-  }
-
-  .stat:nth-child(5){
-    grid-column:2 / 3;
-  }
-
-  .stat{
-    min-height:65px;
-  }
-
-  .stat strong{
-    font-size:21px;
-  }
-
-  .game{
-    height:560px;
-    border-radius:21px;
-  }
-
-  .controls{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .controls .btn:last-child{
-    grid-column:1 / -1;
-  }
+.title{
+font-size:27px;
 }
 
-@media(max-height:700px){
-  .game{
-    height:500px;
-  }
+.stats{
+gap:5px;
 }
+
+.stat{
+padding:10px 3px;
+}
+
+.stat-value{
+font-size:17px;
+}
+
+.stat-label{
+font-size:8px;
+}
+
+.badge{
+font-size:11px;
+}
+
+.controls{
+grid-template-columns:1fr 1fr;
+}
+
+.control:last-child{
+grid-column:1/-1;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="logo">🎮 <span>GameRush</span></div>
-  <a class="back" href="index.html">Games</a>
+<header>
+
+<nav class="nav">
+
+<a href="./" class="logo">
+🎮 GameRush
+</a>
+
+<a href="./" class="games-link">
+Games
+</a>
+
+</nav>
+
 </header>
 
-<main class="wrap">
 
-  <section class="hero">
-    <h1>FRUIT SLASH</h1>
-    <div class="subtitle">Slice bright • Build combos • Survive</div>
-  </section>
+<main class="page">
 
-  <section class="stats">
+<h1 class="title">
+🍉 FRUIT SLASH
+</h1>
 
-    <div class="stat">
-      <small>SCORE</small>
-      <strong id="score">0</strong>
-    </div>
+<p class="subtitle">
+Slice fast • Build combos • Avoid bombs
+</p>
 
-    <div class="stat">
-      <small>COMBO</small>
-      <strong id="combo">0</strong>
-    </div>
 
-    <div class="stat">
-      <small>LEVEL</small>
-      <strong id="level">1</strong>
-    </div>
+<div class="stats">
 
-    <div class="stat">
-      <small>LIVES</small>
-      <strong id="lives">3</strong>
-    </div>
+<div class="stat">
+<span class="stat-label">Score</span>
+<span class="stat-value" id="score">0</span>
+</div>
 
-    <div class="stat">
-      <small>BEST</small>
-      <strong id="best">0</strong>
-    </div>
+<div class="stat">
+<span class="stat-label">Combo</span>
+<span class="stat-value" id="combo">0</span>
+</div>
 
-  </section>
+<div class="stat">
+<span class="stat-label">Level</span>
+<span class="stat-value" id="level">1</span>
+</div>
 
-  <div class="statusrow">
-    <div class="badge live" id="statusBadge">● READY</div>
-    <div class="badge bonus" id="bonusBadge">✨ BONUS FRUIT</div>
-  </div>
+<div class="stat">
+<span class="stat-label">Lives</span>
+<span class="stat-value" id="lives">3</span>
+</div>
 
-  <section class="game" id="game">
+<div class="stat">
+<span class="stat-label">Best</span>
+<span class="stat-value" id="best">0</span>
+</div>
 
-    <canvas id="canvas"></canvas>
+</div>
 
-    <div class="overlay" id="startOverlay">
-      <div class="panel">
-        <h2>🍉 Fruit Slash</h2>
-        <p>
-          Slice the bright fruits as quickly as possible.
-          Build combos for bigger scores and avoid bombs.
-        </p>
-        <button class="primary" id="startBtn">START GAME</button>
-      </div>
-    </div>
 
-    <div class="overlay hidden" id="pauseOverlay">
-      <div class="panel">
-        <h2>⏸ PAUSED</h2>
-        <p>Your game is waiting. Continue when you're ready.</p>
-        <button class="primary" id="resumeBtn">CONTINUE</button>
-      </div>
-    </div>
+<div class="badges">
 
-    <div class="overlay hidden" id="gameOverOverlay">
-      <div class="panel">
-        <h2>💥 GAME OVER</h2>
-        <p id="gameOverText">Final Score: 0</p>
-        <button class="primary" id="againBtn">PLAY AGAIN</button>
-      </div>
-    </div>
+<div class="badge playing" id="status">
+🟢 PLAYING
+</div>
 
-  </section>
+<div class="badge bonus">
+✨ BONUS FRUIT
+</div>
 
-  <section class="controls">
-    <button class="btn primaryBtn" id="newBtn">🔄 NEW GAME</button>
-    <button class="btn" id="pauseBtn">⏸ PAUSE</button>
-    <button class="btn" id="soundBtn">🔊 SOUND ON</button>
-  </section>
+</div>
 
-  <section class="info">
 
-    <h3>How to Play</h3>
+<div class="game-wrap">
 
-    <p>👆 Swipe across fruits to slice them.</p>
-    <p>⚡ Slice multiple fruits quickly to build a combo.</p>
-    <p>💣 Avoid bombs — they cost a life.</p>
-    <p>✨ Golden and diamond fruits give bonus points.</p>
+<div class="game">
 
-    <div class="legend">
-      <div>🍎 Normal = +10</div>
-      <div>⭐ Golden = +30</div>
-      <div>💎 Diamond = +50</div>
-      <div>💣 Bomb = -1 Life</div>
-      <div>🔥 Combo = Multiplier</div>
-      <div>❤️ Lives = 3</div>
-    </div>
+<canvas
+id="gameCanvas"
+width="360"
+height="600"
+aria-label="Fruit Slash game area">
+Your browser does not support HTML canvas.
+</canvas>
 
-    <div class="tip">
-      Keyboard: Space = Pause • R = New Game • M = Sound
-    </div>
 
-  </section>
+<div
+class="overlay"
+id="startOverlay">
+
+<div class="overlay-box">
+
+<h2>🍉 Fruit Slash</h2>
+
+<p>
+Slice the colorful fruits by swiping across them.
+Build combos and avoid bombs.
+</p>
+
+<button
+class="control primary"
+id="startBtn">
+▶ START GAME
+</button>
+
+</div>
+
+</div>
+
+
+<div
+class="overlay hidden"
+id="pauseOverlay">
+
+<div class="overlay-box">
+
+<h2>⏸ Paused</h2>
+
+<p>
+Your game is paused.
+</p>
+
+<button
+class="control primary"
+id="resumeBtn">
+▶ RESUME
+</button>
+
+</div>
+
+</div>
+
+
+<div
+class="overlay hidden"
+id="gameOverOverlay">
+
+<div class="overlay-box">
+
+<h2>💥 GAME OVER</h2>
+
+<p id="gameOverText">
+Final Score: 0
+</p>
+
+<button
+class="control primary"
+id="againBtn">
+🔄 PLAY AGAIN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="controls">
+
+<button
+class="control primary"
+id="newGameBtn">
+🔄 NEW GAME
+</button>
+
+<button
+class="control"
+id="pauseBtn">
+⏸ PAUSE
+</button>
+
+<button
+class="control"
+id="soundBtn">
+🔊 SOUND ON
+</button>
+
+</div>
+
+
+<div class="info">
+
+<h2>
+How to Play
+</h2>
+
+<p>
+Swipe across the falling fruits to slice them.
+Slice several fruits in a row to build your combo.
+Avoid bombs or you will lose a life.
+</p>
+
+<div class="legend">
+
+<div>🍎 Fruit = +10</div>
+<div>⭐ Golden = +30</div>
+<div>💎 Diamond = +50</div>
+<div>💣 Bomb = Lose Life</div>
+
+</div>
+
+</div>
 
 </main>
 
+
 <script>
-"use strict";
 
 /* =========================================================
-   GAME SETUP
+   FRUIT SLASH
+   Fixed 360 x 600 internal coordinate system.
+   No emoji fruit rendering.
 ========================================================= */
 
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const canvas =
+document.getElementById("gameCanvas");
 
-const game = document.getElementById("game");
+const ctx =
+canvas.getContext("2d");
 
-const scoreEl = document.getElementById("score");
-const comboEl = document.getElementById("combo");
-const levelEl = document.getElementById("level");
-const livesEl = document.getElementById("lives");
-const bestEl = document.getElementById("best");
 
-const statusBadge = document.getElementById("statusBadge");
+const scoreEl =
+document.getElementById("score");
 
-const startOverlay = document.getElementById("startOverlay");
-const pauseOverlay = document.getElementById("pauseOverlay");
-const gameOverOverlay = document.getElementById("gameOverOverlay");
+const comboEl =
+document.getElementById("combo");
 
-const gameOverText = document.getElementById("gameOverText");
+const levelEl =
+document.getElementById("level");
 
-const startBtn = document.getElementById("startBtn");
-const resumeBtn = document.getElementById("resumeBtn");
-const againBtn = document.getElementById("againBtn");
+const livesEl =
+document.getElementById("lives");
 
-const newBtn = document.getElementById("newBtn");
-const pauseBtn = document.getElementById("pauseBtn");
-const soundBtn = document.getElementById("soundBtn");
+const bestEl =
+document.getElementById("best");
 
-let W = 600;
-let H = 590;
-let dpr = 1;
+const statusEl =
+document.getElementById("status");
+
+const startOverlay =
+document.getElementById("startOverlay");
+
+const pauseOverlay =
+document.getElementById("pauseOverlay");
+
+const gameOverOverlay =
+document.getElementById("gameOverOverlay");
+
+const gameOverText =
+document.getElementById("gameOverText");
+
+const startBtn =
+document.getElementById("startBtn");
+
+const resumeBtn =
+document.getElementById("resumeBtn");
+
+const againBtn =
+document.getElementById("againBtn");
+
+const newGameBtn =
+document.getElementById("newGameBtn");
+
+const pauseBtn =
+document.getElementById("pauseBtn");
+
+const soundBtn =
+document.getElementById("soundBtn");
+
+
+/* GAME SIZE */
+
+const W = 360;
+const H = 600;
+
+
+/* GAME STATE */
+
+let running = false;
+let paused = false;
 
 let score = 0;
 let combo = 0;
 let level = 1;
 let lives = 3;
 
-let best = Number(localStorage.getItem("fruitSlashBest") || 0);
+let best =
+Number(localStorage.getItem("fruitSlashBest") || 0);
 
-let running = false;
-let paused = false;
-let gameOver = false;
+let soundOn =
+localStorage.getItem("fruitSlashSound") !== "off";
 
-let soundOn = localStorage.getItem("fruitSlashSound") !== "off";
-
-let lastTime = 0;
-let spawnTimer = 0;
-let spawnInterval = 920;
-
-let objects = [];
+let fruits = [];
 let particles = [];
 let texts = [];
-let slashTrail = [];
+let slashes = [];
 
-let shake = 0;
-let bonusTimer = 0;
+let spawnTimer = 0;
+let lastTime = 0;
 
 let pointerDown = false;
 let lastPointer = null;
@@ -554,167 +674,2061 @@ let lastPointer = null;
 let audioCtx = null;
 
 
-/* =========================================================
-   FRUIT TYPES
-========================================================= */
+/* FRUIT COLORS */
 
 const fruitTypes = [
 
-  {
-    kind:"apple",
-    points:10,
-    color:"#ff1744",
-    weight:24
-  },
+{
+kind:"apple",
+points:10,
+color:"#ff315d"
+},
 
-  {
-    kind:"orange",
-    points:10,
-    color:"#ff8a00",
-    weight:20
-  },
+{
+kind:"orange",
+points:10,
+color:"#ff8a00"
+},
 
-  {
-    kind:"watermelon",
-    points:12,
-    color:"#20e070",
-    weight:15
-  },
+{
+kind:"watermelon",
+points:10,
+color:"#ff365f"
+},
 
-  {
-    kind:"strawberry",
-    points:14,
-    color:"#ff174f",
-    weight:13
-  },
+{
+kind:"strawberry",
+points:15,
+color:"#ff2458"
+},
 
-  {
-    kind:"banana",
-    points:12,
-    color:"#ffe000",
-    weight:11
-  },
+{
+kind:"kiwi",
+points:12,
+color:"#78d93f"
+},
 
-  {
-    kind:"kiwi",
-    points:13,
-    color:"#7dff27",
-    weight:10
-  },
+{
+kind:"peach",
+points:12,
+color:"#ff9d62"
+},
 
-  {
-    kind:"pineapple",
-    points:15,
-    color:"#ffd400",
-    weight:7
-  }
-];
-
-
-/* =========================================================
-   CANVAS RESIZE
-========================================================= */
-
-function resizeCanvas(){
-
-  const rect = game.getBoundingClientRect();
-
-  W = Math.max(300, Math.floor(rect.width));
-  H = Math.max(420, Math.floor(rect.height));
-
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-
-  canvas.style.width = W + "px";
-  canvas.style.height = H + "px";
-
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+{
+kind:"pineapple",
+points:15,
+color:"#ffd21c"
 }
 
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
+];
 
 
 /* =========================================================
    AUDIO
 ========================================================= */
 
-function initAudio(){
+function beep(
+frequency = 500,
+duration = .07,
+type = "sine"
+){
 
-  if(!soundOn) return;
+if(!soundOn) return;
 
-  try{
+try{
 
-    if(!audioCtx){
+if(!audioCtx){
 
-      audioCtx =
-        new (window.AudioContext || window.webkitAudioContext)();
+audioCtx =
+new (window.AudioContext ||
+window.webkitAudioContext)();
 
-    }
-
-    if(audioCtx.state === "suspended"){
-      audioCtx.resume();
-    }
-
-  }catch(e){}
 }
 
-function beep(freq,duration,type="sine",volume=.045){
-
-  if(!soundOn) return;
-
-  initAudio();
-
-  if(!audioCtx) return;
-
-  try{
-
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.value = freq;
-
-    gain.gain.setValueAtTime(volume,audioCtx.currentTime);
-
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioCtx.currentTime + duration
-    );
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-
-  }catch(e){}
+if(audioCtx.state === "suspended"){
+audioCtx.resume();
 }
 
-function sliceSound(){
+const oscillator =
+audioCtx.createOscillator();
 
-  beep(520,.055,"triangle",.035);
-  setTimeout(()=>beep(760,.06,"triangle",.025),25);
+const gain =
+audioCtx.createGain();
+
+oscillator.type = type;
+oscillator.frequency.value =
+frequency;
+
+gain.gain.setValueAtTime(
+.06,
+audioCtx.currentTime
+);
+
+gain.gain.exponentialRampToValueAtTime(
+.001,
+audioCtx.currentTime + duration
+);
+
+oscillator.connect(gain);
+gain.connect(audioCtx.destination);
+
+oscillator.start();
+
+oscillator.stop(
+audioCtx.currentTime + duration
+);
+
+}catch(e){}
+
 }
 
-function bombSound(){
 
-  beep(90,.22,"sawtooth",.07);
+/* =========================================================
+   UTILITIES
+========================================================= */
+
+function random(min,max){
+return Math.random()*(max-min)+min;
 }
 
-function bonusSound(){
+function randomInt(min,max){
+return Math.floor(random(min,max+1));
+}
 
-  beep(650,.07,"sine",.04);
+function clamp(value,min,max){
+return Math.max(min,Math.min(max,value));
+}
 
-  setTimeout(()=>{
-    beep(900,.08,"sine",.035);
-  },70);
 
-  setTimeout(()=>{
-    beep(1200,.1,"sine",.025);
-  },140);
+/* =========================================================
+   START / RESET
+========================================================= */
+
+function resetGame(){
+
+score = 0;
+combo = 0;
+level = 1;
+lives = 3;
+
+fruits = [];
+particles = [];
+texts = [];
+slashes = [];
+
+spawnTimer = 0;
+
+updateUI();
+
+}
+
+function startGame(){
+
+resetGame();
+
+running = true;
+paused = false;
+
+startOverlay.classList.add("hidden");
+pauseOverlay.classList.add("hidden");
+gameOverOverlay.classList.add("hidden");
+
+statusEl.textContent = "🟢 PLAYING";
+statusEl.style.color = "#55f1a8";
+
+pauseBtn.textContent = "⏸ PAUSE";
+
+lastTime = performance.now();
+
+createOpeningFruit();
+
+beep(600,.08);
+
+requestAnimationFrame(loop);
+
+}
+
+function createOpeningFruit(){
+
+/*
+   IMPORTANT:
+   These are deliberately placed
+   well inside the visible canvas.
+*/
+
+for(let i=0;i<5;i++){
+
+spawnFruit(
+70 + i*55,
+80 + (i%2)*55
+);
+
+}
+
+}
+
+
+/* =========================================================
+   SPAWN FRUIT
+========================================================= */
+
+function spawnFruit(
+forcedX = null,
+forcedY = null
+){
+
+const roll = Math.random();
+
+let type;
+
+if(roll < .10){
+
+type = {
+kind:"diamond",
+points:50,
+color:"#48e9ff"
+};
+
+}else if(roll < .20){
+
+type = {
+kind:"gold",
+points:30,
+color:"#ffd43b"
+};
+
+}else{
+
+type =
+fruitTypes[
+randomInt(0,fruitTypes.length-1)
+];
+
+}
+
+
+const radius =
+type.kind === "pineapple" ? 27 : 25;
+
+
+const x =
+forcedX !== null
+? forcedX
+: random(42,W-42);
+
+
+const y =
+forcedY !== null
+? forcedY
+: -40;
+
+
+fruits.push({
+
+x:x,
+y:y,
+
+vx:random(-.8,.8),
+
+vy:
+forcedY !== null
+? random(-.3,.8)
+: random(.5,1.7),
+
+gravity:
+.018 + level*.0015,
+
+radius:radius,
+
+type:type.kind,
+
+points:type.points,
+
+color:type.color,
+
+rotation:random(0,Math.PI*2),
+
+rotationSpeed:random(-.035,.035),
+
+life:0,
+
+sliced:false
+
+});
+
+}
+
+
+/* =========================================================
+   BOMB
+========================================================= */
+
+function spawnBomb(){
+
+fruits.push({
+
+x:random(42,W-42),
+
+y:-45,
+
+vx:random(-.8,.8),
+
+vy:random(.8,1.7),
+
+gravity:.02,
+
+radius:25,
+
+type:"bomb",
+
+points:0,
+
+color:"#ff3b30",
+
+rotation:0,
+
+rotationSpeed:random(-.03,.03),
+
+life:0,
+
+sliced:false
+
+});
+
+}
+
+
+/* =========================================================
+   UPDATE
+========================================================= */
+
+function update(dt){
+
+const speed =
+Math.min(1.8,dt/16.67);
+
+
+spawnTimer -= dt;
+
+
+if(spawnTimer <= 0){
+
+const amount =
+level >= 8 ? 2 : 1;
+
+for(let i=0;i<amount;i++){
+
+if(Math.random() < .13){
+spawnBomb();
+}else{
+spawnFruit();
+}
+
+}
+
+spawnTimer =
+Math.max(
+320,
+720 - level*28
+);
+
+}
+
+
+/* FRUITS */
+
+for(let i=fruits.length-1;i>=0;i--){
+
+const f = fruits[i];
+
+f.life += dt;
+
+f.x += f.vx * speed * 1.8;
+
+f.y += f.vy * speed;
+
+f.vy += f.gravity * speed;
+
+f.rotation +=
+f.rotationSpeed * speed;
+
+
+/* SIDE BOUNCE */
+
+if(
+f.x < f.radius+5 &&
+f.vx < 0
+){
+f.vx *= -1;
+}
+
+if(
+f.x > W-f.radius-5 &&
+f.vx > 0
+){
+f.vx *= -1;
+}
+
+
+/* REMOVE */
+
+if(f.y > H + 55){
+
+if(
+f.type !== "bomb" &&
+!f.sliced &&
+f.life > 900
+){
+
+combo = 0;
+
+}
+
+fruits.splice(i,1);
+
+}
+
+}
+
+
+/* PARTICLES */
+
+for(let i=particles.length-1;i>=0;i--){
+
+const p = particles[i];
+
+p.x += p.vx * speed;
+p.y += p.vy * speed;
+
+p.vy += .06 * speed;
+
+p.life -= dt;
+
+p.rotation += p.spin;
+
+if(p.life <= 0){
+particles.splice(i,1);
+}
+
+}
+
+
+/* FLOATING TEXT */
+
+for(let i=texts.length-1;i>=0;i--){
+
+const t = texts[i];
+
+t.y -= .5 * speed;
+t.life -= dt;
+
+if(t.life <= 0){
+texts.splice(i,1);
+}
+
+}
+
+
+/* SLASHES */
+
+for(let i=slashes.length-1;i>=0;i--){
+
+slashes[i].life -= dt;
+
+if(slashes[i].life <= 0){
+slashes.splice(i,1);
+}
+
+}
+
+}
+
+
+/* =========================================================
+   DRAW BACKGROUND
+========================================================= */
+
+function drawBackground(){
+
+ctx.clearRect(0,0,W,H);
+
+
+/* MAIN BACKGROUND */
+
+const bg =
+ctx.createLinearGradient(
+0,0,
+0,H
+);
+
+bg.addColorStop(0,"#17243e");
+bg.addColorStop(.5,"#101c32");
+bg.addColorStop(1,"#0a1224");
+
+ctx.fillStyle = bg;
+
+ctx.fillRect(
+0,0,W,H
+);
+
+
+/* GLOW */
+
+const glow =
+ctx.createRadialGradient(
+W/2,
+250,
+10,
+W/2,
+250,
+300
+);
+
+glow.addColorStop(
+0,
+"rgba(80,130,255,.10)"
+);
+
+glow.addColorStop(
+1,
+"rgba(0,0,0,0)"
+);
+
+ctx.fillStyle = glow;
+
+ctx.fillRect(
+0,0,W,H
+);
+
+
+/* STARS */
+
+for(let i=0;i<35;i++){
+
+const x =
+(i*83)%W;
+
+const y =
+(i*137)%H;
+
+ctx.fillStyle =
+"rgba(190,215,255,.28)";
+
+ctx.beginPath();
+
+ctx.arc(
+x,
+y,
+1.2,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+}
+
+
+/* =========================================================
+   DRAW FRUIT
+========================================================= */
+
+function drawFruit(f){
+
+ctx.save();
+
+ctx.translate(f.x,f.y);
+
+ctx.rotate(f.rotation);
+
+
+/* GLOW */
+
+ctx.shadowColor =
+f.color;
+
+ctx.shadowBlur = 18;
+
+
+/* DIAMOND */
+
+if(f.type === "diamond"){
+
+drawDiamond(f);
+
+ctx.restore();
+
+return;
+
+}
+
+
+/* GOLD */
+
+if(f.type === "gold"){
+
+drawGold(f);
+
+ctx.restore();
+
+return;
+
+}
+
+
+/* BOMB */
+
+if(f.type === "bomb"){
+
+drawBomb(f);
+
+ctx.restore();
+
+return;
+
+}
+
+
+/* NORMAL FRUIT */
+
+switch(f.type){
+
+case "apple":
+drawApple(f);
+break;
+
+case "orange":
+drawOrange(f);
+break;
+
+case "watermelon":
+drawWatermelon(f);
+break;
+
+case "strawberry":
+drawStrawberry(f);
+break;
+
+case "kiwi":
+drawKiwi(f);
+break;
+
+case "peach":
+drawPeach(f);
+break;
+
+case "pineapple":
+drawPineapple(f);
+break;
+
+default:
+drawApple(f);
+
+}
+
+ctx.restore();
+
+}
+
+
+/* =========================================================
+   APPLE
+========================================================= */
+
+function drawApple(){
+
+const g =
+ctx.createRadialGradient(
+-8,-12,
+3,
+0,0,
+28
+);
+
+g.addColorStop(0,"#ff7b91");
+g.addColorStop(.45,"#ff315b");
+g.addColorStop(1,"#b90032");
+
+ctx.fillStyle = g;
+
+ctx.beginPath();
+
+ctx.arc(
+-8,
+2,
+20,
+0,
+Math.PI*2
+);
+
+ctx.arc(
+9,
+2,
+20,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* OUTLINE */
+
+ctx.shadowBlur = 0;
+
+ctx.strokeStyle =
+"#ffb1c0";
+
+ctx.lineWidth = 2;
+
+ctx.stroke();
+
+
+/* LEAF */
+
+ctx.fillStyle =
+"#45e66a";
+
+ctx.beginPath();
+
+ctx.ellipse(
+7,
+-23,
+10,
+5,
+-.5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* STEM */
+
+ctx.strokeStyle =
+"#8b542c";
+
+ctx.lineWidth=4;
+
+ctx.lineCap="round";
+
+ctx.beginPath();
+
+ctx.moveTo(0,-17);
+ctx.lineTo(3,-28);
+
+ctx.stroke();
+
+
+/* HIGHLIGHT */
+
+ctx.fillStyle =
+"rgba(255,255,255,.85)";
+
+ctx.beginPath();
+
+ctx.ellipse(
+-12,-7,
+5,
+8,
+-.4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   ORANGE
+========================================================= */
+
+function drawOrange(){
+
+const g =
+ctx.createRadialGradient(
+-8,-10,
+3,
+0,0,
+27
+);
+
+g.addColorStop(0,"#ffd05a");
+g.addColorStop(.4,"#ff9a00");
+g.addColorStop(1,"#e04b00");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+24,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.strokeStyle="#ffc45c";
+ctx.lineWidth=2;
+ctx.stroke();
+
+
+ctx.fillStyle="#5bdc50";
+
+ctx.beginPath();
+
+ctx.arc(
+3,-23,
+5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* DIMPLES */
+
+ctx.fillStyle="rgba(150,60,0,.35)";
+
+for(let i=0;i<8;i++){
+
+const a=i/8*Math.PI*2;
+
+ctx.beginPath();
+
+ctx.arc(
+Math.cos(a)*14,
+Math.sin(a)*14,
+1.3,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* HIGHLIGHT */
+
+ctx.fillStyle="rgba(255,255,255,.8)";
+
+ctx.beginPath();
+
+ctx.arc(
+-9,-9,
+5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   WATERMELON
+========================================================= */
+
+function drawWatermelon(){
+
+/* rind */
+
+ctx.fillStyle="#1db954";
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+28,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* inner */
+
+ctx.fillStyle="#ff365d";
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+23,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* center */
+
+ctx.fillStyle="#ff6b7f";
+
+ctx.beginPath();
+
+ctx.arc(
+-5,
+-5,
+12,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* seeds */
+
+ctx.fillStyle="#151b28";
+
+for(let i=0;i<7;i++){
+
+const a =
+i/7*Math.PI*2;
+
+ctx.beginPath();
+
+ctx.ellipse(
+Math.cos(a)*13,
+Math.sin(a)*13,
+2,
+4,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* highlight */
+
+ctx.fillStyle="rgba(255,255,255,.65)";
+
+ctx.beginPath();
+
+ctx.arc(
+-9,-9,
+4,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   STRAWBERRY
+========================================================= */
+
+function drawStrawberry(){
+
+const g =
+ctx.createLinearGradient(
+0,-25,
+0,28
+);
+
+g.addColorStop(0,"#ff6178");
+g.addColorStop(1,"#e5003d");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.moveTo(0,28);
+
+ctx.bezierCurveTo(
+-12,20,
+-26,8,
+-23,-8
+);
+
+ctx.bezierCurveTo(
+-20,-23,
+-7,-27,
+0,-18
+);
+
+ctx.bezierCurveTo(
+7,-27,
+20,-23,
+23,-8
+);
+
+ctx.bezierCurveTo(
+26,8,
+12,20,
+0,28
+);
+
+ctx.fill();
+
+
+/* leaves */
+
+ctx.fillStyle="#43df65";
+
+for(let i=0;i<5;i++){
+
+const a =
+(i-2)*.45;
+
+ctx.beginPath();
+
+ctx.ellipse(
+Math.sin(a)*10,
+-23+Math.abs(i-2)*2,
+10,
+4,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* seeds */
+
+ctx.fillStyle="#ffe58a";
+
+for(let i=0;i<8;i++){
+
+const x =
+random(-14,14);
+
+const y =
+random(-9,15);
+
+ctx.beginPath();
+
+ctx.ellipse(
+x,y,
+1.4,
+3,
+0,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+}
+
+
+/* =========================================================
+   KIWI
+========================================================= */
+
+function drawKiwi(){
+
+ctx.fillStyle="#8a4e28";
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+27,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+ctx.fillStyle="#8be348";
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+22,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+ctx.fillStyle="#f5fff0";
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+8,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+ctx.fillStyle="#171b22";
+
+for(let i=0;i<12;i++){
+
+const a =
+i/12*Math.PI*2;
+
+ctx.beginPath();
+
+ctx.ellipse(
+Math.cos(a)*14,
+Math.sin(a)*14,
+1.5,
+3,
+a,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+}
+
+
+/* =========================================================
+   PEACH
+========================================================= */
+
+function drawPeach(){
+
+const g =
+ctx.createRadialGradient(
+-8,-12,
+2,
+0,0,
+28
+);
+
+g.addColorStop(0,"#ffd08b");
+g.addColorStop(.45,"#ff9b68");
+g.addColorStop(1,"#e95753");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+-7,
+2,
+19,
+0,
+Math.PI*2
+);
+
+ctx.arc(
+7,
+2,
+19,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+ctx.strokeStyle="#ffcf9c";
+ctx.lineWidth=2;
+ctx.stroke();
+
+
+ctx.strokeStyle="rgba(150,60,60,.45)";
+ctx.lineWidth=2;
+
+ctx.beginPath();
+
+ctx.moveTo(0,-13);
+ctx.quadraticCurveTo(
+-5,0,
+0,18
+);
+
+ctx.stroke();
+
+
+ctx.fillStyle="rgba(255,255,255,.8)";
+
+ctx.beginPath();
+
+ctx.arc(
+-10,-8,
+5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   PINEAPPLE
+========================================================= */
+
+function drawPineapple(){
+
+/* body */
+
+const g =
+ctx.createLinearGradient(
+-20,-20,
+20,25
+);
+
+g.addColorStop(0,"#fff36a");
+g.addColorStop(.45,"#ffd21f");
+g.addColorStop(1,"#d78b00");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.ellipse(
+0,
+4,
+21,
+28,
+0,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* pattern */
+
+ctx.strokeStyle="rgba(150,90,0,.45)";
+ctx.lineWidth=2;
+
+for(let y=-15;y<=18;y+=9){
+
+ctx.beginPath();
+
+ctx.moveTo(-16,y);
+ctx.lineTo(16,y+8);
+
+ctx.stroke();
+
+ctx.beginPath();
+
+ctx.moveTo(16,y);
+ctx.lineTo(-16,y+8);
+
+ctx.stroke();
+
+}
+
+
+/* crown */
+
+ctx.fillStyle="#42d96a";
+
+for(let i=-2;i<=2;i++){
+
+ctx.beginPath();
+
+ctx.ellipse(
+i*7,
+-27-Math.abs(i)*2,
+5,
+12,
+i*.25,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+}
+
+
+/* =========================================================
+   GOLDEN
+========================================================= */
+
+function drawGold(){
+
+ctx.shadowColor="#ffd52e";
+ctx.shadowBlur=30;
+
+const g =
+ctx.createRadialGradient(
+-7,-8,
+2,
+0,0,
+28
+);
+
+g.addColorStop(0,"#fff7a0");
+g.addColorStop(.35,"#ffe044");
+g.addColorStop(1,"#ff9800");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+0,
+24,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.strokeStyle="#fff3a0";
+ctx.lineWidth=3;
+ctx.stroke();
+
+
+ctx.fillStyle="#fff";
+
+ctx.beginPath();
+
+ctx.arc(
+-8,-8,
+5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* STAR */
+
+ctx.fillStyle="#fff9b0";
+
+ctx.beginPath();
+
+for(let i=0;i<10;i++){
+
+const a =
+-i*Math.PI/5-Math.PI/2;
+
+const r =
+i%2===0 ? 12 : 5;
+
+const x =
+Math.cos(a)*r;
+
+const y =
+Math.sin(a)*r;
+
+if(i===0) ctx.moveTo(x,y);
+else ctx.lineTo(x,y);
+
+}
+
+ctx.closePath();
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   DIAMOND
+========================================================= */
+
+function drawDiamond(){
+
+ctx.shadowColor="#36eaff";
+ctx.shadowBlur=30;
+
+const g =
+ctx.createLinearGradient(
+-20,-20,
+20,25
+);
+
+g.addColorStop(0,"#d8ffff");
+g.addColorStop(.35,"#4ff4ff");
+g.addColorStop(1,"#008cff");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.moveTo(0,-29);
+ctx.lineTo(24,-5);
+ctx.lineTo(0,28);
+ctx.lineTo(-24,-5);
+ctx.closePath();
+
+ctx.fill();
+
+ctx.strokeStyle="#dfffff";
+ctx.lineWidth=3;
+ctx.stroke();
+
+
+ctx.fillStyle="rgba(255,255,255,.85)";
+
+ctx.beginPath();
+
+ctx.moveTo(-9,-10);
+ctx.lineTo(0,-22);
+ctx.lineTo(3,-8);
+ctx.closePath();
+
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   BOMB
+========================================================= */
+
+function drawBomb(){
+
+ctx.shadowColor="#ff4538";
+ctx.shadowBlur=18;
+
+const g =
+ctx.createRadialGradient(
+-8,-10,
+2,
+0,0,
+27
+);
+
+g.addColorStop(0,"#667085");
+g.addColorStop(.35,"#252b38");
+g.addColorStop(1,"#080b12");
+
+ctx.fillStyle=g;
+
+ctx.beginPath();
+
+ctx.arc(
+0,
+4,
+23,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.strokeStyle="#788398";
+ctx.lineWidth=2;
+ctx.stroke();
+
+
+/* fuse */
+
+ctx.shadowColor="#ff642d";
+ctx.shadowBlur=12;
+
+ctx.strokeStyle="#ff7b31";
+ctx.lineWidth=4;
+ctx.lineCap="round";
+
+ctx.beginPath();
+
+ctx.moveTo(12,-15);
+
+ctx.quadraticCurveTo(
+17,-27,
+11,-32
+);
+
+ctx.stroke();
+
+
+/* spark */
+
+ctx.fillStyle="#fff04b";
+
+ctx.beginPath();
+
+ctx.arc(
+11,
+-33,
+5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+
+/* shine */
+
+ctx.fillStyle="rgba(255,255,255,.7)";
+
+ctx.beginPath();
+
+ctx.arc(
+-8,-7,
+5,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+function createParticles(
+x,
+y,
+color,
+amount=14
+){
+
+for(let i=0;i<amount;i++){
+
+particles.push({
+
+x:x,
+y:y,
+
+vx:random(-3,3),
+
+vy:random(-3,2),
+
+life:random(300,650),
+
+maxLife:650,
+
+size:random(2,5),
+
+color:color,
+
+rotation:random(0,6),
+
+spin:random(-.2,.2)
+
+});
+
+}
+
+}
+
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+function floatingText(
+x,
+y,
+text,
+color
+){
+
+texts.push({
+
+x:x,
+y:y,
+text:text,
+color:color,
+life:700
+
+});
+
+}
+
+
+/* =========================================================
+   DRAW PARTICLES
+========================================================= */
+
+function drawParticles(){
+
+for(const p of particles){
+
+ctx.save();
+
+ctx.globalAlpha =
+Math.max(0,p.life/p.maxLife);
+
+ctx.translate(
+p.x,
+p.y
+);
+
+ctx.rotate(p.rotation);
+
+ctx.fillStyle=p.color;
+
+ctx.fillRect(
+-p.size/2,
+-p.size/2,
+p.size,
+p.size
+);
+
+ctx.restore();
+
+}
+
+}
+
+
+/* =========================================================
+   DRAW TEXT
+========================================================= */
+
+function drawTexts(){
+
+ctx.textAlign="center";
+ctx.font="bold 17px Arial";
+
+for(const t of texts){
+
+ctx.globalAlpha =
+Math.max(0,t.life/700);
+
+ctx.fillStyle=t.color;
+
+ctx.fillText(
+t.text,
+t.x,
+t.y
+);
+
+}
+
+ctx.globalAlpha=1;
+
+}
+
+
+/* =========================================================
+   DRAW SLASH
+========================================================= */
+
+function drawSlashes(){
+
+for(const s of slashes){
+
+ctx.save();
+
+ctx.globalAlpha =
+Math.max(0,s.life/180);
+
+ctx.strokeStyle="#ffffff";
+
+ctx.shadowColor="#5de7ff";
+ctx.shadowBlur=14;
+
+ctx.lineWidth=5;
+
+ctx.lineCap="round";
+
+ctx.beginPath();
+
+ctx.moveTo(
+s.x1,
+s.y1
+);
+
+ctx.lineTo(
+s.x2,
+s.y2
+);
+
+ctx.stroke();
+
+ctx.restore();
+
+}
+
+}
+
+
+/* =========================================================
+   DRAW GAME
+========================================================= */
+
+function draw(){
+
+drawBackground();
+
+
+/* FRUITS */
+
+for(const f of fruits){
+
+drawFruit(f);
+
+}
+
+
+/* PARTICLES */
+
+drawParticles();
+
+
+/* SLASH */
+
+drawSlashes();
+
+
+/* TEXT */
+
+drawTexts();
+
+
+/* DEBUG-SAFE BORDER */
+
+ctx.strokeStyle =
+"rgba(255,255,255,.04)";
+
+ctx.lineWidth=2;
+
+ctx.strokeRect(
+1,
+1,
+W-2,
+H-2
+);
+
+}
+
+
+/* =========================================================
+   LOOP
+========================================================= */
+
+function loop(now){
+
+if(!running) return;
+
+if(paused){
+
+lastTime=now;
+
+requestAnimationFrame(loop);
+
+return;
+
+}
+
+let dt =
+now-lastTime;
+
+dt =
+clamp(dt,0,35);
+
+lastTime=now;
+
+update(dt);
+
+draw();
+
+requestAnimationFrame(loop);
+
+}
+
+
+/* =========================================================
+   SLICE
+========================================================= */
+
+function getPointerPosition(event){
+
+const rect =
+canvas.getBoundingClientRect();
+
+const source =
+event.touches
+? event.touches[0]
+: event;
+
+return {
+
+x:
+(source.clientX-rect.left)
+/
+rect.width
+*
+W,
+
+y:
+(source.clientY-rect.top)
+/
+rect.height
+*
+H
+
+};
+
+}
+
+
+function sliceLine(
+x1,
+y1,
+x2,
+y2
+){
+
+let hit=false;
+
+for(const f of fruits){
+
+if(f.sliced) continue;
+
+const dx =
+f.x-x2;
+
+const dy =
+f.y-y2;
+
+const distance =
+Math.sqrt(dx*dx+dy*dy);
+
+if(distance < f.radius+24){
+
+f.sliced=true;
+
+hit=true;
+
+sliceFruit(f);
+
+}
+
+}
+
+return hit;
+
+}
+
+
+function sliceFruit(f){
+
+if(f.type === "bomb"){
+
+createParticles(
+f.x,
+f.y,
+"#ff3b30",
+22
+);
+
+floatingText(
+f.x,
+f.y,
+"💥 BOMB!",
+"#ff5757"
+);
+
+lives--;
+
+combo=0;
+
+beep(110,.18,"sawtooth");
+
+if(lives <= 0){
+
+lives=0;
+
+updateUI();
+
+gameOver();
+
+return;
+
+}
+
+return;
+
+}
+
+
+/* SCORE */
+
+combo++;
+
+const multiplier =
+Math.min(
+5,
+1 + Math.floor(combo/5)
+);
+
+let gained =
+f.points * multiplier;
+
+score += gained;
+
+
+/* LEVEL */
+
+level =
+Math.min(
+20,
+1+Math.floor(score/100)
+);
+
+
+if(score > best){
+
+best=score;
+
+localStorage.setItem(
+"fruitSlashBest",
+best
+);
+
+}
+
+
+createParticles(
+f.x,
+f.y,
+f.color,
+f.type==="diamond" ? 24 : 15
+);
+
+
+floatingText(
+f.x,
+f.y-10,
+"+"+gained,
+f.color
+);
+
+
+if(combo >= 3){
+
+floatingText(
+f.x,
+f.y-35,
+"COMBO x"+combo,
+"#ffffff"
+);
+
+}
+
+
+if(f.type==="gold"){
+
+beep(850,.10,"triangle");
+
+}else if(f.type==="diamond"){
+
+beep(1100,.13,"sine");
+
+}else{
+
+beep(
+500 + combo*25,
+.06,
+"sine"
+);
+
+}
+
+updateUI();
+
+}
+
+
+/* =========================================================
+   GAME OVER
+========================================================= */
+
+function gameOver(){
+
+running=false;
+paused=false;
+
+statusEl.textContent="🔴 GAME OVER";
+statusEl.style.color="#ff6060";
+
+gameOverText.textContent =
+"Final Score: "+score+
+" • Best: "+best;
+
+gameOverOverlay.classList.remove(
+"hidden"
+);
+
+pauseBtn.textContent="⏸ PAUSE";
+
+}
+
+
+/* =========================================================
+   PAUSE
+========================================================= */
+
+function togglePause(){
+
+if(!running) return;
+
+paused=!paused;
+
+if(paused){
+
+pauseOverlay.classList.remove(
+"hidden"
+);
+
+statusEl.textContent="⏸ PAUSED";
+
+pauseBtn.textContent="▶ RESUME";
+
+}else{
+
+pauseOverlay.classList.add(
+"hidden"
+);
+
+statusEl.textContent="🟢 PLAYING";
+
+pauseBtn.textContent="⏸ PAUSE";
+
+lastTime=performance.now();
+
+}
+
 }
 
 
@@ -724,2287 +2738,103 @@ function bonusSound(){
 
 function updateUI(){
 
-  scoreEl.textContent = score;
-  comboEl.textContent = combo;
-  levelEl.textContent = level;
-  livesEl.textContent = lives;
-  bestEl.textContent = best;
+scoreEl.textContent=score;
+comboEl.textContent=combo;
+levelEl.textContent=level;
+livesEl.textContent=lives;
+bestEl.textContent=best;
 
-  if(lives <= 1){
-    livesEl.style.color = "#ff3d5a";
-  }else{
-    livesEl.style.color = "#fff";
-  }
-
-  if(combo >= 10){
-    comboEl.style.color = "#ffe600";
-  }else if(combo >= 5){
-    comboEl.style.color = "#ff65c8";
-  }else{
-    comboEl.style.color = "#fff";
-  }
-}
-
-function setStatus(text,live=true){
-
-  statusBadge.textContent = text;
-
-  statusBadge.classList.toggle("live",live);
-}
-
-function updateSoundButton(){
-
-  soundBtn.textContent =
-    soundOn ? "🔊 SOUND ON" : "🔇 SOUND OFF";
-}
-
-updateUI();
-updateSoundButton();
-
-
-/* =========================================================
-   GAME RESET
-========================================================= */
-
-function resetGame(){
-
-  score = 0;
-  combo = 0;
-  level = 1;
-  lives = 3;
-
-  objects = [];
-  particles = [];
-  texts = [];
-  slashTrail = [];
-
-  spawnTimer = 0;
-  spawnInterval = 920;
-
-  shake = 0;
-  bonusTimer = 0;
-
-  gameOver = false;
-  paused = false;
-
-  updateUI();
-}
-
-function startGame(){
-
-  initAudio();
-
-  resetGame();
-
-  running = true;
-
-  startOverlay.classList.add("hidden");
-  pauseOverlay.classList.add("hidden");
-  gameOverOverlay.classList.add("hidden");
-
-  pauseBtn.textContent = "⏸ PAUSE";
-
-  setStatus("● PLAYING",true);
-
-  lastTime = performance.now();
-
-  requestAnimationFrame(loop);
-}
-
-function pauseGame(){
-
-  if(!running || gameOver) return;
-
-  paused = true;
-
-  pauseOverlay.classList.remove("hidden");
-
-  pauseBtn.textContent = "▶ RESUME";
-
-  setStatus("⏸ PAUSED",false);
-}
-
-function resumeGame(){
-
-  if(!running || gameOver) return;
-
-  paused = false;
-
-  pauseOverlay.classList.add("hidden");
-
-  pauseBtn.textContent = "⏸ PAUSE";
-
-  setStatus("● PLAYING",true);
-
-  lastTime = performance.now();
-
-  requestAnimationFrame(loop);
-}
-
-function togglePause(){
-
-  if(!running || gameOver) return;
-
-  if(paused){
-    resumeGame();
-  }else{
-    pauseGame();
-  }
-}
-
-function endGame(){
-
-  running = false;
-  gameOver = true;
-  paused = false;
-
-  if(score > best){
-
-    best = score;
-
-    localStorage.setItem(
-      "fruitSlashBest",
-      String(best)
-    );
-  }
-
-  updateUI();
-
-  gameOverText.innerHTML =
-    "Final Score: <strong>" + score +
-    "</strong><br>Best Score: <strong>" +
-    best + "</strong><br><br>" +
-    "Great slicing! 🍉";
-
-  gameOverOverlay.classList.remove("hidden");
-
-  setStatus("💥 GAME OVER",false);
-
-  pauseBtn.textContent = "⏸ PAUSE";
 }
 
 
 /* =========================================================
-   RANDOM HELPERS
+   POINTER / TOUCH
 ========================================================= */
-
-function random(min,max){
-  return Math.random() * (max-min) + min;
-}
-
-function chooseFruit(){
-
-  const total = fruitTypes.reduce(
-    (sum,f)=>sum+f.weight,
-    0
-  );
-
-  let r = Math.random()*total;
-
-  for(const f of fruitTypes){
-
-    r -= f.weight;
-
-    if(r <= 0){
-      return f;
-    }
-  }
-
-  return fruitTypes[0];
-}
-
-
-/* =========================================================
-   SPAWNING
-========================================================= */
-
-function spawnObject(){
-
-  const isBomb =
-    Math.random() <
-    Math.min(.08 + level*.006,.16);
-
-  const isDiamond =
-    !isBomb && Math.random() < .045;
-
-  const isGold =
-    !isBomb &&
-    !isDiamond &&
-    Math.random() < .09;
-
-  let type = "fruit";
-  let data = null;
-
-  if(isBomb){
-
-    type = "bomb";
-
-  }else if(isDiamond){
-
-    type = "diamond";
-
-  }else if(isGold){
-
-    type = "gold";
-
-  }else{
-
-    data = chooseFruit();
-  }
-
-  const size = random(30,43);
-
-  const x = random(
-    size + 8,
-    W - size - 8
-  );
-
-  const y = H + size + 10;
-
-  const speed =
-    random(3.8,5.7) +
-    level*.22;
-
-  const vx =
-    random(-1.9,1.9);
-
-  const vy =
-    -speed;
-
-  objects.push({
-
-    x,
-    y,
-    vx,
-    vy,
-
-    gravity:0.085 + level*.002,
-
-    size,
-
-    type,
-
-    kind:data ? data.kind : null,
-
-    points:data ? data.points : 0,
-
-    color:data ? data.color : (
-      type==="bomb"
-        ? "#ff304f"
-        : type==="gold"
-          ? "#ffd21f"
-          : "#39eaff"
-    ),
-
-    rotation:random(0,Math.PI*2),
-
-    rotationSpeed:random(-.05,.05),
-
-    age:0,
-
-    sliced:false
-  });
-}
-
-
-/* =========================================================
-   BACKGROUND
-========================================================= */
-
-function drawBackground(time){
-
-  const g = ctx.createLinearGradient(
-    0,0,
-    0,H
-  );
-
-  g.addColorStop(0,"#111a2b");
-  g.addColorStop(.5,"#121d2d");
-  g.addColorStop(1,"#0d1524");
-
-  ctx.fillStyle = g;
-  ctx.fillRect(0,0,W,H);
-
-  /* soft light */
-  const glow = ctx.createRadialGradient(
-    W*.5,
-    H*.35,
-    10,
-    W*.5,
-    H*.35,
-    H*.7
-  );
-
-  glow.addColorStop(
-    0,
-    "rgba(60,100,190,.12)"
-  );
-
-  glow.addColorStop(
-    1,
-    "rgba(0,0,0,0)"
-  );
-
-  ctx.fillStyle = glow;
-  ctx.fillRect(0,0,W,H);
-
-  /* stars */
-  const offset = time*.000015;
-
-  for(let i=0;i<45;i++){
-
-    const x =
-      ((i*97)%W + offset*W) % W;
-
-    const y =
-      (i*67)%H;
-
-    const pulse =
-      .35 +
-      Math.sin(time*.002+i)*.15;
-
-    ctx.globalAlpha = Math.max(.15,pulse);
-
-    ctx.fillStyle = "#dce8ff";
-
-    ctx.beginPath();
-
-    ctx.arc(
-      x,
-      y,
-      i%7===0 ? 1.7 : .9,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  ctx.globalAlpha = 1;
-}
-
-
-/* =========================================================
-   BRIGHT FRUIT HELPERS
-========================================================= */
-
-function fruitGlow(x,y,size,color){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const g = ctx.createRadialGradient(
-    x,y,2,
-    x,y,size*1.65
-  );
-
-  g.addColorStop(
-    0,
-    color
-  );
-
-  g.addColorStop(
-    .28,
-    color.replace(")",", .32)").replace("rgb(","rgba(")
-  );
-
-  g.addColorStop(
-    1,
-    "rgba(0,0,0,0)"
-  );
-
-  ctx.fillStyle = g;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y,
-    size*1.6,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   APPLE
-========================================================= */
-
-function drawApple(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const g = ctx.createRadialGradient(
-    x-s*.28,
-    y-s*.35,
-    2,
-    x,
-    y,
-    s
-  );
-
-  g.addColorStop(0,"#ff788c");
-  g.addColorStop(.28,"#ff294d");
-  g.addColorStop(.72,"#ed0035");
-  g.addColorStop(1,"#a80029");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#ffb0bd";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.moveTo(x,y-s*.62);
-
-  ctx.bezierCurveTo(
-    x-s*.8,y-s*1.05,
-    x-s*1.02,y-s*.2,
-    x-s*.78,y+s*.48
-  );
-
-  ctx.bezierCurveTo(
-    x-s*.52,y+s*.95,
-    x-s*.12,y+s*.88,
-    x,y+s*.65
-  );
-
-  ctx.bezierCurveTo(
-    x+s*.12,y+s*.88,
-    x+s*.52,y+s*.95,
-    x+s*.78,y+s*.48
-  );
-
-  ctx.bezierCurveTo(
-    x+s*1.02,y-s*.2,
-    x+s*.8,y-s*1.05,
-    x,y-s*.62
-  );
-
-  ctx.closePath();
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* leaf */
-  ctx.fillStyle = "#39e85c";
-  ctx.strokeStyle = "#a5ff9e";
-  ctx.lineWidth = 1.5;
-
-  ctx.beginPath();
-
-  ctx.ellipse(
-    x+s*.28,
-    y-s*.82,
-    s*.32,
-    s*.14,
-    -.35,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* stem */
-  ctx.strokeStyle = "#704321";
-  ctx.lineWidth = 3;
-
-  ctx.beginPath();
-  ctx.moveTo(x,y-s*.64);
-  ctx.lineTo(x+s*.05,y-s*.94);
-  ctx.stroke();
-
-  /* highlight */
-  ctx.fillStyle = "rgba(255,255,255,.82)";
-
-  ctx.beginPath();
-
-  ctx.ellipse(
-    x-s*.38,
-    y-s*.28,
-    s*.11,
-    s*.22,
-    -.45,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   ORANGE
-========================================================= */
-
-function drawOrange(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const g = ctx.createRadialGradient(
-    x-s*.3,
-    y-s*.35,
-    2,
-    x,
-    y,
-    s
-  );
-
-  g.addColorStop(0,"#ffd05a");
-  g.addColorStop(.25,"#ff9e00");
-  g.addColorStop(.7,"#ff6200");
-  g.addColorStop(1,"#d93400");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#ffc34d";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-  ctx.arc(x,y,s*.75,0,Math.PI*2);
-  ctx.fill();
-  ctx.stroke();
-
-  /* dimples */
-  ctx.fillStyle = "rgba(130,45,0,.35)";
-
-  for(let i=0;i<12;i++){
-
-    const a = i*.72;
-
-    const dx = Math.cos(a)*s*.45;
-    const dy = Math.sin(a)*s*.45;
-
-    ctx.beginPath();
-
-    ctx.arc(
-      x+dx,
-      y+dy,
-      1.3,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  ctx.fillStyle = "#50e85c";
-
-  ctx.beginPath();
-
-  ctx.ellipse(
-    x+s*.1,
-    y-s*.72,
-    s*.18,
-    s*.09,
-    -.25,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.fillStyle = "#fff";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x-s*.27,
-    y-s*.28,
-    s*.10,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   WATERMELON
-========================================================= */
-
-function drawWatermelon(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  ctx.rotate(-.18);
-
-  /* rind */
-  ctx.fillStyle = "#20d75e";
-  ctx.strokeStyle = "#8dff9e";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y,
-    s*.82,
-    Math.PI,
-    Math.PI*2
-  );
-
-  ctx.lineTo(
-    x+s*.82,
-    y
-  );
-
-  ctx.lineTo(
-    x-s*.82,
-    y
-  );
-
-  ctx.closePath();
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* inner red */
-  ctx.fillStyle = "#ff3154";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y-s*.05,
-    s*.66,
-    Math.PI,
-    Math.PI*2
-  );
-
-  ctx.lineTo(
-    x+s*.66,
-    y-s*.05
-  );
-
-  ctx.lineTo(
-    x-s*.66,
-    y-s*.05
-  );
-
-  ctx.closePath();
-
-  ctx.fill();
-
-  /* seeds */
-  ctx.fillStyle = "#10151c";
-
-  for(let i=0;i<7;i++){
-
-    const px =
-      x-s*.45+i*s*.15;
-
-    const py =
-      y-s*.25-
-      Math.sin(i)*s*.14;
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-      px,
-      py,
-      2,
-      4,
-      .2,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   STRAWBERRY
-========================================================= */
-
-function drawStrawberry(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const g = ctx.createLinearGradient(
-    x,
-    y-s,
-    x,
-    y+s
-  );
-
-  g.addColorStop(0,"#ff5a6e");
-  g.addColorStop(.4,"#ff174d");
-  g.addColorStop(1,"#c80036");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#ff9aaa";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.moveTo(x,y+s*.75);
-
-  ctx.bezierCurveTo(
-    x-s*.85,y,
-    x-s*.82,y-s*.65,
-    x,y-s*.52
-  );
-
-  ctx.bezierCurveTo(
-    x+s*.82,y-s*.65,
-    x+s*.85,y,
-    x,y+s*.75
-  );
-
-  ctx.closePath();
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* leaves */
-  ctx.fillStyle = "#43e75d";
-
-  for(let i=-1;i<=1;i++){
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-      x+i*s*.22,
-      y-s*.68,
-      s*.25,
-      s*.12,
-      i*.35,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  /* seeds */
-  ctx.fillStyle = "#ffe16a";
-
-  for(let i=0;i<9;i++){
-
-    const a =
-      i*.7;
-
-    const px =
-      x+Math.cos(a)*s*.48;
-
-    const py =
-      y-s*.18+
-      Math.sin(a)*s*.42;
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-      px,
-      py,
-      1.5,
-      3,
-      .2,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  /* highlight */
-  ctx.fillStyle = "rgba(255,255,255,.75)";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x-s*.28,
-    y-s*.25,
-    s*.09,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   BANANA
-========================================================= */
-
-function drawBanana(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-
-  /* dark outline */
-  ctx.strokeStyle = "#a16b00";
-  ctx.lineWidth = s*.42;
-
-  ctx.beginPath();
-
-  ctx.moveTo(
-    x-s*.65,
-    y-s*.25
-  );
-
-  ctx.quadraticCurveTo(
-    x,
-    y+s*.75,
-    x+s*.7,
-    y-s*.15
-  );
-
-  ctx.stroke();
-
-  /* yellow */
-  ctx.strokeStyle = "#ffd91a";
-  ctx.lineWidth = s*.31;
-
-  ctx.beginPath();
-
-  ctx.moveTo(
-    x-s*.65,
-    y-s*.25
-  );
-
-  ctx.quadraticCurveTo(
-    x,
-    y+s*.75,
-    x+s*.7,
-    y-s*.15
-  );
-
-  ctx.stroke();
-
-  /* bright highlight */
-  ctx.strokeStyle = "#fff18a";
-  ctx.lineWidth = s*.08;
-
-  ctx.beginPath();
-
-  ctx.moveTo(
-    x-s*.52,
-    y-s*.24
-  );
-
-  ctx.quadraticCurveTo(
-    x,
-    y+s*.48,
-    x+s*.55,
-    y-s*.13
-  );
-
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   KIWI
-========================================================= */
-
-function drawKiwi(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const g = ctx.createRadialGradient(
-    x-s*.3,
-    y-s*.35,
-    2,
-    x,
-    y,
-    s
-  );
-
-  g.addColorStop(0,"#d8ff8c");
-  g.addColorStop(.45,"#8eea32");
-  g.addColorStop(1,"#3c9e19");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#baff73";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y,
-    s*.78,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* center */
-  ctx.fillStyle = "#fff0a4";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y,
-    s*.22,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  /* seeds */
-  ctx.fillStyle = "#182314";
-
-  for(let i=0;i<16;i++){
-
-    const a =
-      i*(Math.PI*2/16);
-
-    const r =
-      s*.40;
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-      x+Math.cos(a)*r,
-      y+Math.sin(a)*r,
-      1.5,
-      3,
-      a,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  /* highlight */
-  ctx.fillStyle = "rgba(255,255,255,.8)";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x-s*.27,
-    y-s*.30,
-    s*.10,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   PINEAPPLE
-========================================================= */
-
-function drawPineapple(x,y,s){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  /* crown */
-  ctx.fillStyle = "#35dc62";
-  ctx.strokeStyle = "#a2ff9c";
-  ctx.lineWidth = 1.5;
-
-  for(let i=-2;i<=2;i++){
-
-    ctx.beginPath();
-
-    ctx.moveTo(
-      x+i*s*.16,
-      y-s*.52
-    );
-
-    ctx.quadraticCurveTo(
-      x+i*s*.20,
-      y-s*1.05,
-      x+i*s*.28,
-      y-s*1.15
-    );
-
-    ctx.quadraticCurveTo(
-      x+i*s*.35,
-      y-s*.75,
-      x+i*s*.25,
-      y-s*.48
-    );
-
-    ctx.closePath();
-
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  /* body */
-  const g = ctx.createLinearGradient(
-    x-s,
-    y-s*.5,
-    x+s,
-    y+s
-  );
-
-  g.addColorStop(0,"#fff06a");
-  g.addColorStop(.35,"#ffd21a");
-  g.addColorStop(.75,"#ff9f00");
-  g.addColorStop(1,"#d97800");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#ffe36b";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.ellipse(
-    x,
-    y+s*.12,
-    s*.62,
-    s*.82,
-    0,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* diamond pattern */
-  ctx.strokeStyle = "rgba(132,74,0,.48)";
-  ctx.lineWidth = 1.4;
-
-  for(let row=-2;row<=2;row++){
-
-    for(let col=-2;col<=2;col++){
-
-      const px =
-        x+col*s*.24+
-        (row%2)*s*.12;
-
-      const py =
-        y+s*.12+row*s*.24;
-
-      ctx.beginPath();
-
-      ctx.moveTo(px,py-s*.07);
-      ctx.lineTo(px+s*.07,py);
-      ctx.lineTo(px,py+s*.07);
-      ctx.lineTo(px-s*.07,py);
-      ctx.closePath();
-
-      ctx.stroke();
-    }
-  }
-
-  /* highlight */
-  ctx.fillStyle = "rgba(255,255,255,.78)";
-
-  ctx.beginPath();
-
-  ctx.ellipse(
-    x-s*.25,
-    y-s*.10,
-    s*.09,
-    s*.22,
-    -.35,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   GOLDEN FRUIT
-========================================================= */
-
-function drawGold(x,y,s,time){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const pulse =
-    1 + Math.sin(time*.008)*.08;
-
-  s *= pulse;
-
-  /* glow */
-  const glow = ctx.createRadialGradient(
-    x,y,3,
-    x,y,s*1.8
-  );
-
-  glow.addColorStop(
-    0,
-    "rgba(255,240,30,.8)"
-  );
-
-  glow.addColorStop(
-    .35,
-    "rgba(255,174,0,.3)"
-  );
-
-  glow.addColorStop(
-    1,
-    "rgba(255,160,0,0)"
-  );
-
-  ctx.fillStyle = glow;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y,
-    s*1.8,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  /* star */
-  ctx.translate(x,y);
-  ctx.rotate(time*.0015);
-
-  const g = ctx.createRadialGradient(
-    0,-s*.25,
-    2,
-    0,0,
-    s
-  );
-
-  g.addColorStop(0,"#fffbd0");
-  g.addColorStop(.25,"#fff45c");
-  g.addColorStop(.65,"#ffd000");
-  g.addColorStop(1,"#ff8c00");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#fff8a5";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  for(let i=0;i<10;i++){
-
-    const r =
-      i%2===0 ? s : s*.45;
-
-    const a =
-      -Math.PI/2+
-      i*Math.PI/5;
-
-    const px = Math.cos(a)*r;
-    const py = Math.sin(a)*r;
-
-    if(i===0){
-      ctx.moveTo(px,py);
-    }else{
-      ctx.lineTo(px,py);
-    }
-  }
-
-  ctx.closePath();
-
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = "#fff";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    -s*.28,
-    -s*.28,
-    s*.10,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   DIAMOND
-========================================================= */
-
-function drawDiamond(x,y,s,time){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  const pulse =
-    1 + Math.sin(time*.009)*.07;
-
-  s *= pulse;
-
-  const glow = ctx.createRadialGradient(
-    x,y,2,
-    x,y,s*1.7
-  );
-
-  glow.addColorStop(
-    0,
-    "rgba(0,240,255,.75)"
-  );
-
-  glow.addColorStop(
-    .4,
-    "rgba(0,150,255,.28)"
-  );
-
-  glow.addColorStop(
-    1,
-    "rgba(0,120,255,0)"
-  );
-
-  ctx.fillStyle = glow;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,y,
-    s*1.7,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  const g = ctx.createLinearGradient(
-    x-s,
-    y-s,
-    x+s,
-    y+s
-  );
-
-  g.addColorStop(0,"#dfffff");
-  g.addColorStop(.3,"#45f5ff");
-  g.addColorStop(.65,"#00aaff");
-  g.addColorStop(1,"#415cff");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#b9ffff";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.moveTo(x,y-s);
-  ctx.lineTo(x+s*.72,y);
-  ctx.lineTo(x,y+s);
-  ctx.lineTo(x-s*.72,y);
-  ctx.closePath();
-
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(255,255,255,.8)";
-  ctx.lineWidth = 1;
-
-  ctx.beginPath();
-  ctx.moveTo(x,y-s);
-  ctx.lineTo(x,y+s);
-  ctx.moveTo(x-s*.72,y);
-  ctx.lineTo(x+s*.72,y);
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   BOMB
-========================================================= */
-
-function drawBomb(x,y,s,time){
-
-  ctx.save();
-
-  ctx.globalAlpha = 1;
-
-  /* red warning glow */
-  const glow = ctx.createRadialGradient(
-    x,y,2,
-    x,y,s*1.7
-  );
-
-  glow.addColorStop(
-    0,
-    "rgba(255,30,60,.42)"
-  );
-
-  glow.addColorStop(
-    1,
-    "rgba(255,30,60,0)"
-  );
-
-  ctx.fillStyle = glow;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,y,
-    s*1.6,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  /* bomb body */
-  const g = ctx.createRadialGradient(
-    x-s*.25,
-    y-s*.3,
-    2,
-    x,
-    y,
-    s
-  );
-
-  g.addColorStop(0,"#4c5361");
-  g.addColorStop(.4,"#242936");
-  g.addColorStop(1,"#080b12");
-
-  ctx.fillStyle = g;
-  ctx.strokeStyle = "#ff455f";
-  ctx.lineWidth = 2;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x,
-    y,
-    s*.72,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-  ctx.stroke();
-
-  /* fuse */
-  ctx.strokeStyle = "#f2a300";
-  ctx.lineWidth = 3;
-  ctx.lineCap = "round";
-
-  ctx.beginPath();
-
-  ctx.moveTo(
-    x+s*.35,
-    y-s*.55
-  );
-
-  ctx.quadraticCurveTo(
-    x+s*.75,
-    y-s*.95,
-    x+s*.6,
-    y-s*1.1
-  );
-
-  ctx.stroke();
-
-  /* spark */
-  const flicker =
-    Math.sin(time*.03)>0;
-
-  if(flicker){
-
-    ctx.fillStyle = "#fff200";
-
-    ctx.beginPath();
-
-    ctx.arc(
-      x+s*.6,
-      y-s*1.1,
-      s*.13,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-
-  }
-
-  /* shine */
-  ctx.fillStyle = "rgba(255,255,255,.7)";
-
-  ctx.beginPath();
-
-  ctx.arc(
-    x-s*.25,
-    y-s*.25,
-    s*.10,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   DRAW NORMAL FRUIT
-========================================================= */
-
-function drawFruitShape(o,time){
-
-  const x = o.x;
-  const y = o.y;
-  const s = o.size;
-
-  fruitGlow(
-    x,
-    y,
-    s,
-    o.color
-  );
-
-  switch(o.kind){
-
-    case "apple":
-      drawApple(x,y,s);
-      break;
-
-    case "orange":
-      drawOrange(x,y,s);
-      break;
-
-    case "watermelon":
-      drawWatermelon(x,y,s);
-      break;
-
-    case "strawberry":
-      drawStrawberry(x,y,s);
-      break;
-
-    case "banana":
-      drawBanana(x,y,s);
-      break;
-
-    case "kiwi":
-      drawKiwi(x,y,s);
-      break;
-
-    case "pineapple":
-      drawPineapple(x,y,s);
-      break;
-
-    default:
-      drawOrange(x,y,s);
-  }
-}
-
-
-/* =========================================================
-   OBJECT DRAW
-========================================================= */
-
-function drawObject(o,time){
-
-  ctx.save();
-
-  /*
-    IMPORTANT:
-    Force full opacity here.
-    This prevents old transparent canvas states
-    from making the fruits look dim.
-  */
-  ctx.globalAlpha = 1;
-
-  ctx.translate(o.x,o.y);
-
-  if(o.type === "fruit"){
-
-    ctx.rotate(o.rotation);
-
-    ctx.translate(-o.x,-o.y);
-
-    drawFruitShape(o,time);
-
-  }else if(o.type === "gold"){
-
-    ctx.translate(-o.x,-o.y);
-
-    drawGold(
-      o.x,
-      o.y,
-      o.size,
-      time
-    );
-
-  }else if(o.type === "diamond"){
-
-    ctx.translate(-o.x,-o.y);
-
-    drawDiamond(
-      o.x,
-      o.y,
-      o.size,
-      time
-    );
-
-  }else if(o.type === "bomb"){
-
-    ctx.translate(-o.x,-o.y);
-
-    drawBomb(
-      o.x,
-      o.y,
-      o.size,
-      time
-    );
-  }
-
-  ctx.restore();
-}
-
-
-/* =========================================================
-   PARTICLES
-========================================================= */
-
-function createParticles(
-  x,
-  y,
-  color,
-  count=18
-){
-
-  for(let i=0;i<count;i++){
-
-    const angle =
-      Math.random()*Math.PI*2;
-
-    const speed =
-      random(1.5,6);
-
-    particles.push({
-
-      x,
-      y,
-
-      vx:
-        Math.cos(angle)*speed,
-
-      vy:
-        Math.sin(angle)*speed,
-
-      life:1,
-
-      decay:random(.018,.04),
-
-      size:random(2,5),
-
-      color
-    });
-  }
-}
-
-function updateParticles(dt){
-
-  for(let i=particles.length-1;i>=0;i--){
-
-    const p = particles[i];
-
-    p.x += p.vx * dt*.06;
-    p.y += p.vy * dt*.06;
-
-    p.vy += .08 * dt*.06;
-
-    p.life -= p.decay * dt*.06;
-
-    if(p.life <= 0){
-
-      particles.splice(i,1);
-
-      continue;
-    }
-  }
-}
-
-function drawParticles(){
-
-  ctx.save();
-
-  for(const p of particles){
-
-    ctx.globalAlpha =
-      Math.max(0,p.life);
-
-    ctx.fillStyle = p.color;
-
-    ctx.shadowColor = p.color;
-    ctx.shadowBlur = 10;
-
-    ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-  }
-
-  ctx.restore();
-
-  ctx.globalAlpha = 1;
-}
-
-
-/* =========================================================
-   FLOATING TEXT
-========================================================= */
-
-function addText(x,y,text,color="#fff"){
-
-  texts.push({
-
-    x,
-    y,
-
-    text,
-
-    color,
-
-    life:1,
-
-    vy:-.55
-  });
-}
-
-function updateTexts(dt){
-
-  for(let i=texts.length-1;i>=0;i--){
-
-    const t = texts[i];
-
-    t.y += t.vy*dt;
-
-    t.life -= .018*dt;
-
-    if(t.life <= 0){
-
-      texts.splice(i,1);
-    }
-  }
-}
-
-function drawTexts(){
-
-  ctx.save();
-
-  ctx.textAlign = "center";
-  ctx.font = "900 18px Arial";
-
-  for(const t of texts){
-
-    ctx.globalAlpha =
-      Math.max(0,t.life);
-
-    ctx.fillStyle = t.color;
-
-    ctx.shadowColor = t.color;
-    ctx.shadowBlur = 12;
-
-    ctx.fillText(
-      t.text,
-      t.x,
-      t.y
-    );
-  }
-
-  ctx.restore();
-
-  ctx.globalAlpha = 1;
-}
-
-
-/* =========================================================
-   SLASH TRAIL
-========================================================= */
-
-function addSlashPoint(x,y){
-
-  slashTrail.push({
-
-    x,
-    y,
-    life:1
-  });
-
-  if(slashTrail.length > 18){
-    slashTrail.shift();
-  }
-}
-
-function updateSlashTrail(dt){
-
-  for(let i=slashTrail.length-1;i>=0;i--){
-
-    slashTrail[i].life -= .055*dt;
-
-    if(slashTrail[i].life <= 0){
-      slashTrail.splice(i,1);
-    }
-  }
-}
-
-function drawSlashTrail(){
-
-  if(slashTrail.length < 2) return;
-
-  ctx.save();
-
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-
-  for(let i=1;i<slashTrail.length;i++){
-
-    const a = slashTrail[i-1];
-    const b = slashTrail[i];
-
-    const alpha =
-      Math.min(a.life,b.life);
-
-    ctx.globalAlpha =
-      Math.max(0,alpha);
-
-    ctx.strokeStyle =
-      "#ffffff";
-
-    ctx.shadowColor =
-      "#65eaff";
-
-    ctx.shadowBlur = 18;
-
-    ctx.lineWidth =
-      3 + alpha*7;
-
-    ctx.beginPath();
-
-    ctx.moveTo(a.x,a.y);
-    ctx.lineTo(b.x,b.y);
-
-    ctx.stroke();
-  }
-
-  ctx.restore();
-
-  ctx.globalAlpha = 1;
-}
-
-
-/* =========================================================
-   SLICE DETECTION
-========================================================= */
-
-function distancePointToSegment(
-  px,py,
-  x1,y1,
-  x2,y2
-){
-
-  const dx = x2-x1;
-  const dy = y2-y1;
-
-  if(dx===0 && dy===0){
-
-    return Math.hypot(
-      px-x1,
-      py-y1
-    );
-  }
-
-  const t = Math.max(
-    0,
-    Math.min(
-      1,
-      (
-        (px-x1)*dx+
-        (py-y1)*dy
-      ) /
-      (dx*dx+dy*dy)
-    )
-  );
-
-  const x = x1+t*dx;
-  const y = y1+t*dy;
-
-  return Math.hypot(
-    px-x,
-    py-y
-  );
-}
-
-function sliceAt(x1,y1,x2,y2){
-
-  if(!running || paused || gameOver) return;
-
-  let hit = false;
-
-  for(let i=objects.length-1;i>=0;i--){
-
-    const o = objects[i];
-
-    if(o.sliced) continue;
-
-    const distance =
-      distancePointToSegment(
-        o.x,
-        o.y,
-        x1,
-        y1,
-        x2,
-        y2
-      );
-
-    if(distance <= o.size*.9){
-
-      o.sliced = true;
-
-      hit = true;
-
-      if(o.type === "bomb"){
-
-        lives--;
-
-        combo = 0;
-
-        shake = 14;
-
-        createParticles(
-          o.x,
-          o.y,
-          "#ff304f",
-          30
-        );
-
-        addText(
-          o.x,
-          o.y,
-          "-1 LIFE",
-          "#ff405d"
-        );
-
-        bombSound();
-
-        if(lives <= 0){
-
-          endGame();
-          return;
-        }
-
-      }else{
-
-        combo++;
-
-        let points = 0;
-
-        let color = o.color;
-
-        if(o.type === "gold"){
-
-          points = 30;
-
-          color = "#ffd400";
-
-          bonusTimer = 180;
-
-          bonusSound();
-
-        }else if(o.type === "diamond"){
-
-          points = 50;
-
-          color = "#00eaff";
-
-          bonusTimer = 180;
-
-          bonusSound();
-
-        }else{
-
-          points = o.points;
-
-          sliceSound();
-        }
-
-        const multiplier =
-          Math.min(
-            1 + Math.floor(combo/3),
-            8
-          );
-
-        const gained =
-          points * multiplier;
-
-        score += gained;
-
-        if(score > best){
-          best = score;
-        }
-
-        level =
-          Math.min(
-            15,
-            1 + Math.floor(score/100)
-          );
-
-        spawnInterval =
-          Math.max(
-            390,
-            920 - level*35
-          );
-
-        createParticles(
-          o.x,
-          o.y,
-          color,
-          o.type==="diamond" ? 28 : 20
-        );
-
-        addText(
-          o.x,
-          o.y,
-          "+" + gained,
-          color
-        );
-
-        if(combo >= 3){
-
-          addText(
-            o.x,
-            o.y-22,
-            "🔥 x" + multiplier,
-            "#ffe600"
-          );
-        }
-      }
-
-      updateUI();
-    }
-  }
-
-  if(hit){
-    shake = Math.min(10,shake+2);
-  }
-}
-
-
-/* =========================================================
-   UPDATE OBJECTS
-========================================================= */
-
-function updateObjects(dt){
-
-  for(let i=objects.length-1;i>=0;i--){
-
-    const o = objects[i];
-
-    o.age += dt;
-
-    o.x += o.vx * dt*.06;
-
-    o.y += o.vy * dt*.06;
-
-    o.vy += o.gravity * dt;
-
-    o.rotation +=
-      o.rotationSpeed * dt*.06;
-
-    if(o.x < o.size){
-      o.x = o.size;
-      o.vx *= -.9;
-    }
-
-    if(o.x > W-o.size){
-      o.x = W-o.size;
-      o.vx *= -.9;
-    }
-
-    if(
-      o.y > H + o.size*2
-    ){
-
-      if(!o.sliced &&
-         o.type !== "bomb"){
-
-        combo = 0;
-      }
-
-      objects.splice(i,1);
-    }
-  }
-
-  if(combo > 0){
-
-    /*
-      Combo slowly expires when no fruit
-      is sliced for a while.
-    */
-
-    const lastHit =
-      objects.some(o=>o.sliced);
-
-    if(!lastHit){
-      // combo naturally remains until a miss
-    }
-  }
-}
-
-
-/* =========================================================
-   SPAWN UPDATE
-========================================================= */
-
-function updateSpawning(dt){
-
-  spawnTimer += dt;
-
-  if(spawnTimer >= spawnInterval){
-
-    spawnTimer = 0;
-
-    const amount =
-      Math.random() <
-      Math.min(.08+level*.012,.22)
-        ? 2
-        : 1;
-
-    for(let i=0;i<amount;i++){
-      spawnObject();
-    }
-  }
-}
-
-
-/* =========================================================
-   DRAW GAME
-========================================================= */
-
-function drawGame(time){
-
-  ctx.save();
-
-  if(shake > 0){
-
-    const sx =
-      random(-shake,shake);
-
-    const sy =
-      random(-shake,shake);
-
-    ctx.translate(sx,sy);
-
-    shake *= .86;
-
-    if(shake < .2){
-      shake = 0;
-    }
-  }
-
-  drawBackground(time);
-
-  for(const o of objects){
-
-    if(!o.sliced){
-
-      drawObject(
-        o,
-        time
-      );
-    }
-  }
-
-  drawParticles();
-
-  drawSlashTrail();
-
-  drawTexts();
-
-  ctx.restore();
-
-  ctx.globalAlpha = 1;
-}
-
-
-/* =========================================================
-   MAIN LOOP
-========================================================= */
-
-function loop(time){
-
-  if(!running || paused) return;
-
-  let dt =
-    time-lastTime;
-
-  dt = Math.min(dt,32);
-
-  lastTime = time;
-
-  updateSpawning(dt);
-  updateObjects(dt);
-  updateParticles(dt);
-  updateTexts(dt);
-  updateSlashTrail(dt);
-
-  if(bonusTimer > 0){
-
-    bonusTimer -= dt;
-
-    if(bonusTimer <= 0){
-      bonusTimer = 0;
-    }
-  }
-
-  drawGame(time);
-
-  requestAnimationFrame(loop);
-}
-
-
-/* =========================================================
-   POINTER CONTROLS
-========================================================= */
-
-function getPointerPosition(e){
-
-  const rect =
-    canvas.getBoundingClientRect();
-
-  return {
-
-    x:
-      (e.clientX-rect.left) *
-      (W/rect.width),
-
-    y:
-      (e.clientY-rect.top) *
-      (H/rect.height)
-  };
-}
 
 canvas.addEventListener(
-  "pointerdown",
-  e=>{
+"pointerdown",
+event=>{
 
-    if(!running || paused) return;
+if(!running || paused) return;
 
-    pointerDown = true;
+pointerDown=true;
 
-    canvas.setPointerCapture?.(
-      e.pointerId
-    );
+lastPointer =
+getPointerPosition(event);
 
-    const p =
-      getPointerPosition(e);
-
-    lastPointer = p;
-
-    addSlashPoint(
-      p.x,
-      p.y
-    );
-  }
+canvas.setPointerCapture(
+event.pointerId
 );
 
-canvas.addEventListener(
-  "pointermove",
-  e=>{
-
-    if(!pointerDown ||
-       !running ||
-       paused ||
-       !lastPointer) return;
-
-    const p =
-      getPointerPosition(e);
-
-    addSlashPoint(
-      p.x,
-      p.y
-    );
-
-    sliceAt(
-      lastPointer.x,
-      lastPointer.y,
-      p.x,
-      p.y
-    );
-
-    lastPointer = p;
-  }
+}
 );
 
-function pointerUp(){
 
-  pointerDown = false;
-  lastPointer = null;
+canvas.addEventListener(
+"pointermove",
+event=>{
+
+if(!pointerDown ||
+!running ||
+paused) return;
+
+const p =
+getPointerPosition(event);
+
+if(lastPointer){
+
+sliceLine(
+lastPointer.x,
+lastPointer.y,
+p.x,
+p.y
+);
+
+slashes.push({
+
+x1:lastPointer.x,
+y1:lastPointer.y,
+
+x2:p.x,
+y2:p.y,
+
+life:180
+
+});
+
 }
 
-canvas.addEventListener(
-  "pointerup",
-  pointerUp
+lastPointer=p;
+
+}
 );
 
-canvas.addEventListener(
-  "pointercancel",
-  pointerUp
-);
 
 canvas.addEventListener(
-  "pointerleave",
-  ()=>{
-    pointerDown = false;
-    lastPointer = null;
-  }
+"pointerup",
+event=>{
+
+pointerDown=false;
+lastPointer=null;
+
+try{
+
+canvas.releasePointerCapture(
+event.pointerId
+);
+
+}catch(e){}
+
+}
+);
+
+
+canvas.addEventListener(
+"pointercancel",
+()=>{
+pointerDown=false;
+lastPointer=null;
+}
 );
 
 
@@ -3013,48 +2843,52 @@ canvas.addEventListener(
 ========================================================= */
 
 startBtn.addEventListener(
-  "click",
-  startGame
+"click",
+startGame
 );
 
 againBtn.addEventListener(
-  "click",
-  startGame
+"click",
+startGame
 );
 
-resumeBtn.addEventListener(
-  "click",
-  resumeGame
-);
-
-newBtn.addEventListener(
-  "click",
-  startGame
+newGameBtn.addEventListener(
+"click",
+startGame
 );
 
 pauseBtn.addEventListener(
-  "click",
-  togglePause
+"click",
+togglePause
 );
 
+resumeBtn.addEventListener(
+"click",
+togglePause
+);
+
+
 soundBtn.addEventListener(
-  "click",
-  ()=>{
+"click",
+()=>{
 
-    soundOn = !soundOn;
+soundOn=!soundOn;
 
-    localStorage.setItem(
-      "fruitSlashSound",
-      soundOn ? "on" : "off"
-    );
+localStorage.setItem(
+"fruitSlashSound",
+soundOn ? "on" : "off"
+);
 
-    updateSoundButton();
+soundBtn.textContent =
+soundOn
+? "🔊 SOUND ON"
+: "🔇 SOUND OFF";
 
-    if(soundOn){
-      initAudio();
-      beep(700,.08);
-    }
-  }
+if(soundOn){
+beep(650,.07);
+}
+
+}
 );
 
 
@@ -3062,115 +2896,80 @@ soundBtn.addEventListener(
    KEYBOARD
 ========================================================= */
 
-window.addEventListener(
-  "keydown",
-  e=>{
+document.addEventListener(
+"keydown",
+event=>{
 
-    if(
-      e.code === "Space" ||
-      e.key === " "
-    ){
+if(
+event.code==="Space"
+){
 
-      e.preventDefault();
+event.preventDefault();
 
-      if(!running){
-        startGame();
-      }else{
-        togglePause();
-      }
+togglePause();
 
-      return;
-    }
+}
 
-    if(
-      e.key === "r" ||
-      e.key === "R"
-    ){
+if(
+event.key.toLowerCase()==="r"
+){
 
-      startGame();
+startGame();
 
-      return;
-    }
+}
 
-    if(
-      e.key === "m" ||
-      e.key === "M"
-    ){
+if(
+event.key.toLowerCase()==="m"
+){
 
-      soundBtn.click();
+soundBtn.click();
 
-      return;
-    }
+}
 
-    if(
-      e.key === "Escape"
-    ){
-
-      if(running){
-        togglePause();
-      }
-    }
-  }
+}
 );
 
 
 /* =========================================================
-   AUTO PAUSE WHEN TAB HIDDEN
+   AUTO PAUSE
 ========================================================= */
 
 document.addEventListener(
-  "visibilitychange",
-  ()=>{
+"visibilitychange",
+()=>{
 
-    if(
-      document.hidden &&
-      running &&
-      !paused &&
-      !gameOver
-    ){
+if(
+document.hidden &&
+running &&
+!paused
+){
 
-      pauseGame();
-    }
-  }
+togglePause();
+
+}
+
+}
 );
 
 
-/* =========================================================
-   INITIAL DRAW
-========================================================= */
+/* INITIAL UI */
 
-function initialDraw(){
+updateUI();
 
-  drawBackground(
-    performance.now()
-  );
+soundBtn.textContent =
+soundOn
+? "🔊 SOUND ON"
+: "🔇 SOUND OFF";
 
-  /*
-    Add two visible sample fruits
-    behind the start screen so the player
-    immediately sees the bright graphics.
-  */
 
-  drawApple(
-    W*.28,
-    H*.58,
-    36
-  );
+/*
+IMPORTANT:
+Draw a visible test frame immediately.
+This guarantees the canvas is rendering
+before the player starts.
+*/
 
-  drawPineapple(
-    W*.50,
-    H*.42,
-    38
-  );
-
-  drawWatermelon(
-    W*.72,
-    H*.62,
-    38
-  );
-}
-
-initialDraw();
+draw();
 
 </script>
 
