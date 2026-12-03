@@ -2,18 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
 
 <title>Color Rush - Fast Reaction Game | GameRush</title>
 
-<meta name="description" content="Play Color Rush, a fast and addictive reaction game on GameRush. Match the target color, build combos, beat your high score and survive the increasing speed.">
-<meta name="robots" content="index, follow">
+<meta name="description" content="Play Color Rush free on GameRush. Match the correct color, build huge combos, survive increasing speed and beat your high score.">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/color-rush.html">
 
 <meta property="og:title" content="Color Rush - GameRush">
-<meta property="og:description" content="How fast can you match the colors? Play Color Rush free on GameRush.">
+<meta property="og:description" content="Match colors, build combos and beat your high score in Color Rush.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agupta732-cyber.github.io/gamerush/color-rush.html">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
 
 <style>
 *{
@@ -22,60 +32,86 @@
   padding:0;
 }
 
+:root{
+  --cyan:#00f5ff;
+  --pink:#ff3cac;
+  --green:#39ff88;
+  --yellow:#ffe600;
+  --purple:#a855f7;
+  --orange:#ff8a00;
+  --red:#ff3b5c;
+  --bg:#050711;
+  --panel:#0d1228;
+}
+
 body{
   min-height:100vh;
   font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(circle at 20% 10%,rgba(0,255,255,.12),transparent 30%),
-    radial-gradient(circle at 80% 90%,rgba(255,0,180,.12),transparent 30%),
-    #070914;
   color:#fff;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(0,245,255,.13),transparent 28%),
+    radial-gradient(circle at 90% 20%,rgba(255,60,172,.12),transparent 30%),
+    radial-gradient(circle at 50% 100%,rgba(168,85,247,.12),transparent 35%),
+    var(--bg);
   overflow-x:hidden;
 }
 
 header{
-  width:100%;
-  padding:18px 20px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:15px 18px;
+  background:rgba(4,7,18,.88);
   border-bottom:1px solid rgba(255,255,255,.08);
-  background:rgba(5,7,18,.85);
-  backdrop-filter:blur(12px);
+  backdrop-filter:blur(14px);
 }
 
 .header-inner{
-  max-width:1050px;
+  max-width:1100px;
   margin:auto;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:15px;
+  gap:12px;
 }
 
 .logo{
-  font-size:24px;
-  font-weight:900;
-  color:#00f5ff;
+  color:var(--cyan);
   text-decoration:none;
-  text-shadow:0 0 15px rgba(0,245,255,.5);
+  font-size:23px;
+  font-weight:900;
+  text-shadow:0 0 18px rgba(0,245,255,.5);
 }
 
-.home{
+.nav{
+  display:flex;
+  gap:8px;
+}
+
+.nav a{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 15px;
+  border-radius:11px;
   color:#cbd5e1;
   text-decoration:none;
   font-size:14px;
-  padding:9px 14px;
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;
+  font-weight:700;
+  border:1px solid rgba(255,255,255,.1);
+  background:#0d1226;
 }
 
-.home:hover{
+.nav a:hover{
   color:#fff;
-  border-color:#00f5ff;
+  border-color:var(--cyan);
 }
 
 main{
-  max-width:1050px;
+  max-width:1100px;
   margin:auto;
-  padding:25px 15px 50px;
+  padding:25px 14px 50px;
 }
 
 .title{
@@ -84,230 +120,446 @@ main{
 }
 
 .title h1{
-  font-size:clamp(30px,6vw,52px);
-  margin-bottom:8px;
-  font-weight:900;
+  font-size:clamp(32px,7vw,58px);
+  font-weight:1000;
+  letter-spacing:-1px;
+  margin-bottom:7px;
+  background:linear-gradient(90deg,#00f5ff,#fff,#ff3cac,#ffe600);
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
 .title p{
   color:#94a3b8;
+  font-size:15px;
 }
 
 .game-box{
-  max-width:700px;
-  margin:25px auto;
-  background:rgba(13,17,38,.88);
+  width:min(760px,100%);
+  margin:24px auto;
+  padding:16px;
+  border-radius:25px;
+  background:linear-gradient(
+    145deg,
+    rgba(18,24,55,.96),
+    rgba(7,10,25,.96)
+  );
   border:1px solid rgba(255,255,255,.1);
-  border-radius:24px;
-  padding:18px;
-  box-shadow:0 20px 70px rgba(0,0,0,.4);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.5),
+    0 0 50px rgba(0,245,255,.04);
 }
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-bottom:15px;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  margin-bottom:12px;
 }
 
 .stat{
-  background:#0a0f25;
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:14px;
-  padding:11px 5px;
+  min-width:0;
+  padding:10px 4px;
+  border-radius:13px;
   text-align:center;
+  background:#080d20;
+  border:1px solid rgba(255,255,255,.07);
 }
 
 .stat small{
   display:block;
   color:#64748b;
-  font-size:11px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.6px;
   text-transform:uppercase;
-  margin-bottom:5px;
+  margin-bottom:4px;
 }
 
 .stat strong{
-  font-size:20px;
+  display:block;
+  font-size:19px;
 }
 
 #game{
   position:relative;
   width:100%;
-  height:520px;
-  min-height:420px;
+  height:570px;
   overflow:hidden;
-  border-radius:20px;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.1);
   background:
-    radial-gradient(circle at center,rgba(20,30,70,.7),#050713 70%);
-  border:1px solid rgba(255,255,255,.08);
-  user-select:none;
+    radial-gradient(circle at 50% 50%,rgba(35,48,100,.35),transparent 50%),
+    linear-gradient(135deg,#050818,#090c20);
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,.5),
+    0 0 35px rgba(0,245,255,.04);
   touch-action:manipulation;
+  user-select:none;
 }
 
-.target{
+#game.playing{
+  cursor:crosshair;
+}
+
+.grid{
   position:absolute;
-  border-radius:50%;
-  cursor:pointer;
-  transform:translate(-50%,-50%) scale(1);
-  transition:transform .08s ease;
-  box-shadow:0 0 25px currentColor,0 0 55px currentColor;
+  inset:0;
+  opacity:.14;
+  background-image:
+    linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
 }
 
-.target:active{
-  transform:translate(-50%,-50%) scale(.85);
-}
-
-.target-inner{
+.scan{
   position:absolute;
-  inset:8px;
-  border-radius:50%;
-  background:rgba(255,255,255,.14);
-  border:2px solid rgba(255,255,255,.55);
+  left:0;
+  right:0;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(0,245,255,.5),
+    transparent
+  );
+  box-shadow:0 0 15px rgba(0,245,255,.6);
+  animation:scan 4s linear infinite;
+  pointer-events:none;
 }
 
-.ring{
+@keyframes scan{
+  from{top:-5%}
+  to{top:105%}
+}
+
+#prompt{
   position:absolute;
   left:50%;
-  top:50%;
-  width:100%;
-  height:100%;
+  top:20px;
+  transform:translateX(-50%);
+  z-index:8;
+  min-width:220px;
+  text-align:center;
+  padding:10px 18px;
+  border-radius:15px;
+  background:rgba(4,7,20,.78);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(10px);
+}
+
+#prompt small{
+  display:block;
+  color:#94a3b8;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+
+#prompt strong{
+  font-size:24px;
+  letter-spacing:1px;
+}
+
+#targetArea{
+  position:absolute;
+  inset:85px 0 0;
+}
+
+.orb{
+  position:absolute;
+  width:var(--size);
+  height:var(--size);
+  left:var(--x);
+  top:var(--y);
   transform:translate(-50%,-50%);
   border-radius:50%;
-  border:3px solid rgba(255,255,255,.8);
-  animation:shrink 1.4s linear forwards;
+  border:3px solid rgba(255,255,255,.7);
+  background:var(--color);
+  box-shadow:
+    0 0 12px var(--color),
+    0 0 30px var(--color),
+    0 0 65px color-mix(in srgb,var(--color) 45%,transparent);
+  cursor:pointer;
+  z-index:4;
+  transition:transform .12s ease,filter .12s ease;
+  animation:orbIn .18s ease-out;
 }
 
-@keyframes shrink{
-  from{transform:translate(-50%,-50%) scale(1);opacity:1}
-  to{transform:translate(-50%,-50%) scale(.15);opacity:0}
+.orb:hover{
+  transform:translate(-50%,-50%) scale(1.08);
+  filter:brightness(1.2);
 }
 
-.target-text{
+.orb:active{
+  transform:translate(-50%,-50%) scale(.86);
+}
+
+.orb::before{
+  content:"";
+  position:absolute;
+  inset:9%;
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      rgba(255,255,255,.95),
+      rgba(255,255,255,.22) 18%,
+      transparent 35%
+    );
+}
+
+.orb::after{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.18);
+  animation:orbPulse 1s ease-in-out infinite;
+}
+
+@keyframes orbIn{
+  from{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.3);
+  }
+  to{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+  }
+}
+
+@keyframes orbPulse{
+  0%,100%{transform:scale(.94);opacity:.35}
+  50%{transform:scale(1.06);opacity:.8}
+}
+
+.orb-label{
   position:absolute;
   inset:0;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-weight:900;
-  font-size:13px;
   color:#fff;
-  text-shadow:0 1px 5px #000;
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:.5px;
+  text-shadow:0 2px 5px rgba(0,0,0,.8);
   pointer-events:none;
 }
 
 #message{
   position:absolute;
   inset:0;
+  z-index:50;
   display:flex;
   align-items:center;
   justify-content:center;
   flex-direction:column;
   text-align:center;
   padding:25px;
-  background:rgba(3,5,15,.58);
-  backdrop-filter:blur(4px);
-  z-index:20;
+  background:rgba(3,5,15,.7);
+  backdrop-filter:blur(8px);
 }
 
 #message h2{
-  font-size:34px;
+  font-size:38px;
   margin-bottom:10px;
 }
 
 #message p{
+  max-width:460px;
   color:#aab5c7;
-  line-height:1.6;
-  max-width:450px;
+  line-height:1.65;
 }
 
-.btn{
+.primary{
+  min-height:48px;
+  padding:13px 24px;
   border:0;
-  margin-top:20px;
-  padding:14px 25px;
-  border-radius:13px;
-  font-size:16px;
-  font-weight:800;
+  border-radius:14px;
+  color:#021014;
+  background:linear-gradient(135deg,#00f5ff,#39ff88);
+  font-size:15px;
+  font-weight:1000;
   cursor:pointer;
-  color:#031016;
-  background:#00f5ff;
-  box-shadow:0 0 25px rgba(0,245,255,.35);
+  box-shadow:0 0 28px rgba(0,245,255,.25);
 }
 
-.btn:hover{
+.primary:hover{
   transform:translateY(-2px);
+  filter:brightness(1.08);
 }
 
-.controls{
+.action-row{
   display:flex;
   justify-content:center;
-  gap:10px;
-  margin-top:15px;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:13px;
 }
 
-.secondary{
-  background:#151b36;
+.action{
+  min-width:115px;
+  min-height:46px;
+  padding:10px 16px;
+  border-radius:13px;
   color:#fff;
+  background:#111832;
   border:1px solid rgba(255,255,255,.1);
-  box-shadow:none;
+  font-weight:800;
+  cursor:pointer;
 }
 
-.combo{
+.action:hover{
+  border-color:var(--cyan);
+  background:#17203e;
+}
+
+#powerBar{
+  height:6px;
+  margin:11px 2px 0;
+  border-radius:20px;
+  overflow:hidden;
+  background:#080d1c;
+}
+
+#powerFill{
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#00f5ff,#39ff88,#ffe600);
+  box-shadow:0 0 12px rgba(0,245,255,.6);
+  transition:width .2s ease;
+}
+
+.powerup{
+  position:absolute;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  cursor:pointer;
+  z-index:7;
+  background:linear-gradient(135deg,#fff,#d9e8ff);
+  border:3px solid #fff;
+  box-shadow:0 0 20px rgba(255,255,255,.8);
+  animation:powerSpin 1.5s linear infinite;
+}
+
+@keyframes powerSpin{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(180deg) scale(1.12)}
+  100%{transform:rotate(360deg) scale(1)}
+}
+
+.floating{
+  position:absolute;
+  z-index:20;
+  pointer-events:none;
+  font-weight:1000;
+  font-size:20px;
+  animation:floatUp .8s ease forwards;
+}
+
+@keyframes floatUp{
+  from{
+    opacity:1;
+    transform:translate(-50%,0) scale(.8);
+  }
+  to{
+    opacity:0;
+    transform:translate(-50%,-65px) scale(1.2);
+  }
+}
+
+.combo-pop{
   position:absolute;
   left:50%;
-  top:45%;
-  transform:translate(-50%,-50%) scale(.7);
-  font-size:28px;
-  font-weight:900;
+  top:48%;
+  z-index:30;
   pointer-events:none;
-  z-index:15;
-  opacity:0;
-}
-
-.combo.show{
-  animation:comboPop .65s ease forwards;
+  font-size:32px;
+  font-weight:1000;
+  transform:translate(-50%,-50%);
+  animation:comboPop .8s ease forwards;
 }
 
 @keyframes comboPop{
   0%{
     opacity:0;
-    transform:translate(-50%,-50%) scale(.6);
+    transform:translate(-50%,-50%) scale(.5);
   }
-  35%{
+  30%{
     opacity:1;
-    transform:translate(-50%,-65%) scale(1.2);
+    transform:translate(-50%,-70%) scale(1.25);
   }
   100%{
     opacity:0;
-    transform:translate(-50%,-100%) scale(1);
+    transform:translate(-50%,-115%) scale(1);
   }
 }
 
-.hit{
+.flash{
+  animation:flash .18s ease;
+}
+
+@keyframes flash{
+  0%{box-shadow:inset 0 0 0 rgba(255,255,255,0)}
+  50%{box-shadow:inset 0 0 100px rgba(255,255,255,.16)}
+  100%{box-shadow:inset 0 0 0 rgba(255,255,255,0)}
+}
+
+.shake{
+  animation:shake .22s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:translate(0)}
+  25%{transform:translate(5px,-3px)}
+  50%{transform:translate(-5px,3px)}
+  75%{transform:translate(3px,2px)}
+}
+
+.particle{
   position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
   pointer-events:none;
-  font-size:18px;
-  font-weight:900;
-  animation:hitFloat .7s ease forwards;
-  z-index:16;
+  z-index:25;
+  animation:particle .7s ease-out forwards;
 }
 
-@keyframes hitFloat{
-  0%{
+@keyframes particle{
+  from{
     opacity:1;
-    transform:translate(-50%,0) scale(1);
+    transform:translate(0,0) scale(1);
   }
-  100%{
+  to{
     opacity:0;
-    transform:translate(-50%,-55px) scale(1.2);
+    transform:translate(var(--dx),var(--dy)) scale(.1);
   }
+}
+
+.tip{
+  text-align:center;
+  color:#64748b;
+  font-size:12px;
+  margin-top:10px;
 }
 
 .info{
-  max-width:850px;
+  max-width:900px;
   margin:40px auto 0;
-  padding:25px;
-  border-radius:20px;
-  background:rgba(13,17,38,.65);
+  padding:26px;
+  border-radius:22px;
+  background:rgba(13,17,38,.68);
   border:1px solid rgba(255,255,255,.08);
 }
 
@@ -324,55 +576,53 @@ main{
 .info ul{
   padding-left:20px;
   color:#aab5c7;
-  line-height:1.8;
+  line-height:1.9;
 }
 
 footer{
+  padding:28px 15px;
   text-align:center;
   color:#64748b;
-  padding:25px;
   font-size:13px;
 }
 
 footer a{
   color:#94a3b8;
   text-decoration:none;
-  margin:0 6px;
+  margin:0 7px;
 }
 
-@media(max-width:600px){
+footer a:hover{
+  color:#fff;
+}
+
+@media(max-width:650px){
+
   header{
-    padding:14px;
+    padding:12px;
   }
 
   .logo{
-    font-size:20px;
+    font-size:19px;
   }
 
-  .home{
+  .nav a{
+    min-height:42px;
+    padding:0 11px;
     font-size:12px;
-    padding:8px 10px;
   }
 
   main{
-    padding:20px 10px 40px;
+    padding:18px 8px 40px;
   }
 
   .game-box{
-    padding:10px;
-    border-radius:18px;
+    padding:9px;
+    border-radius:20px;
   }
 
   .stats{
-    gap:6px;
-  }
-
-  .stat{
-    padding:9px 2px;
-  }
-
-  .stat small{
-    font-size:9px;
+    grid-template-columns:repeat(3,1fr);
   }
 
   .stat strong{
@@ -380,12 +630,45 @@ footer a{
   }
 
   #game{
-    height:500px;
-    min-height:400px;
+    height:560px;
+  }
+
+  #prompt{
+    top:13px;
+    min-width:190px;
+  }
+
+  #prompt strong{
+    font-size:20px;
+  }
+
+  .orb{
+    border-width:2px;
+  }
+
+  .action{
+    flex:1 1 30%;
+    min-width:95px;
   }
 
   .info{
     padding:20px;
+  }
+}
+
+@media(max-width:390px){
+
+  #game{
+    height:520px;
+  }
+
+  .title h1{
+    font-size:35px;
+  }
+
+  .action{
+    min-width:85px;
+    padding:9px;
   }
 }
 </style>
@@ -395,21 +678,29 @@ footer a{
 
 <header>
   <div class="header-inner">
-    <a class="logo" href="index.html">🎮 GameRush</a>
-    <a class="home" href="index.html">← All Games</a>
+
+    <a class="logo" href="index.html">
+      🎮 GameRush
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">← All Games</a>
+    </nav>
+
   </div>
 </header>
 
 <main>
 
-  <div class="title">
+  <section class="title">
     <h1>🌈 Color Rush</h1>
-    <p>Match the target color as fast as you can!</p>
-  </div>
+    <p>Think fast. Tap faster. Build the biggest combo.</p>
+  </section>
 
   <section class="game-box">
 
     <div class="stats">
+
       <div class="stat">
         <small>Score</small>
         <strong id="score">0</strong>
@@ -422,32 +713,77 @@ footer a{
 
       <div class="stat">
         <small>Combo</small>
-        <strong id="comboStat">0</strong>
+        <strong id="combo">0</strong>
+      </div>
+
+      <div class="stat">
+        <small>Level</small>
+        <strong id="level">1</strong>
+      </div>
+
+      <div class="stat">
+        <small>Lives</small>
+        <strong id="lives">3</strong>
       </div>
 
       <div class="stat">
         <small>Time</small>
-        <strong id="time">30</strong>
+        <strong id="time">45</strong>
       </div>
+
     </div>
 
     <div id="game">
 
+      <div class="grid"></div>
+      <div class="scan"></div>
+
+      <div id="prompt">
+        <small>TAP THIS COLOR</small>
+        <strong id="promptText">CYAN</strong>
+      </div>
+
+      <div id="targetArea"></div>
+
       <div id="message">
-        <h2>Ready?</h2>
+
+        <h2>🌈 Color Rush</h2>
+
         <p>
-          Tap the target with the color shown above it.
-          Be fast — the targets get smaller and the game gets harder.
+          Find the correct color and tap it before time runs out.
+          Build combos, collect power-ups and survive the speed increase.
         </p>
 
-        <button class="btn" id="startBtn">START GAME</button>
+        <button class="primary" id="startBtn">
+          START RUSH
+        </button>
+
       </div>
 
     </div>
 
-    <div class="controls">
-      <button class="btn secondary" id="pauseBtn">⏸ Pause</button>
-      <button class="btn secondary" id="restartBtn">↻ Restart</button>
+    <div id="powerBar">
+      <div id="powerFill"></div>
+    </div>
+
+    <div class="action-row">
+
+      <button class="action" id="pauseBtn">
+        ⏸ Pause
+      </button>
+
+      <button class="action" id="restartBtn">
+        ↻ Restart
+      </button>
+
+      <button class="action" id="soundBtn">
+        🔊 Sound
+      </button>
+
+    </div>
+
+    <div class="tip">
+      Keyboard: 1–6 = select color • P = pause • R = restart
     </div>
 
   </section>
@@ -457,27 +793,32 @@ footer a{
     <h2>How to Play Color Rush</h2>
 
     <p>
-      Color Rush is a fast reaction game where your goal is to find and
-      tap the correct colored target before time runs out. Every successful
-      hit increases your score and can build a combo.
+      Color Rush is a fast reaction arcade game. At the top of the game
+      screen you will see the color you need to find. Tap the matching
+      glowing orb as quickly as possible.
     </p>
 
     <p>
-      As your score increases, targets become smaller and the game becomes
-      faster. Try to maintain a long combo and beat your personal high score.
+      Correct hits increase your combo and multiplier. Wrong taps cost a
+      life. As the level increases, more colors appear and the targets
+      become smaller and faster.
     </p>
 
     <h2>Game Features</h2>
 
     <ul>
-      <li>Fast reaction-based gameplay</li>
-      <li>Increasing difficulty</li>
-      <li>Combo scoring system</li>
-      <li>30-second challenge</li>
-      <li>Personal best score saved on your device</li>
-      <li>Touch-friendly mobile controls</li>
-      <li>Keyboard and mouse support</li>
-      <li>Works directly in your browser</li>
+      <li>Fast color-matching arcade gameplay</li>
+      <li>45-second survival challenge</li>
+      <li>Multiple targets and increasing difficulty</li>
+      <li>Combo and multiplier scoring</li>
+      <li>Lives system</li>
+      <li>Random power-ups</li>
+      <li>Animated particles and screen effects</li>
+      <li>Sound effects with mute option</li>
+      <li>Keyboard, mouse and touch support</li>
+      <li>Personal high score saved on your device</li>
+      <li>Mobile-friendly controls</li>
+      <li>No download required</li>
     </ul>
 
   </section>
@@ -485,73 +826,82 @@ footer a{
 </main>
 
 <footer>
+
   © 2026 GameRush
+
   <br><br>
+
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="privacy.html">Privacy</a>
   <a href="terms.html">Terms</a>
+
 </footer>
 
 <script>
 const game = document.getElementById("game");
+const targetArea = document.getElementById("targetArea");
 const message = document.getElementById("message");
 
 const scoreEl = document.getElementById("score");
 const bestEl = document.getElementById("best");
-const comboEl = document.getElementById("comboStat");
+const comboEl = document.getElementById("combo");
+const levelEl = document.getElementById("level");
+const livesEl = document.getElementById("lives");
 const timeEl = document.getElementById("time");
+
+const promptText = document.getElementById("promptText");
+const powerFill = document.getElementById("powerFill");
 
 const startBtn = document.getElementById("startBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const restartBtn = document.getElementById("restartBtn");
+const soundBtn = document.getElementById("soundBtn");
+
+const colors = [
+  {name:"CYAN",value:"#00f5ff"},
+  {name:"PINK",value:"#ff3cac"},
+  {name:"GREEN",value:"#39ff88"},
+  {name:"YELLOW",value:"#ffe600"},
+  {name:"PURPLE",value:"#a855f7"},
+  {name:"ORANGE",value:"#ff8a00"}
+];
 
 let score = 0;
 let best = Number(localStorage.getItem("colorRushBest") || 0);
+
 let combo = 0;
-let time = 30;
+let level = 1;
+let lives = 3;
+let time = 45;
+let power = 0;
 
 let playing = false;
 let paused = false;
+let soundOn = true;
 
 let timer = null;
-let target = null;
+let targetTimer = null;
+let powerTimer = null;
 
-let colors = [
-  {
-    name:"CYAN",
-    value:"#00f5ff"
-  },
-  {
-    name:"PINK",
-    value:"#ff3cac"
-  },
-  {
-    name:"GREEN",
-    value:"#39ff88"
-  },
-  {
-    name:"YELLOW",
-    value:"#ffe600"
-  },
-  {
-    name:"PURPLE",
-    value:"#a855f7"
-  },
-  {
-    name:"ORANGE",
-    value:"#ff8a00"
-  }
-];
-
+let currentColor = null;
 let audioContext = null;
 
-function sound(freq,duration=.06,type="sine"){
+bestEl.textContent = best;
+
+function beep(freq=400,duration=.06,type="sine"){
+
+  if(!soundOn) return;
 
   try{
 
     if(!audioContext){
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      audioContext =
+        new(window.AudioContext || window.webkitAudioContext)();
+    }
+
+    if(audioContext.state === "suspended"){
+      audioContext.resume();
     }
 
     const osc = audioContext.createOscillator();
@@ -560,7 +910,11 @@ function sound(freq,duration=.06,type="sine"){
     osc.type = type;
     osc.frequency.value = freq;
 
-    gain.gain.setValueAtTime(.07,audioContext.currentTime);
+    gain.gain.setValueAtTime(
+      .07,
+      audioContext.currentTime
+    );
+
     gain.gain.exponentialRampToValueAtTime(
       .001,
       audioContext.currentTime + duration
@@ -570,9 +924,13 @@ function sound(freq,duration=.06,type="sine"){
     gain.connect(audioContext.destination);
 
     osc.start();
-    osc.stop(audioContext.currentTime + duration);
+
+    osc.stop(
+      audioContext.currentTime + duration
+    );
 
   }catch(e){}
+
 }
 
 function updateStats(){
@@ -580,26 +938,50 @@ function updateStats(){
   scoreEl.textContent = score;
   bestEl.textContent = best;
   comboEl.textContent = combo;
+  levelEl.textContent = level;
+  livesEl.textContent = lives;
   timeEl.textContent = time;
+
+  powerFill.style.width =
+    Math.min(100,power) + "%";
+
+}
+
+function randomColor(){
+
+  return colors[
+    Math.floor(Math.random()*colors.length)
+  ];
 
 }
 
 function startGame(){
 
   clearInterval(timer);
+  clearTimeout(targetTimer);
+  clearTimeout(powerTimer);
+
+  targetArea.innerHTML = "";
 
   score = 0;
   combo = 0;
-  time = 30;
+  level = 1;
+  lives = 3;
+  time = 45;
+  power = 0;
 
   playing = true;
   paused = false;
 
-  message.style.display = "none";
+  game.classList.add("playing");
+
   pauseBtn.textContent = "⏸ Pause";
 
+  message.style.display = "none";
+
   updateStats();
-  spawnTarget();
+
+  nextRound();
 
   timer = setInterval(()=>{
 
@@ -610,24 +992,27 @@ function startGame(){
     updateStats();
 
     if(time <= 0){
-      endGame();
+
+      endGame("TIME UP");
+
     }
 
   },1000);
 
 }
 
-function endGame(){
+function endGame(reason){
 
   playing = false;
   paused = false;
 
   clearInterval(timer);
+  clearTimeout(targetTimer);
+  clearTimeout(powerTimer);
 
-  if(target){
-    target.remove();
-    target = null;
-  }
+  targetArea.innerHTML = "";
+
+  game.classList.remove("playing");
 
   if(score > best){
 
@@ -643,204 +1028,565 @@ function endGame(){
   updateStats();
 
   message.innerHTML = `
-    <h2>🔥 Time's Up!</h2>
+    <h2>🔥 ${reason}</h2>
 
     <p>
-      Your score: <strong>${score}</strong><br>
-      Best score: <strong>${best}</strong>
+      Score: <strong>${score}</strong><br>
+      Best: <strong>${best}</strong><br>
+      Level: <strong>${level}</strong><br>
+      Best Combo: <strong>${combo}</strong>
     </p>
 
-    <button class="btn" id="playAgain">
+    <button class="primary" id="againBtn">
       PLAY AGAIN
     </button>
   `;
 
   message.style.display = "flex";
 
-  document.getElementById("playAgain")
+  document
+    .getElementById("againBtn")
     .addEventListener("click",startGame);
 
-  sound(180,.18,"sawtooth");
+  beep(150,.2,"sawtooth");
 
 }
 
-function spawnTarget(){
+function nextRound(){
 
   if(!playing || paused) return;
 
-  if(target){
-    target.remove();
-  }
+  targetArea.innerHTML = "";
 
-  const targetData =
-    colors[Math.floor(Math.random()*colors.length)];
+  currentColor = randomColor();
 
-  const difficulty =
-    Math.min(score,120);
+  promptText.textContent =
+    currentColor.name;
 
-  const size =
-    Math.max(
-      42,
-      100 - difficulty * .45
+  promptText.style.color =
+    currentColor.value;
+
+  const targetCount =
+    Math.min(
+      6,
+      2 + Math.floor((level-1)/2)
     );
 
-  const x =
-    Math.random() * (game.clientWidth - size - 30)
-    + size/2 + 15;
+  const choices = [currentColor];
 
-  const y =
-    Math.random() * (game.clientHeight - size - 30)
-    + size/2 + 15;
+  while(choices.length < targetCount){
 
-  target = document.createElement("div");
+    const c = randomColor();
 
-  target.className = "target";
-
-  target.style.width = size + "px";
-  target.style.height = size + "px";
-
-  target.style.left = x + "px";
-  target.style.top = y + "px";
-
-  target.style.color = targetData.value;
-  target.style.background = targetData.value;
-
-  target.innerHTML = `
-    <div class="target-inner"></div>
-    <div class="ring"></div>
-    <div class="target-text">
-      ${targetData.name}
-    </div>
-  `;
-
-  game.appendChild(target);
-
-  target.addEventListener("pointerdown",hitTarget);
-
-  const timeout =
-    Math.max(
-      700,
-      1600 - score * 8
-    );
-
-  target._timeout = setTimeout(()=>{
-
-    if(target){
-      combo = 0;
-      updateStats();
-      spawnTarget();
+    if(!choices.some(x => x.name === c.name)){
+      choices.push(c);
     }
 
-  },timeout);
+  }
+
+  shuffle(choices);
+
+  choices.forEach((color,index)=>{
+
+    createOrb(color,index,choices.length);
+
+  });
+
+  const speed =
+    Math.max(
+      700,
+      1900 - level*90 - combo*12
+    );
+
+  targetTimer = setTimeout(()=>{
+
+    if(!playing || paused) return;
+
+    loseLife();
+
+  },speed);
+
+  maybeSpawnPowerup();
 
 }
 
-function hitTarget(e){
+function createOrb(color,index,total){
+
+  const orb =
+    document.createElement("div");
+
+  orb.className = "orb";
+
+  const areaWidth = targetArea.clientWidth;
+  const areaHeight = targetArea.clientHeight;
+
+  const size =
+    Math.max(
+      52,
+      92 - level*4
+    );
+
+  let x;
+  let y;
+
+  let safe = false;
+
+  for(let tries=0;tries<30;tries++){
+
+    x =
+      Math.random() *
+      Math.max(50,areaWidth-size-30)
+      + size/2 + 15;
+
+    y =
+      Math.random() *
+      Math.max(50,areaHeight-size-30)
+      + size/2 + 15;
+
+    safe = true;
+
+    for(const existing of targetArea.children){
+
+      const dx =
+        x - parseFloat(existing.style.left);
+
+      const dy =
+        y - parseFloat(existing.style.top);
+
+      const distance =
+        Math.sqrt(dx*dx + dy*dy);
+
+      if(distance < size*1.15){
+
+        safe = false;
+        break;
+
+      }
+
+    }
+
+    if(safe) break;
+
+  }
+
+  orb.style.setProperty(
+    "--size",
+    size + "px"
+  );
+
+  orb.style.setProperty(
+    "--x",
+    x + "px"
+  );
+
+  orb.style.setProperty(
+    "--y",
+    y + "px"
+  );
+
+  orb.style.setProperty(
+    "--color",
+    color.value
+  );
+
+  orb.dataset.color = color.name;
+
+  orb.innerHTML =
+    `<span class="orb-label">${color.name}</span>`;
+
+  orb.addEventListener(
+    "pointerdown",
+    handleOrb
+  );
+
+  targetArea.appendChild(orb);
+
+}
+
+function handleOrb(e){
 
   e.preventDefault();
 
   if(!playing || paused) return;
 
-  clearTimeout(target._timeout);
+  const orb = e.currentTarget;
+
+  clearTimeout(targetTimer);
+
+  const chosen =
+    orb.dataset.color;
+
+  if(chosen === currentColor.name){
+
+    correctHit(orb);
+
+  }else{
+
+    wrongHit(orb);
+
+  }
+
+}
+
+function correctHit(orb){
 
   const rect =
-    target.getBoundingClientRect();
+    orb.getBoundingClientRect();
 
   const gameRect =
     game.getBoundingClientRect();
 
-  const hitX =
-    rect.left - gameRect.left + rect.width/2;
+  const x =
+    rect.left -
+    gameRect.left +
+    rect.width/2;
 
-  const hitY =
-    rect.top - gameRect.top + rect.height/2;
+  const y =
+    rect.top -
+    gameRect.top +
+    rect.height/2;
 
-  target.remove();
-  target = null;
+  const multiplier =
+    Math.min(
+      5,
+      1 + Math.floor(combo/5)
+    );
 
-  combo++;
-
-  let points = 10;
-
-  if(combo >= 5){
-    points += 5;
-  }
-
-  if(combo >= 10){
-    points += 10;
-  }
-
-  if(combo >= 20){
-    points += 20;
-  }
+  const points =
+    10 * multiplier +
+    level;
 
   score += points;
+  combo++;
+
+  power =
+    Math.min(
+      100,
+      power + 9
+    );
+
+  if(combo % 8 === 0){
+
+    level++;
+
+    time =
+      Math.min(
+        45,
+        time + 2
+      );
+
+    showCombo(
+      "LEVEL " + level + "!"
+    );
+
+    beep(700,.1,"triangle");
+    beep(900,.1,"triangle");
+
+  }else if(combo >= 3){
+
+    showCombo(
+      combo + "x COMBO!"
+    );
+
+  }
 
   if(score > best){
+
     best = score;
+
     localStorage.setItem(
       "colorRushBest",
       best
     );
+
   }
 
-  updateStats();
-
-  createHitText(
-    "+" + points,
-    hitX,
-    hitY
+  createParticles(
+    x,
+    y,
+    currentColor.value
   );
 
-  if(combo >= 3){
-    showCombo();
-  }
+  floatingText(
+    "+" + points + "  x" + multiplier,
+    x,
+    y,
+    currentColor.value
+  );
 
-  sound(
-    350 + combo * 12,
+  game.classList.remove("flash");
+  void game.offsetWidth;
+  game.classList.add("flash");
+
+  beep(
+    400 + combo*16,
     .055,
     "sine"
   );
 
-  spawnTarget();
+  if(power >= 100){
+
+    power = 0;
+
+    activatePower();
+
+  }
+
+  updateStats();
+
+  nextRound();
 
 }
 
-function createHitText(text,x,y){
+function wrongHit(orb){
+
+  combo = 0;
+
+  lives--;
+
+  game.classList.remove("shake");
+  void game.offsetWidth;
+  game.classList.add("shake");
+
+  floatingText(
+    "WRONG!",
+    parseFloat(orb.style.left),
+    parseFloat(orb.style.top),
+    "#ff3b5c"
+  );
+
+  createParticles(
+    parseFloat(orb.style.left),
+    parseFloat(orb.style.top),
+    "#ff3b5c"
+  );
+
+  beep(120,.12,"square");
+
+  updateStats();
+
+  if(lives <= 0){
+
+    endGame("NO LIVES");
+
+    return;
+
+  }
+
+  clearTimeout(targetTimer);
+
+  nextRound();
+
+}
+
+function loseLife(){
+
+  if(!playing || paused) return;
+
+  combo = 0;
+  lives--;
+
+  game.classList.remove("shake");
+  void game.offsetWidth;
+  game.classList.add("shake");
+
+  floatingText(
+    "TOO SLOW!",
+    game.clientWidth/2,
+    game.clientHeight/2,
+    "#ff3b5c"
+  );
+
+  beep(130,.12,"sawtooth");
+
+  updateStats();
+
+  if(lives <= 0){
+
+    endGame("NO LIVES");
+
+    return;
+
+  }
+
+  nextRound();
+
+}
+
+function activatePower(){
+
+  const bonus =
+    25 + level*5;
+
+  score += bonus;
+
+  time =
+    Math.min(
+      45,
+      time + 5
+    );
+
+  lives =
+    Math.min(
+      5,
+      lives + 1
+    );
+
+  showCombo("⚡ RUSH POWER!");
+
+  createParticles(
+    game.clientWidth/2,
+    game.clientHeight/2,
+    "#ffe600",
+    35
+  );
+
+  beep(800,.08,"triangle");
+  beep(1000,.08,"triangle");
+  beep(1300,.12,"triangle");
+
+  updateStats();
+
+}
+
+function maybeSpawnPowerup(){
+
+  if(!playing || paused) return;
+
+  if(Math.random() > .16) return;
+
+  const power =
+    document.createElement("div");
+
+  power.className = "powerup";
+
+  power.textContent = "⚡";
+
+  const x =
+    50 + Math.random() *
+    Math.max(60,targetArea.clientWidth-100);
+
+  const y =
+    60 + Math.random() *
+    Math.max(60,targetArea.clientHeight-120);
+
+  power.style.left = x + "px";
+  power.style.top = y + "px";
+
+  power.addEventListener(
+    "pointerdown",
+    e => {
+
+      e.preventDefault();
+
+      power.remove();
+
+      power = 0;
+
+      activatePower();
+
+    }
+  );
+
+  targetArea.appendChild(power);
+
+  powerTimer = setTimeout(()=>{
+
+    power.remove();
+
+  },3500);
+
+}
+
+function showCombo(text){
 
   const el =
     document.createElement("div");
 
-  el.className = "hit";
+  el.className = "combo-pop";
+
+  el.textContent = text;
+
+  game.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
+  },800);
+
+}
+
+function floatingText(text,x,y,color){
+
+  const el =
+    document.createElement("div");
+
+  el.className = "floating";
 
   el.textContent = text;
 
   el.style.left = x + "px";
   el.style.top = y + "px";
+  el.style.color = color;
 
   game.appendChild(el);
 
   setTimeout(()=>{
     el.remove();
-  },700);
+  },800);
 
 }
 
-function showCombo(){
+function createParticles(x,y,color,count=18){
 
-  const el =
-    document.createElement("div");
+  for(let i=0;i<count;i++){
 
-  el.className = "combo show";
+    const p =
+      document.createElement("div");
 
-  el.textContent =
-    combo + "x COMBO!";
+    p.className = "particle";
 
-  game.appendChild(el);
+    p.style.left = x + "px";
+    p.style.top = y + "px";
 
-  setTimeout(()=>{
-    el.remove();
-  },650);
+    p.style.background = color;
+
+    const angle =
+      Math.random()*Math.PI*2;
+
+    const distance =
+      30 + Math.random()*90;
+
+    p.style.setProperty(
+      "--dx",
+      Math.cos(angle)*distance + "px"
+    );
+
+    p.style.setProperty(
+      "--dy",
+      Math.sin(angle)*distance + "px"
+    );
+
+    game.appendChild(p);
+
+    setTimeout(()=>{
+      p.remove();
+    },700);
+
+  }
+
+}
+
+function shuffle(array){
+
+  for(let i=array.length-1;i>0;i--){
+
+    const j =
+      Math.floor(Math.random()*(i+1));
+
+    [array[i],array[j]] =
+      [array[j],array[i]];
+
+  }
 
 }
 
@@ -852,32 +1598,38 @@ function pauseGame(){
 
   if(paused){
 
-    pauseBtn.textContent = "▶ Resume";
+    pauseBtn.textContent =
+      "▶ Resume";
 
-    if(target){
-      clearTimeout(target._timeout);
-    }
+    clearTimeout(targetTimer);
+    clearTimeout(powerTimer);
 
     message.innerHTML = `
       <h2>⏸ Paused</h2>
-      <p>Your game is waiting for you.</p>
-      <button class="btn" id="resumeBtn">
-        RESUME
+      <p>Your Color Rush challenge is paused.</p>
+      <button class="primary" id="resumeBtn">
+        RESUME GAME
       </button>
     `;
 
     message.style.display = "flex";
 
-    document.getElementById("resumeBtn")
-      .addEventListener("click",pauseGame);
+    document
+      .getElementById("resumeBtn")
+      .addEventListener(
+        "click",
+        pauseGame
+      );
 
   }else{
 
-    pauseBtn.textContent = "⏸ Pause";
+    pauseBtn.textContent =
+      "⏸ Pause";
 
-    message.style.display = "none";
+    message.style.display =
+      "none";
 
-    spawnTarget();
+    nextRound();
 
   }
 
@@ -885,19 +1637,80 @@ function pauseGame(){
 
 function restartGame(){
 
-  clearInterval(timer);
-
-  if(target){
-    clearTimeout(target._timeout);
-    target.remove();
-    target = null;
-  }
-
-  message.style.display = "none";
-
   startGame();
 
 }
+
+function toggleSound(){
+
+  soundOn = !soundOn;
+
+  soundBtn.textContent =
+    soundOn
+      ? "🔊 Sound"
+      : "🔇 Muted";
+
+  if(soundOn){
+    beep(600,.06);
+  }
+
+}
+
+document.addEventListener(
+  "keydown",
+  e => {
+
+    if(e.key.toLowerCase() === "p"){
+
+      pauseGame();
+      return;
+
+    }
+
+    if(e.key.toLowerCase() === "r"){
+
+      restartGame();
+      return;
+
+    }
+
+    const num =
+      Number(e.key);
+
+    if(
+      num >= 1 &&
+      num <= colors.length &&
+      playing &&
+      !paused
+    ){
+
+      const color =
+        colors[num-1];
+
+      const orb =
+        [...targetArea.children]
+          .find(
+            el =>
+              el.dataset &&
+              el.dataset.color === color.name
+          );
+
+      if(orb){
+
+        clearTimeout(targetTimer);
+
+        if(color.name === currentColor.name){
+          correctHit(orb);
+        }else{
+          wrongHit(orb);
+        }
+
+      }
+
+    }
+
+  }
+);
 
 startBtn.addEventListener(
   "click",
@@ -914,8 +1727,13 @@ restartBtn.addEventListener(
   restartGame
 );
 
+soundBtn.addEventListener(
+  "click",
+  toggleSound
+);
+
 updateStats();
 </script>
 
 </body>
-  </html>
+</html>
