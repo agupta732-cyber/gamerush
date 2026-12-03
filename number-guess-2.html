@@ -1,10 +1,14 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 
-<title>Number Guess 2 — GameRush</title>
+<title>Number Guess 2 — Free Number Guessing Game | GameRush</title>
+
+<meta name="description" content="Play Number Guess 2 free online on GameRush. Guess the secret number, build streaks, earn bonus points and beat your best score.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/number-guess-2.html">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
@@ -17,80 +21,414 @@ gtag('config', 'G-2L1ERMJ3Q9');
 <!-- End Google Analytics -->
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+}
+
 body{
-margin:0;
-background:radial-gradient(circle at top,#17244d,#060912 60%);
-color:#fff;
-font-family:Arial;
-min-height:100vh;
-display:grid;
-place-items:center
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:16px;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(113,82,255,.24),transparent 30%),
+    radial-gradient(circle at 85% 85%,rgba(0,229,255,.16),transparent 32%),
+    linear-gradient(145deg,#050713,#0a1122 55%,#07151c);
+  overflow-x:hidden;
 }
+
 main{
-width:min(470px,94%);
-padding:28px;
-background:#101727;
-border:1px solid #2a3859;
-border-radius:24px;
-text-align:center
+  width:min(520px,100%);
+  padding:22px;
+  background:
+    radial-gradient(circle at top,rgba(112,85,255,.12),transparent 42%),
+    linear-gradient(145deg,#111a2d,#0a1020);
+  border:1px solid #2c3e62;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.45),
+    inset 0 0 40px rgba(255,255,255,.015);
 }
-h1{margin:0}
-.muted{color:#9ba8bd}
+
+h1{
+  margin:0;
+  font-size:clamp(28px,7vw,38px);
+  text-shadow:0 0 22px rgba(124,92,255,.5);
+}
+
+.subtitle{
+  margin:7px 0 18px;
+  color:#9ba9c0;
+  font-size:14px;
+}
+
 .levels{
-display:flex;
-gap:7px;
-justify-content:center;
-margin:20px 0
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-bottom:16px;
 }
-.levels button,button{
-border:1px solid #34425f;
-background:#172039;
-color:#fff;
-border-radius:10px;
-padding:10px 12px;
-font-weight:700
+
+.levels button,
+.action{
+  border:1px solid #344767;
+  background:linear-gradient(145deg,#17243d,#0e172a);
+  color:#fff;
+  border-radius:12px;
+  padding:11px 8px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.15s;
 }
-.levels .on{
-background:#7055ff;
-border-color:#8c78ff
+
+.levels button:hover,
+.action:hover{
+  transform:translateY(-2px);
+  border-color:#7183ff;
 }
+
+.levels button.on{
+  background:linear-gradient(135deg,#765aff,#4d70ff);
+  border-color:#9b8cff;
+  box-shadow:0 0 20px rgba(103,86,255,.25);
+}
+
+.range{
+  display:inline-block;
+  color:#9ba9c0;
+  font-size:13px;
+  margin-bottom:3px;
+}
+
+.numberBox{
+  position:relative;
+  margin:8px auto 15px;
+  width:min(310px,80%);
+  padding:18px;
+  border-radius:22px;
+  background:
+    radial-gradient(circle,rgba(124,92,255,.2),transparent 60%),
+    #0a1121;
+  border:1px solid #34496e;
+  box-shadow:
+    inset 0 0 25px rgba(94,87,255,.1),
+    0 12px 30px rgba(0,0,0,.25);
+}
+
 .number{
-font-size:52px;
-font-weight:900;
-margin:20px
+  font-size:clamp(54px,15vw,82px);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:3px;
+  min-height:82px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  text-shadow:
+    0 0 15px rgba(112,92,255,.8),
+    0 0 35px rgba(112,92,255,.35);
 }
-.row{
-display:flex;
-gap:8px
+
+.number.pulse{
+  animation:pulse .35s ease;
 }
-.row input{
-flex:1;
-border:1px solid #33415f;
-background:#080d19;
-color:#fff;
-border-radius:12px;
-padding:14px;
-font-size:20px;
-text-align:center
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
 }
+
+.inputRow{
+  display:flex;
+  gap:9px;
+}
+
+.inputRow input{
+  min-width:0;
+  flex:1;
+  border:1px solid #3a4b6c;
+  outline:none;
+  background:#070d1a;
+  color:#fff;
+  border-radius:13px;
+  padding:14px;
+  font-size:21px;
+  text-align:center;
+  font-weight:800;
+}
+
+.inputRow input:focus{
+  border-color:#7c6cff;
+  box-shadow:0 0 18px rgba(124,92,255,.2);
+}
+
 .go{
-background:#fff!important;
-color:#080d19!important
+  min-width:105px;
+  background:linear-gradient(135deg,#ffffff,#dce6ff)!important;
+  color:#080d19!important;
+  border-color:#fff!important;
 }
+
 .msg{
-min-height:48px;
-margin:18px 0;
-color:#b9c5db
+  min-height:50px;
+  margin:15px 0 8px;
+  display:grid;
+  place-items:center;
+  color:#bac6da;
+  font-size:14px;
+  line-height:1.4;
 }
+
+.msg.good{
+  color:#6effca;
+}
+
+.msg.bad{
+  color:#ff9d9d;
+}
+
+.hotcold{
+  margin:4px 0 15px;
+}
+
+.hotText{
+  font-size:13px;
+  color:#9caac0;
+  margin-bottom:7px;
+}
+
+.meter{
+  height:9px;
+  background:#111b2e;
+  border:1px solid #293b5d;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.meterFill{
+  width:0%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#596cff,#00d9ff,#63ffc1);
+  transition:.3s;
+}
+
 .stats{
-font-size:13px;
-color:#8795ad
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:14px;
 }
-.hint{
-margin-top:14px;
-font-size:12px;
-color:#6f7e98
+
+.stat{
+  background:#0c1526;
+  border:1px solid #263855;
+  border-radius:12px;
+  padding:9px 4px;
+}
+
+.stat small{
+  display:block;
+  color:#7889a4;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+
+.stat b{
+  display:block;
+  margin-top:3px;
+  font-size:16px;
+}
+
+.streak{
+  margin-top:12px;
+  padding:10px;
+  border-radius:12px;
+  background:#0b1424;
+  border:1px solid #263855;
+  color:#aebbd0;
+  font-size:13px;
+}
+
+.streak b{
+  color:#ffd866;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+
+.action{
+  padding:10px 15px;
+}
+
+.primary{
+  background:linear-gradient(135deg,#765aff,#4e70ff);
+  border-color:#8979ff;
+}
+
+.timerWrap{
+  margin-top:13px;
+  height:7px;
+  background:#101a2d;
+  border:1px solid #283a5a;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+#timerBar{
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#6effc9,#00d9ff,#765aff);
+  transition:width .2s linear;
+}
+
+.tip{
+  margin-top:13px;
+  color:#70819b;
+  font-size:11px;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(2,5,13,.84);
+  backdrop-filter:blur(8px);
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.panel{
+  width:min(420px,94%);
+  text-align:center;
+  padding:27px 20px;
+  border-radius:23px;
+  background:
+    radial-gradient(circle at top,rgba(124,92,255,.2),transparent 45%),
+    linear-gradient(145deg,#121d32,#090f1d);
+  border:1px solid #3a4c70;
+  box-shadow:0 25px 80px rgba(0,0,0,.55);
+}
+
+.panel h2{
+  margin:0 0 8px;
+  font-size:30px;
+}
+
+.panel p{
+  color:#9aa9c0;
+}
+
+.resultGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin:18px 0;
+}
+
+.result{
+  padding:12px;
+  border-radius:12px;
+  background:#0b1424;
+  border:1px solid #263855;
+}
+
+.result small{
+  display:block;
+  color:#7889a4;
+  font-size:10px;
+}
+
+.result b{
+  display:block;
+  margin-top:4px;
+  font-size:20px;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:30;
+}
+
+.particle{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#6effca;
+  animation:particle .75s ease-out forwards;
+}
+
+@keyframes particle{
+  from{
+    transform:translate(0,0) scale(1);
+    opacity:1;
+  }
+  to{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+@media(max-width:430px){
+
+  main{
+    padding:17px 13px;
+    border-radius:21px;
+  }
+
+  .levels{
+    gap:5px;
+  }
+
+  .levels button{
+    font-size:11px;
+    padding:10px 4px;
+  }
+
+  .stats{
+    gap:5px;
+  }
+
+  .stat{
+    padding:8px 2px;
+  }
+
+  .stat b{
+    font-size:14px;
+  }
+
+  .inputRow{
+    gap:6px;
+  }
+
+  .go{
+    min-width:88px;
+  }
 }
 </style>
 </head>
@@ -101,167 +439,887 @@ color:#6f7e98
 
 <h1>🔢 Number Guess 2</h1>
 
-<p class="muted">
-Find the secret number before your attempts run out.
-</p>
+<div class="subtitle">
+Guess smart • Build streaks • Beat your best
+</div>
 
 <div class="levels">
 
 <button class="on" data-max="50">
-Easy 1–50
+🟢 Easy<br>1–50
 </button>
 
 <button data-max="100">
-Normal 1–100
+🟡 Normal<br>1–100
 </button>
 
 <button data-max="500">
-Hard 1–500
+🔴 Hard<br>1–500
 </button>
 
 </div>
 
-<div class="number">?</div>
+<div class="range">
+Secret number between <b id="range">1–50</b>
+</div>
 
-<div class="row">
+<div class="numberBox">
+  <div class="number" id="number">?</div>
+</div>
+
+<div class="inputRow">
 
 <input
-id="guess"
-type="number"
-placeholder="Your guess">
+  id="guess"
+  type="number"
+  inputmode="numeric"
+  min="1"
+  max="50"
+  placeholder="Enter number"
+  autocomplete="off">
 
-<button class="go" id="go">
+<button class="action go" id="go">
 GUESS
 </button>
 
 </div>
 
 <div class="msg" id="msg">
-Choose a level and start guessing.
+Make your first guess!
+</div>
+
+<div class="hotcold">
+
+<div class="hotText" id="hotText">
+🌡️ Distance meter
+</div>
+
+<div class="meter">
+  <div class="meterFill" id="meterFill"></div>
+</div>
+
+</div>
+
+<div class="timerWrap">
+  <div id="timerBar"></div>
 </div>
 
 <div class="stats">
-Attempts: <b id="attempts">0</b>
-·
-Best: <b id="best">—</b>
+
+<div class="stat">
+<small>Score</small>
+<b id="score">0</b>
 </div>
 
-<div class="hint">
-Hotter = closer. You get feedback after every guess.
+<div class="stat">
+<small>Attempts</small>
+<b id="attempts">0</b>
+</div>
+
+<div class="stat">
+<small>Time</small>
+<b id="time">45</b>
+</div>
+
+<div class="stat">
+<small>Best</small>
+<b id="best">—</b>
+</div>
+
+</div>
+
+<div class="streak">
+🔥 Streak: <b id="streak">0</b>
+&nbsp; • &nbsp;
+🏆 Best Streak: <b id="bestStreak">0</b>
+</div>
+
+<div class="controls">
+
+<button class="action primary" id="new">
+🔄 New Game
+</button>
+
+<button class="action" id="hint">
+💡 Hint
+</button>
+
+<button class="action" id="pause">
+⏸ Pause
+</button>
+
+<button class="action" id="sound">
+🔊 Sound
+</button>
+
+</div>
+
+<div class="tip">
+Closer guesses fill the meter. Save hints for when you really need them!
 </div>
 
 </main>
 
+<div id="particles"></div>
+
+<div class="overlay" id="pauseOverlay">
+
+<div class="panel">
+
+<h2>⏸️ Game Paused</h2>
+
+<p>Your secret number is still waiting.</p>
+
+<button class="action primary" id="resume">
+▶ Resume
+</button>
+
+</div>
+
+</div>
+
+<div class="overlay" id="resultOverlay">
+
+<div class="panel">
+
+<h2 id="resultTitle">🎉 Correct!</h2>
+
+<p id="resultText">
+Great guessing!
+</p>
+
+<div class="resultGrid">
+
+<div class="result">
+<small>Score</small>
+<b id="finalScore">0</b>
+</div>
+
+<div class="result">
+<small>Attempts</small>
+<b id="finalAttempts">0</b>
+</div>
+
+<div class="result">
+<small>Streak</small>
+<b id="finalStreak">0</b>
+</div>
+
+<div class="result">
+<small>Level</small>
+<b id="finalLevel">Easy</b>
+</div>
+
+</div>
+
+<button class="action primary" id="playAgain">
+🚀 Play Again
+</button>
+
+</div>
+
+</div>
+
 <script>
 
-let max=50,
-n=rand(),
-attempts=0,
-started=false;
+const msg=document.getElementById('msg');
+const inp=document.getElementById('guess');
+const numberEl=document.getElementById('number');
+const scoreEl=document.getElementById('score');
+const attemptsEl=document.getElementById('attempts');
+const timeEl=document.getElementById('time');
+const bestEl=document.getElementById('best');
+const streakEl=document.getElementById('streak');
+const bestStreakEl=document.getElementById('bestStreak');
+const rangeEl=document.getElementById('range');
+const meterFill=document.getElementById('meterFill');
+const hotText=document.getElementById('hotText');
+const timerBar=document.getElementById('timerBar');
 
-const msg=document.querySelector('#msg'),
-inp=document.querySelector('#guess');
+let max=50;
+let n=1;
 
-function rand(){
-return Math.floor(Math.random()*max)+1
+let attempts=0;
+let score=0;
+let streak=0;
+let bestStreak=Number(localStorage.getItem('numberGuess2BestStreak')||0);
+
+let timeLeft=45;
+let maxTime=45;
+
+let running=false;
+let paused=false;
+let soundOn=true;
+
+let timerInterval=null;
+let audioCtx=null;
+
+let hintUsed=false;
+
+const difficultyNames={
+  50:'Easy',
+  100:'Normal',
+  500:'Hard'
+};
+
+const difficultyTime={
+  50:45,
+  100:50,
+  500:60
+};
+
+const difficultyMultiplier={
+  50:1,
+  100:1.5,
+  500:2.5
+};
+
+function randomNumber(){
+
+  return Math.floor(Math.random()*max)+1;
+
 }
 
-function reset(){
+function bestKey(){
 
-n=rand();
-attempts=0;
-started=true;
+  return 'numberGuess2BestScore'+max;
 
-msg.textContent='New number selected. Good luck!';
+}
 
-document.querySelector('#attempts').textContent=0;
+function loadBest(){
 
-inp.value='';
-inp.focus();
+  const best=localStorage.getItem(bestKey());
+
+  bestEl.textContent=
+    best ? Number(best).toLocaleString() : '—';
+
+  bestStreakEl.textContent=bestStreak;
+
+}
+
+function audio(){
+
+  if(!soundOn) return;
+
+  try{
+
+    if(!audioCtx){
+      audioCtx=
+        new(window.AudioContext||window.webkitAudioContext)();
+    }
+
+    if(audioCtx.state==='suspended'){
+      audioCtx.resume();
+    }
+
+  }catch(e){}
+
+}
+
+function beep(freq=500,duration=.08,type='sine'){
+
+  if(!soundOn) return;
+
+  try{
+
+    audio();
+
+    if(!audioCtx)return;
+
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+
+    osc.type=type;
+    osc.frequency.value=freq;
+
+    gain.gain.setValueAtTime(.001,audioCtx.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+      .07,
+      audioCtx.currentTime+.01
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioCtx.currentTime+duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+
+    osc.stop(
+      audioCtx.currentTime+duration+.02
+    );
+
+  }catch(e){}
+
+}
+
+function updateUI(){
+
+  attemptsEl.textContent=attempts;
+
+  scoreEl.textContent=
+    Math.max(0,Math.round(score)).toLocaleString();
+
+  timeEl.textContent=Math.max(
+    0,
+    Math.ceil(timeLeft)
+  );
+
+  streakEl.textContent=streak;
+
+  bestStreakEl.textContent=bestStreak;
+
+  const percent=
+    Math.max(0,(timeLeft/maxTime)*100);
+
+  timerBar.style.width=percent+'%';
+
+  loadBest();
+
+}
+
+function newGame(){
+
+  clearInterval(timerInterval);
+
+  maxTime=difficultyTime[max];
+
+  timeLeft=maxTime;
+
+  n=randomNumber();
+
+  attempts=0;
+  score=0;
+
+  streak=0;
+
+  hintUsed=false;
+
+  running=true;
+  paused=false;
+
+  numberEl.textContent='?';
+
+  numberEl.classList.remove('pulse');
+
+  rangeEl.textContent='1–'+max;
+
+  inp.min=1;
+  inp.max=max;
+  inp.value='';
+
+  meterFill.style.width='0%';
+
+  hotText.textContent='🌡️ Distance meter';
+
+  msg.textContent='Make your first guess!';
+  msg.className='msg';
+
+  pauseOverlay.classList.remove('show');
+  resultOverlay.classList.remove('show');
+
+  document.getElementById('hint').disabled=false;
+
+  document.getElementById('pause').textContent='⏸ Pause';
+
+  updateUI();
+
+  startTimer();
+
+  setTimeout(()=>{
+    inp.focus();
+  },100);
+
+}
+
+function startTimer(){
+
+  clearInterval(timerInterval);
+
+  timerInterval=setInterval(()=>{
+
+    if(!running||paused)return;
+
+    timeLeft--;
+
+    updateUI();
+
+    if(timeLeft<=10){
+
+      beep(250,.04);
+
+    }
+
+    if(timeLeft<=0){
+
+      timeLeft=0;
+
+      loseGame();
+
+    }
+
+  },1000);
+
+}
+
+function submitGuess(){
+
+  if(!running||paused)return;
+
+  const g=Number(inp.value);
+
+  if(!Number.isInteger(g)||g<1||g>max){
+
+    msg.textContent=
+      '⚠️ Enter a whole number from 1 to '+max+'.';
+
+    msg.className='msg bad';
+
+    inp.focus();
+
+    return;
+
+  }
+
+  attempts++;
+
+  const distance=Math.abs(n-g);
+
+  const closeness=
+    Math.max(
+      0,
+      Math.round(
+        100-(distance/max)*100
+      )
+    );
+
+  meterFill.style.width=closeness+'%';
+
+  numberEl.classList.remove('pulse');
+
+  void numberEl.offsetWidth;
+
+  numberEl.classList.add('pulse');
+
+  if(g===n){
+
+    winGame();
+
+    return;
+
+  }
+
+  streak=0;
+
+  const basePenalty=5;
+
+  score=Math.max(0,score-basePenalty);
+
+  if(g<n){
+
+    if(distance<=3){
+
+      msg.textContent='🔥 Burning hot! Go HIGHER!';
+
+      hotText.textContent='🔥 Extremely close!';
+
+    }else if(distance<=10){
+
+      msg.textContent='🌡️ Very warm! Go higher.';
+
+      hotText.textContent='🌡️ Very close';
+
+    }else if(distance<=25){
+
+      msg.textContent='♨️ Warm! Go higher.';
+
+      hotText.textContent='♨️ Getting warmer';
+
+    }else{
+
+      msg.textContent='❄️ Too low. Go higher.';
+
+      hotText.textContent='❄️ Still far away';
+
+    }
+
+  }else{
+
+    if(distance<=3){
+
+      msg.textContent='🔥 Burning hot! Go LOWER!';
+
+      hotText.textContent='🔥 Extremely close!';
+
+    }else if(distance<=10){
+
+      msg.textContent='🌡️ Very warm! Go lower.';
+
+      hotText.textContent='🌡️ Very close';
+
+    }else if(distance<=25){
+
+      msg.textContent='♨️ Warm! Go lower.';
+
+      hotText.textContent='♨️ Getting warmer';
+
+    }else{
+
+      msg.textContent='❄️ Too high. Go lower.';
+
+      hotText.textContent='❄️ Still far away';
+
+    }
+
+  }
+
+  msg.className='msg';
+
+  if(distance<=5){
+
+    beep(700,.08,'triangle');
+
+  }else{
+
+    beep(260,.05);
+
+  }
+
+  updateUI();
+
+  inp.select();
+
+}
+
+function winGame(){
+
+  running=false;
+
+  clearInterval(timerInterval);
+
+  streak++;
+
+  bestStreak=Math.max(bestStreak,streak);
+
+  localStorage.setItem(
+    'numberGuess2BestStreak',
+    bestStreak
+  );
+
+  const multiplier=difficultyMultiplier[max];
+
+  const accuracyBonus=
+    Math.max(0,500-(attempts-1)*60);
+
+  const speedBonus=
+    Math.round(timeLeft*8);
+
+  const streakBonus=
+    streak*100;
+
+  const hintPenalty=
+    hintUsed ? 100 : 0;
+
+  const gained=Math.max(
+    100,
+    Math.round(
+      (1000+accuracyBonus+speedBonus+streakBonus-hintPenalty)
+      *multiplier
+    )
+  );
+
+  score+=gained;
+
+  const oldBest=
+    Number(localStorage.getItem(bestKey())||0);
+
+  const isNewBest=score>oldBest;
+
+  if(isNewBest){
+
+    localStorage.setItem(
+      bestKey(),
+      score
+    );
+
+  }
+
+  numberEl.textContent=n;
+
+  numberEl.style.color='#6effc8';
+
+  msg.textContent=
+    '🎉 Correct! +'+gained+' points!';
+
+  msg.className='msg good';
+
+  finalScore.textContent=
+    score.toLocaleString();
+
+  finalAttempts.textContent=attempts;
+
+  finalStreak.textContent=streak;
+
+  finalLevel.textContent=
+    difficultyNames[max];
+
+  resultTitle.textContent=
+    isNewBest
+    ?'🏆 NEW BEST!'
+    :'🎉 Correct!';
+
+  resultText.textContent=
+    isNewBest
+    ?'Amazing! You set a new high score.'
+    :'Great guessing! Can you beat your best?';
+
+  resultOverlay.classList.add('show');
+
+  createBurst();
+
+  beep(700,.1);
+  setTimeout(()=>beep(900,.1),120);
+  setTimeout(()=>beep(1150,.16),240);
+
+  updateUI();
+
+}
+
+function loseGame(){
+
+  running=false;
+
+  clearInterval(timerInterval);
+
+  numberEl.textContent=n;
+
+  numberEl.style.color='#ff8585';
+
+  msg.textContent=
+    '⏰ Time up! The number was '+n+'.';
+
+  msg.className='msg bad';
+
+  finalScore.textContent=
+    score.toLocaleString();
+
+  finalAttempts.textContent=attempts;
+
+  finalStreak.textContent=streak;
+
+  finalLevel.textContent=
+    difficultyNames[max];
+
+  resultTitle.textContent='⏰ Time Up!';
+
+  resultText.textContent=
+    'The secret number was '+n+'. Try again!';
+
+  resultOverlay.classList.add('show');
+
+  beep(180,.18,'sawtooth');
+
+}
+
+function giveHint(){
+
+  if(!running||paused||hintUsed)return;
+
+  hintUsed=true;
+
+  document.getElementById('hint').disabled=true;
+
+  const even=n%2===0;
+
+  const third=Math.ceil(max/3);
+
+  let text='';
+
+  if(n<=third){
+
+    text='💡 Hint: The number is in the LOW third.';
+
+  }else if(n<=third*2){
+
+    text='💡 Hint: The number is in the MIDDLE third.';
+
+  }else{
+
+    text='💡 Hint: The number is in the HIGH third.';
+
+  }
+
+  text+=even
+    ?' It is EVEN.'
+    :' It is ODD.';
+
+  msg.textContent=text;
+
+  msg.className='msg';
+
+  score=Math.max(0,score-100);
+
+  beep(620,.12,'triangle');
+
+  updateUI();
+
+}
+
+function togglePause(){
+
+  if(!running)return;
+
+  paused=!paused;
+
+  if(paused){
+
+    pauseOverlay.classList.add('show');
+
+    document.getElementById('pause').textContent=
+      '▶ Resume';
+
+  }else{
+
+    pauseOverlay.classList.remove('show');
+
+    document.getElementById('pause').textContent=
+      '⏸ Pause';
+
+    beep(500,.07);
+
+    inp.focus();
+
+  }
+
+}
+
+function createBurst(){
+
+  const container=document.getElementById('particles');
+
+  for(let i=0;i<35;i++){
+
+    const p=document.createElement('div');
+
+    p.className='particle';
+
+    p.style.left='50vw';
+    p.style.top='45vh';
+
+    p.style.background=
+      ['#6effc8','#7c5cff','#ffe66d','#00d9ff']
+      [Math.floor(Math.random()*4)];
+
+    p.style.setProperty(
+      '--x',
+      (Math.random()*420-210)+'px'
+    );
+
+    p.style.setProperty(
+      '--y',
+      (Math.random()*420-210)+'px'
+    );
+
+    container.appendChild(p);
+
+    setTimeout(()=>p.remove(),800);
+
+  }
 
 }
 
 document
 .querySelectorAll('.levels button')
-.forEach(b=>b.onclick=()=>{
+.forEach(button=>{
 
-document
-.querySelectorAll('.levels button')
-.forEach(x=>x.classList.remove('on'));
+  button.addEventListener('click',()=>{
 
-b.classList.add('on');
+    document
+    .querySelectorAll('.levels button')
+    .forEach(x=>x.classList.remove('on'));
 
-max=+b.dataset.max;
+    button.classList.add('on');
 
-reset();
+    max=Number(button.dataset.max);
+
+    newGame();
+
+  });
 
 });
 
-document.querySelector('#go').onclick=()=>{
-
-let g=+inp.value;
-
-if(!started)reset();
-
-if(!g||g<1||g>max){
-
-msg.textContent=
-'Enter a number inside the selected range.';
-
-return;
-
-}
-
-attempts++;
-
-document.querySelector('#attempts').textContent=attempts;
-
-let d=Math.abs(n-g);
-
-if(g===n){
-
-msg.textContent=
-'🎉 Correct! The number was '+n+'.';
-
-let key='numberGuess2Best'+max,
-old=localStorage[key];
-
-if(!old||attempts<+old)
-localStorage[key]=attempts;
-
-document.querySelector('#best').textContent=
-localStorage[key];
-
-started=false;
-
-}else if(g<n){
-
-msg.textContent=
-d<=5
-?'🔥 Very close! Go higher.'
-:'⬆️ Too low. Go higher.';
-
-}else{
-
-msg.textContent=
-d<=5
-?'🔥 Very close! Go lower.'
-:'⬇️ Too high. Go lower.';
-
-}
-
-inp.select();
-
-};
+document
+.getElementById('go')
+.addEventListener('click',submitGuess);
 
 inp.addEventListener('keydown',e=>{
 
-if(e.key==='Enter')
-document.querySelector('#go').click();
+  if(e.key==='Enter'){
+
+    e.preventDefault();
+
+    submitGuess();
+
+  }
 
 });
 
-reset();
+document
+.getElementById('new')
+.addEventListener('click',newGame);
+
+document
+.getElementById('hint')
+.addEventListener('click',giveHint);
+
+document
+.getElementById('pause')
+.addEventListener('click',togglePause);
+
+document
+.getElementById('resume')
+.addEventListener('click',togglePause);
+
+document
+.getElementById('playAgain')
+.addEventListener('click',newGame);
+
+document
+.getElementById('sound')
+.addEventListener('click',()=>{
+
+  soundOn=!soundOn;
+
+  document.getElementById('sound').textContent=
+    soundOn
+    ?'🔊 Sound'
+    :'🔇 Sound Off';
+
+  if(soundOn)beep(600,.08);
+
+});
+
+document.addEventListener('visibilitychange',()=>{
+
+  if(
+    document.hidden &&
+    running &&
+    !paused
+  ){
+
+    togglePause();
+
+  }
+
+});
+
+loadBest();
+
+newGame();
 
 </script>
 
