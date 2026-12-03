@@ -15,7 +15,8 @@ gtag('config', 'G-2L1ERMJ3Q9');
 <!-- End Google Analytics -->
 
 <title>Mines Rush - Free Online Minesweeper Game | GameRush</title>
-<meta name="description" content="Play Mines Rush free on GameRush. Find safe tiles, avoid hidden mines, use number clues and beat your best time.">
+
+<meta name="description" content="Play Mines Rush free on GameRush. Reveal safe tiles, avoid hidden mines, use radar and shield power-ups, build combos and beat your best score.">
 <meta name="keywords" content="minesweeper, mines game, mines rush, free puzzle game, online puzzle game, GameRush">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/mines-rush.html">
@@ -28,30 +29,69 @@ gtag('config', 'G-2L1ERMJ3Q9');
   -webkit-tap-highlight-color:transparent;
 }
 
+:root{
+  --bg:#060914;
+  --panel:#10172a;
+  --panel2:#151e35;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --purple:#8b5cf6;
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --green:#22c55e;
+  --red:#ef4444;
+  --gold:#fbbf24;
+}
+
 body{
   min-height:100vh;
-  background:
-    radial-gradient(circle at 15% 5%,rgba(124,58,237,.22),transparent 30%),
-    radial-gradient(circle at 85% 80%,rgba(6,182,212,.15),transparent 30%),
-    #070b14;
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  display:flex;
-  justify-content:center;
   overflow-x:hidden;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(139,92,246,.24),transparent 28%),
+    radial-gradient(circle at 90% 20%,rgba(34,211,238,.15),transparent 25%),
+    radial-gradient(circle at 50% 100%,rgba(59,130,246,.13),transparent 30%),
+    var(--bg);
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:35px 35px;
+}
+
+button,
+a{
+  font-family:inherit;
+}
+
+button{
+  cursor:pointer;
 }
 
 .wrap{
   width:100%;
-  max-width:620px;
-  padding:16px 12px 35px;
+  max-width:680px;
+  margin:auto;
+  padding:15px 12px 40px;
+  position:relative;
+  z-index:1;
 }
+
+/* TOP */
 
 .top{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  margin-bottom:18px;
+  justify-content:space-between;
+  margin-bottom:15px;
 }
 
 .logo{
@@ -59,6 +99,7 @@ body{
   text-decoration:none;
   font-size:25px;
   font-weight:900;
+  letter-spacing:-1px;
 }
 
 .logo span{
@@ -70,88 +111,155 @@ body{
   text-decoration:none;
   padding:9px 13px;
   border-radius:11px;
-  background:rgba(255,255,255,.06);
+  background:rgba(255,255,255,.055);
   border:1px solid rgba(255,255,255,.1);
   font-size:13px;
 }
 
+/* TITLE */
+
 .title{
   text-align:center;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 
 .title h1{
   font-size:clamp(34px,9vw,52px);
-  font-weight:900;
-  background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6);
+  line-height:1;
+  font-weight:1000;
+  letter-spacing:-2px;
+  background:linear-gradient(90deg,#a78bfa,#22d3ee,#f472b6,#fbbf24);
+  background-size:250% auto;
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
+  animation:titleGlow 5s linear infinite;
+}
+
+@keyframes titleGlow{
+  to{background-position:250% center}
 }
 
 .title p{
   color:#94a3b8;
-  font-size:13px;
-  margin-top:7px;
+  font-size:12px;
+  margin-top:8px;
 }
 
+/* DIFFICULTY */
+
 .difficulty{
-  display:flex;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
   gap:7px;
-  margin-bottom:11px;
+  margin-bottom:9px;
 }
 
 .diff{
-  flex:1;
-  padding:10px 5px;
-  border-radius:11px;
-  border:1px solid rgba(255,255,255,.09);
+  min-height:42px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
   background:rgba(255,255,255,.05);
   color:#94a3b8;
   font-size:12px;
-  font-weight:800;
-  cursor:pointer;
+  font-weight:900;
+  transition:.18s;
 }
 
 .diff.active{
   color:#fff;
-  background:linear-gradient(135deg,#7c3aed,#4f46e5);
   border-color:transparent;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  box-shadow:0 8px 25px rgba(99,102,241,.28);
 }
+
+.diff:active{
+  transform:scale(.96);
+}
+
+/* STATS */
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-bottom:11px;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+  margin-bottom:9px;
 }
 
 .stat{
+  min-width:0;
   text-align:center;
-  padding:11px 5px;
-  border-radius:14px;
+  padding:9px 3px;
+  border-radius:13px;
   background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
 }
 
 .stat small{
   display:block;
   color:#64748b;
-  font-size:10px;
+  font-size:8px;
+  font-weight:800;
   text-transform:uppercase;
-  letter-spacing:.7px;
+  letter-spacing:.5px;
 }
 
 .stat strong{
   display:block;
   margin-top:4px;
-  font-size:21px;
+  font-size:17px;
+  font-weight:1000;
 }
+
+#score{
+  color:#fbbf24;
+}
+
+#combo{
+  color:#22d3ee;
+}
+
+#level{
+  color:#a78bfa;
+}
+
+/* XP */
+
+.xp-wrap{
+  margin-bottom:10px;
+}
+
+.xp-top{
+  display:flex;
+  justify-content:space-between;
+  color:#64748b;
+  font-size:9px;
+  font-weight:800;
+  margin-bottom:4px;
+}
+
+.xp-bar{
+  height:6px;
+  border-radius:99px;
+  overflow:hidden;
+  background:#1e293b;
+}
+
+.xp-fill{
+  width:0%;
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,#7c3aed,#22d3ee);
+  transition:width .3s;
+}
+
+/* BOARD */
 
 .board-wrap{
   position:relative;
   width:100%;
-  max-width:500px;
+  max-width:540px;
   margin:auto;
 }
 
@@ -160,11 +268,26 @@ body{
   gap:4px;
   width:100%;
   padding:7px;
-  border-radius:18px;
-  background:#111827;
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:0 20px 55px rgba(0,0,0,.35);
+  border-radius:19px;
+  background:
+    linear-gradient(145deg,#151e35,#090e1c);
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.05);
   touch-action:manipulation;
+  transition:transform .15s;
+}
+
+.board.shake{
+  animation:shake .25s linear;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-3px)}
 }
 
 .cell{
@@ -173,95 +296,217 @@ body{
   display:flex;
   align-items:center;
   justify-content:center;
+  overflow:hidden;
   border-radius:7px;
-  background:#243047;
-  border:1px solid rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.055);
+  background:
+    linear-gradient(145deg,#293750,#1b263a);
   color:#fff;
-  font-size:clamp(14px,4.8vw,25px);
-  font-weight:900;
+  font-size:clamp(13px,4.5vw,25px);
+  font-weight:1000;
   cursor:pointer;
   user-select:none;
-  transition:transform .08s,background .12s;
+  transition:
+    transform .08s,
+    background .14s,
+    box-shadow .14s;
+}
+
+.cell::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:6px;
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.08),
+    transparent 45%
+  );
+  pointer-events:none;
+}
+
+.cell:hover{
+  background:#34445f;
+  box-shadow:0 0 14px rgba(139,92,246,.15);
 }
 
 .cell:active{
-  transform:scale(.92);
+  transform:scale(.9);
 }
 
 .cell.revealed{
-  background:#182235;
+  background:#111a2b;
+  border-color:rgba(255,255,255,.035);
   cursor:default;
+  animation:reveal .15s ease-out;
 }
 
-.cell.mine{
-  background:#7f1d1d;
+@keyframes reveal{
+  from{
+    transform:scale(.75);
+    opacity:.3;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
 }
 
 .cell.flagged{
-  background:#37306b;
+  background:
+    linear-gradient(145deg,#44357e,#292455);
+  box-shadow:
+    inset 0 0 15px rgba(139,92,246,.15),
+    0 0 9px rgba(139,92,246,.12);
 }
 
 .cell.flagged::after{
   content:"🚩";
-  font-size:clamp(14px,4vw,23px);
+  font-size:clamp(13px,4vw,23px);
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.2));
+}
+
+.cell.mine{
+  background:
+    radial-gradient(circle,#ef4444 0,#991b1b 65%,#450a0a 100%);
+  animation:minePop .25s ease-out;
 }
 
 .cell.mine::after{
   content:"💣";
   font-size:clamp(14px,4vw,23px);
+  filter:drop-shadow(0 0 8px rgba(248,113,113,.7));
 }
 
-.num1{color:#60a5fa}
-.num2{color:#4ade80}
-.num3{color:#f87171}
-.num4{color:#c084fc}
+.cell.safe-hint{
+  background:
+    linear-gradient(145deg,#064e3b,#047857);
+  box-shadow:
+    0 0 18px rgba(34,197,94,.55);
+  animation:pulseSafe .7s infinite alternate;
+}
+
+@keyframes pulseSafe{
+  to{
+    box-shadow:0 0 28px rgba(34,197,94,.8);
+  }
+}
+
+@keyframes minePop{
+  from{transform:scale(.5);filter:brightness(2)}
+  to{transform:scale(1)}
+}
+
+.num1{color:#60a5fa;text-shadow:0 0 8px rgba(96,165,250,.25)}
+.num2{color:#4ade80;text-shadow:0 0 8px rgba(74,222,128,.25)}
+.num3{color:#f87171;text-shadow:0 0 8px rgba(248,113,113,.25)}
+.num4{color:#c084fc;text-shadow:0 0 8px rgba(192,132,252,.25)}
 .num5{color:#fb923c}
 .num6{color:#22d3ee}
 .num7{color:#f472b6}
 .num8{color:#e2e8f0}
 
-.controls{
-  display:flex;
-  gap:8px;
-  margin:12px auto 0;
-  max-width:500px;
+/* POWERUPS */
+
+.powerups{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  max-width:540px;
+  margin:9px auto 0;
 }
 
-button{
-  flex:1;
-  border:0;
+.power{
+  position:relative;
+  min-height:48px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.055);
   color:#fff;
-  padding:12px;
-  border-radius:12px;
-  font-weight:800;
-  cursor:pointer;
-  background:linear-gradient(135deg,#7c3aed,#4f46e5);
-  box-shadow:0 8px 20px rgba(79,70,229,.25);
+  font-size:11px;
+  font-weight:900;
+  transition:.16s;
 }
 
-button.secondary{
-  background:rgba(255,255,255,.07);
+.power span{
+  display:block;
+  color:#64748b;
+  font-size:8px;
+  margin-top:2px;
+}
+
+.power:not(:disabled):active{
+  transform:scale(.95);
+}
+
+.power:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.power.radar{
+  border-color:rgba(34,211,238,.2);
+}
+
+.power.shield{
+  border-color:rgba(139,92,246,.2);
+}
+
+.power.hint{
+  border-color:rgba(251,191,36,.2);
+}
+
+/* CONTROLS */
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:7px;
+  max-width:540px;
+  margin:9px auto 0;
+}
+
+.controls button,
+.main-btn{
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  box-shadow:0 8px 22px rgba(79,70,229,.22);
+  transition:.16s;
+}
+
+.controls button.secondary{
+  background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.1);
   box-shadow:none;
 }
 
-button:active{
-  transform:scale(.97);
+.controls button:active{
+  transform:scale(.96);
 }
+
+/* INSTRUCTIONS */
 
 .instructions{
   text-align:center;
   color:#64748b;
-  font-size:11px;
-  margin-top:11px;
+  font-size:10px;
+  line-height:1.5;
+  margin-top:10px;
 }
 
+/* INFO */
+
 .info{
-  margin-top:18px;
+  margin-top:17px;
   padding:16px;
   border-radius:17px;
   background:rgba(255,255,255,.045);
-  border:1px solid rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.075);
 }
 
 .info h2{
@@ -271,9 +516,11 @@ button:active{
 
 .info p{
   color:#94a3b8;
-  font-size:13px;
+  font-size:12px;
   line-height:1.65;
 }
+
+/* OVERLAY */
 
 .overlay{
   position:absolute;
@@ -282,52 +529,89 @@ button:active{
   display:none;
   align-items:center;
   justify-content:center;
-  border-radius:18px;
-  background:rgba(3,7,18,.82);
-  backdrop-filter:blur(5px);
-  padding:20px;
+  border-radius:19px;
+  background:rgba(3,7,18,.84);
+  backdrop-filter:blur(7px);
+  padding:18px;
   text-align:center;
 }
 
 .overlay.show{
   display:flex;
+  animation:fadeIn .2s ease-out;
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
 }
 
 .overlay-card{
   width:100%;
   max-width:350px;
-  padding:26px 20px;
-  border-radius:21px;
-  background:#111827;
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:0 20px 60px rgba(0,0,0,.45);
+  padding:25px 20px;
+  border-radius:22px;
+  background:
+    linear-gradient(145deg,#151e35,#0c1220);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 25px 70px rgba(0,0,0,.55);
 }
 
 .overlay-card h2{
-  font-size:31px;
+  font-size:30px;
   margin-bottom:8px;
 }
 
 .overlay-card p{
   color:#94a3b8;
   line-height:1.5;
-  margin-bottom:18px;
+  font-size:13px;
+  margin-bottom:15px;
 }
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin-bottom:16px;
+}
+
+.result-stat{
+  padding:9px 4px;
+  border-radius:10px;
+  background:rgba(255,255,255,.05);
+}
+
+.result-stat small{
+  display:block;
+  color:#64748b;
+  font-size:8px;
+}
+
+.result-stat strong{
+  display:block;
+  margin-top:3px;
+  font-size:16px;
+}
+
+/* TOAST */
 
 .toast{
   position:fixed;
   left:50%;
   bottom:22px;
-  transform:translate(-50%,20px);
+  z-index:100;
+  transform:translate(-50%,25px);
   opacity:0;
   pointer-events:none;
   padding:10px 16px;
   border-radius:12px;
   background:#111827;
-  border:1px solid rgba(255,255,255,.12);
-  font-size:13px;
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 12px 35px rgba(0,0,0,.4);
+  font-size:12px;
+  font-weight:800;
   transition:.22s;
-  z-index:100;
 }
 
 .toast.show{
@@ -335,10 +619,72 @@ button:active{
   transform:translate(-50%,0);
 }
 
-@media(max-width:400px){
+/* FLOATING SCORE */
+
+.float-score{
+  position:fixed;
+  z-index:90;
+  pointer-events:none;
+  color:#fbbf24;
+  font-size:18px;
+  font-weight:1000;
+  animation:floatScore .8s ease-out forwards;
+  text-shadow:0 0 12px rgba(251,191,36,.6);
+}
+
+@keyframes floatScore{
+  from{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  to{
+    opacity:0;
+    transform:translateY(-55px) scale(1.3);
+  }
+}
+
+/* PARTICLES */
+
+.particle{
+  position:fixed;
+  z-index:85;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  pointer-events:none;
+  animation:particleFly .7s ease-out forwards;
+}
+
+@keyframes particleFly{
+  from{
+    opacity:1;
+    transform:translate(0,0) scale(1);
+  }
+  to{
+    opacity:0;
+    transform:translate(var(--x),var(--y)) scale(.1);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
   .wrap{
     padding-left:8px;
     padding-right:8px;
+  }
+
+  .stats{
+    gap:4px;
+  }
+
+  .stat{
+    padding:8px 2px;
+  }
+
+  .stat strong{
+    font-size:15px;
   }
 
   .board{
@@ -349,6 +695,27 @@ button:active{
   .cell{
     border-radius:5px;
   }
+
+}
+
+@media(max-width:350px){
+
+  .title h1{
+    font-size:32px;
+  }
+
+  .stats .stat small{
+    font-size:7px;
+  }
+
+  .stats .stat strong{
+    font-size:14px;
+  }
+
+  .power{
+    font-size:10px;
+  }
+
 }
 </style>
 </head>
@@ -364,13 +731,13 @@ button:active{
 
   <div class="title">
     <h1>MINES RUSH</h1>
-    <p>Think Fast • Find Safe Tiles • Beat Your Time</p>
+    <p>Think Fast • Build Combos • Beat Your Best</p>
   </div>
 
   <div class="difficulty">
-    <button class="diff active" data-mode="easy">Easy</button>
-    <button class="diff" data-mode="normal">Normal</button>
-    <button class="diff" data-mode="hard">Hard</button>
+    <button class="diff active" data-mode="easy">🟢 Easy</button>
+    <button class="diff" data-mode="normal">🟡 Normal</button>
+    <button class="diff" data-mode="hard">🔴 Hard</button>
   </div>
 
   <div class="stats">
@@ -386,10 +753,30 @@ button:active{
     </div>
 
     <div class="stat">
-      <small>Best</small>
-      <strong id="best">--</strong>
+      <small>Score</small>
+      <strong id="score">0</strong>
     </div>
 
+    <div class="stat">
+      <small>Combo</small>
+      <strong id="combo">x1</strong>
+    </div>
+
+    <div class="stat">
+      <small>Level</small>
+      <strong id="level">1</strong>
+    </div>
+
+  </div>
+
+  <div class="xp-wrap">
+    <div class="xp-top">
+      <span>RUSH XP</span>
+      <span id="xpText">0 / 100</span>
+    </div>
+    <div class="xp-bar">
+      <div class="xp-fill" id="xpFill"></div>
+    </div>
   </div>
 
   <div class="board-wrap">
@@ -406,7 +793,26 @@ button:active{
           Great job!
         </p>
 
-        <button id="playAgain">
+        <div class="result-stats">
+
+          <div class="result-stat">
+            <small>SCORE</small>
+            <strong id="finalScore">0</strong>
+          </div>
+
+          <div class="result-stat">
+            <small>TIME</small>
+            <strong id="finalTime">0s</strong>
+          </div>
+
+          <div class="result-stat">
+            <small>COMBO</small>
+            <strong id="finalCombo">x1</strong>
+          </div>
+
+        </div>
+
+        <button class="main-btn" id="playAgain">
           PLAY AGAIN
         </button>
 
@@ -416,31 +822,56 @@ button:active{
 
   </div>
 
+  <div class="powerups">
+
+    <button class="power radar" id="radarBtn">
+      📡 Radar
+      <span id="radarCount">2 uses</span>
+    </button>
+
+    <button class="power shield" id="shieldBtn">
+      🛡️ Shield
+      <span id="shieldCount">1 use</span>
+    </button>
+
+    <button class="power hint" id="hintBtn">
+      💡 Hint
+      <span id="hintCount">3 uses</span>
+    </button>
+
+  </div>
+
   <div class="controls">
 
     <button id="newGame">
       🔄 New Game
     </button>
 
+    <button class="secondary" id="pauseBtn">
+      ⏸️ Pause
+    </button>
+
     <button class="secondary" id="flagMode">
-      🚩 Flag Mode
+      🚩 Flag
     </button>
 
   </div>
 
   <div class="instructions">
-    Tap a tile to reveal it. Long-press or use Flag Mode to mark mines.
+    Tap to reveal • Long-press or Flag mode to mark mines • Use power-ups wisely
   </div>
 
   <div class="info">
 
-    <h2>How to Play</h2>
+    <h2>⚡ How to Play</h2>
 
     <p>
-      Find every safe tile without hitting a mine.
-      Numbers tell you how many mines are touching that tile.
-      Use the clues to work out where the hidden mines are.
-      Clear the board as quickly as possible to beat your best time.
+      Reveal every safe tile without hitting a mine.
+      Numbers show how many mines are touching nearby tiles.
+      Build combos by revealing safe tiles quickly.
+      Use Radar to scan for danger, Shield to survive one mine,
+      and Hint to reveal a safe move. Clear the board with the
+      highest score possible.
     </p>
 
   </div>
@@ -450,84 +881,278 @@ button:active{
 <div class="toast" id="toast"></div>
 
 <script>
+"use strict";
+
+/* =========================
+   SETTINGS
+========================= */
 
 const settings = {
-
   easy:{
     rows:9,
     cols:9,
     mines:10
   },
-
   normal:{
     rows:12,
     cols:12,
     mines:22
   },
-
   hard:{
     rows:16,
     cols:16,
     mines:40
   }
-
 };
 
-let mode="easy";
+/* =========================
+   STATE
+========================= */
 
-let rows=9;
-let cols=9;
-let mineTotal=10;
+let mode = "easy";
 
-let cells=[];
-let firstClick=true;
-let gameEnded=false;
-let flagMode=false;
+let rows = 9;
+let cols = 9;
+let mineTotal = 10;
 
-let revealed=0;
-let flags=0;
+let cells = [];
 
-let seconds=0;
-let timerInterval=null;
+let firstClick = true;
+let gameEnded = false;
+let paused = false;
+let flagMode = false;
+let shieldActive = false;
 
-const boardEl=document.getElementById("board");
-const mineCountEl=document.getElementById("mineCount");
-const timerEl=document.getElementById("timer");
-const bestEl=document.getElementById("best");
+let revealed = 0;
+let flags = 0;
 
-const overlay=document.getElementById("overlay");
-const resultTitle=document.getElementById("resultTitle");
-const resultText=document.getElementById("resultText");
+let seconds = 0;
+let score = 0;
+let combo = 1;
+let bestCombo = 1;
+let level = 1;
+let xp = 0;
 
-function bestKey(){
+let timerInterval = null;
+let comboTimeout = null;
 
+let radarUses = 2;
+let shieldUses = 1;
+let hintUses = 3;
+
+let audioCtx = null;
+
+/* =========================
+   DOM
+========================= */
+
+const boardEl = document.getElementById("board");
+const mineCountEl = document.getElementById("mineCount");
+const timerEl = document.getElementById("timer");
+const scoreEl = document.getElementById("score");
+const comboEl = document.getElementById("combo");
+const levelEl = document.getElementById("level");
+
+const xpFill = document.getElementById("xpFill");
+const xpText = document.getElementById("xpText");
+
+const overlay = document.getElementById("overlay");
+const resultTitle = document.getElementById("resultTitle");
+const resultText = document.getElementById("resultText");
+
+const finalScore = document.getElementById("finalScore");
+const finalTime = document.getElementById("finalTime");
+const finalCombo = document.getElementById("finalCombo");
+
+const toast = document.getElementById("toast");
+
+const pauseBtn = document.getElementById("pauseBtn");
+const flagModeBtn = document.getElementById("flagMode");
+
+const radarBtn = document.getElementById("radarBtn");
+const shieldBtn = document.getElementById("shieldBtn");
+const hintBtn = document.getElementById("hintBtn");
+
+const radarCount = document.getElementById("radarCount");
+const shieldCount = document.getElementById("shieldCount");
+const hintCount = document.getElementById("hintCount");
+
+/* =========================
+   AUDIO
+========================= */
+
+function initAudio(){
+
+  if(audioCtx) return;
+
+  try{
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }catch(e){
+    audioCtx = null;
+  }
+
+}
+
+function sound(type){
+
+  if(!audioCtx) return;
+
+  try{
+
+    if(audioCtx.state === "suspended"){
+      audioCtx.resume();
+    }
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    let freq = 440;
+    let duration = .08;
+
+    if(type === "safe"){
+      freq = 520;
+      duration = .06;
+    }
+
+    if(type === "flag"){
+      freq = 330;
+      duration = .08;
+    }
+
+    if(type === "bonus"){
+      freq = 720;
+      duration = .12;
+    }
+
+    if(type === "hint"){
+      freq = 850;
+      duration = .14;
+    }
+
+    if(type === "shield"){
+      freq = 260;
+      duration = .18;
+    }
+
+    if(type === "win"){
+      freq = 780;
+      duration = .3;
+    }
+
+    if(type === "boom"){
+      freq = 90;
+      duration = .4;
+    }
+
+    osc.type = type === "boom" ? "sawtooth" : "sine";
+
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+
+    gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+      .08,
+      audioCtx.currentTime+.01
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .0001,
+      audioCtx.currentTime+duration
+    );
+
+    osc.start();
+    osc.stop(audioCtx.currentTime+duration+.02);
+
+  }catch(e){}
+
+}
+
+/* =========================
+   STORAGE
+========================= */
+
+function bestScoreKey(){
+  return "gamerushMinesScore_"+mode;
+}
+
+function bestTimeKey(){
   return "gamerushMinesBest_"+mode;
+}
+
+function bestComboKey(){
+  return "gamerushMinesCombo_"+mode;
+}
+
+function getBestScore(){
+
+  const v = localStorage.getItem(bestScoreKey());
+
+  return v ? Number(v) : 0;
 
 }
 
-function getBest(){
+function getBestTime(){
 
-  const value=localStorage.getItem(bestKey());
+  const v = localStorage.getItem(bestTimeKey());
 
-  return value ? Number(value) : null;
+  return v ? Number(v) : null;
+
+}
+
+function saveBestStats(){
+
+  const oldScore = getBestScore();
+  const oldTime = getBestTime();
+  const oldCombo = Number(
+    localStorage.getItem(bestComboKey()) || 0
+  );
+
+  if(score > oldScore){
+
+    localStorage.setItem(
+      bestScoreKey(),
+      String(score)
+    );
+
+  }
+
+  if(
+    oldTime === null ||
+    seconds < oldTime
+  ){
+
+    localStorage.setItem(
+      bestTimeKey(),
+      String(seconds)
+    );
+
+  }
+
+  if(bestCombo > oldCombo){
+
+    localStorage.setItem(
+      bestComboKey(),
+      String(bestCombo)
+    );
+
+  }
 
 }
 
-function updateBestDisplay(){
-
-  const best=getBest();
-
-  bestEl.textContent=best===null ? "--" : best;
-
-}
+/* =========================
+   BOARD
+========================= */
 
 function createEmptyBoard(){
 
-  cells=[];
+  cells = [];
 
   for(let r=0;r<rows;r++){
 
-    const row=[];
+    const row = [];
 
     for(let c=0;c<cols;c++){
 
@@ -537,7 +1162,8 @@ function createEmptyBoard(){
         mine:false,
         number:0,
         revealed:false,
-        flagged:false
+        flagged:false,
+        safeHint:false
       });
 
     }
@@ -548,110 +1174,9 @@ function createEmptyBoard(){
 
 }
 
-function startGame(){
-
-  const config=settings[mode];
-
-  rows=config.rows;
-  cols=config.cols;
-  mineTotal=config.mines;
-
-  firstClick=true;
-  gameEnded=false;
-  flagMode=false;
-  revealed=0;
-  flags=0;
-  seconds=0;
-
-  clearInterval(timerInterval);
-
-  timerInterval=null;
-
-  createEmptyBoard();
-
-  renderBoard();
-
-  updateStats();
-
-  hideOverlay();
-
-  document.getElementById("flagMode").textContent=
-    "🚩 Flag Mode";
-
-}
-
-function plantMines(safeRow,safeCol){
-
-  let forbidden=new Set();
-
-  for(let dr=-1;dr<=1;dr++){
-
-    for(let dc=-1;dc<=1;dc++){
-
-      const r=safeRow+dr;
-      const c=safeCol+dc;
-
-      if(r>=0 && r<rows && c>=0 && c<cols){
-
-        forbidden.add(r+"_"+c);
-
-      }
-
-    }
-
-  }
-
-  let placed=0;
-
-  while(placed<mineTotal){
-
-    const r=Math.floor(Math.random()*rows);
-    const c=Math.floor(Math.random()*cols);
-
-    const key=r+"_"+c;
-
-    if(forbidden.has(key)) continue;
-
-    if(cells[r][c].mine) continue;
-
-    cells[r][c].mine=true;
-    placed++;
-
-  }
-
-  calculateNumbers();
-
-}
-
-function calculateNumbers(){
-
-  for(let r=0;r<rows;r++){
-
-    for(let c=0;c<cols;c++){
-
-      if(cells[r][c].mine) continue;
-
-      let count=0;
-
-      neighbors(r,c).forEach(n=>{
-
-        if(cells[n.r][n.c].mine){
-          count++;
-        }
-
-      });
-
-      cells[r][c].number=count;
-
-    }
-
-  }
-
-}
-
 function neighbors(r,c){
 
-  const result=[];
+  const result = [];
 
   for(let dr=-1;dr<=1;dr++){
 
@@ -659,8 +1184,8 @@ function neighbors(r,c){
 
       if(dr===0 && dc===0) continue;
 
-      const nr=r+dr;
-      const nc=c+dc;
+      const nr = r+dr;
+      const nc = c+dc;
 
       if(
         nr>=0 &&
@@ -684,25 +1209,158 @@ function neighbors(r,c){
 
 }
 
+function plantMines(safeRow,safeCol){
+
+  const forbidden = new Set();
+
+  for(let dr=-1;dr<=1;dr++){
+
+    for(let dc=-1;dc<=1;dc++){
+
+      const r = safeRow+dr;
+      const c = safeCol+dc;
+
+      if(
+        r>=0 &&
+        r<rows &&
+        c>=0 &&
+        c<cols
+      ){
+
+        forbidden.add(r+"_"+c);
+
+      }
+
+    }
+
+  }
+
+  let placed = 0;
+
+  while(placed < mineTotal){
+
+    const r = Math.floor(Math.random()*rows);
+    const c = Math.floor(Math.random()*cols);
+
+    const key = r+"_"+c;
+
+    if(forbidden.has(key)) continue;
+    if(cells[r][c].mine) continue;
+
+    cells[r][c].mine = true;
+    placed++;
+
+  }
+
+  calculateNumbers();
+
+}
+
+function calculateNumbers(){
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      if(cells[r][c].mine) continue;
+
+      let count = 0;
+
+      neighbors(r,c).forEach(n=>{
+
+        if(cells[n.r][n.c].mine){
+          count++;
+        }
+
+      });
+
+      cells[r][c].number = count;
+
+    }
+
+  }
+
+}
+
+/* =========================
+   GAME START
+========================= */
+
+function startGame(){
+
+  const config = settings[mode];
+
+  rows = config.rows;
+  cols = config.cols;
+  mineTotal = config.mines;
+
+  firstClick = true;
+  gameEnded = false;
+  paused = false;
+  flagMode = false;
+  shieldActive = false;
+
+  revealed = 0;
+  flags = 0;
+
+  seconds = 0;
+  score = 0;
+  combo = 1;
+  bestCombo = 1;
+  level = 1;
+  xp = 0;
+
+  radarUses = 2;
+  shieldUses = 1;
+  hintUses = 3;
+
+  clearInterval(timerInterval);
+  clearTimeout(comboTimeout);
+
+  timerInterval = null;
+
+  createEmptyBoard();
+
+  hideOverlay();
+
+  renderBoard();
+
+  updateAll();
+
+  pauseBtn.textContent = "⏸️ Pause";
+  flagModeBtn.textContent = "🚩 Flag";
+
+  updatePowerups();
+
+}
+
+/* =========================
+   RENDER
+========================= */
+
 function renderBoard(){
 
-  boardEl.innerHTML="";
+  boardEl.innerHTML = "";
 
-  boardEl.style.gridTemplateColumns=
+  boardEl.style.gridTemplateColumns =
     `repeat(${cols},1fr)`;
 
   for(let r=0;r<rows;r++){
 
     for(let c=0;c<cols;c++){
 
-      const cell=cells[r][c];
+      const cell = cells[r][c];
 
-      const el=document.createElement("div");
+      const el = document.createElement("div");
 
-      el.className="cell";
+      el.className = "cell";
 
-      el.dataset.row=r;
-      el.dataset.col=c;
+      el.dataset.row = r;
+      el.dataset.col = c;
+
+      if(cell.safeHint){
+        el.classList.add("safe-hint");
+      }
 
       if(cell.revealed){
 
@@ -712,10 +1370,13 @@ function renderBoard(){
 
           el.classList.add("mine");
 
-        }else if(cell.number>0){
+        }else if(cell.number > 0){
 
-          el.textContent=cell.number;
-          el.classList.add("num"+cell.number);
+          el.textContent = cell.number;
+
+          el.classList.add(
+            "num"+cell.number
+          );
 
         }
 
@@ -725,13 +1386,10 @@ function renderBoard(){
 
       }
 
-      el.addEventListener("click",()=>{
-
-        handleCell(r,c);
-
-      });
-
-      addLongPress(el,r,c);
+      el.addEventListener(
+        "pointerdown",
+        handlePointer
+      );
 
       boardEl.appendChild(el);
 
@@ -741,33 +1399,71 @@ function renderBoard(){
 
 }
 
-function handleCell(r,c){
+function handlePointer(e){
 
-  if(gameEnded) return;
+  e.preventDefault();
 
-  const cell=cells[r][c];
+  if(gameEnded || paused) return;
 
-  if(cell.revealed) return;
+  initAudio();
+
+  const el = e.currentTarget;
+
+  const r = Number(el.dataset.row);
+  const c = Number(el.dataset.col);
+
+  if(e.button === 2){
+
+    toggleFlag(r,c);
+
+    return;
+
+  }
 
   if(flagMode){
 
     toggleFlag(r,c);
-    return;
+
+  }else{
+
+    handleCell(r,c);
 
   }
+
+}
+
+/* =========================
+   CELL ACTION
+========================= */
+
+function handleCell(r,c){
+
+  if(gameEnded || paused) return;
+
+  const cell = cells[r][c];
+
+  if(cell.revealed) return;
 
   if(cell.flagged) return;
 
   if(firstClick){
 
     plantMines(r,c);
-    firstClick=false;
+
+    firstClick = false;
 
     startTimer();
 
   }
 
   if(cell.mine){
+
+    if(shieldUses > 0){
+
+      useShield(r,c);
+      return;
+
+    }
 
     loseGame(r,c);
     return;
@@ -776,9 +1472,21 @@ function handleCell(r,c){
 
   revealCell(r,c);
 
+  addCombo();
+
+  const gained = calculateRevealScore(cell);
+
+  addScore(gained);
+
+  sound(
+    combo >= 4 ? "bonus" : "safe"
+  );
+
+  clearHints();
+
   renderBoard();
 
-  updateStats();
+  updateAll();
 
   checkWin();
 
@@ -786,7 +1494,7 @@ function handleCell(r,c){
 
 function revealCell(r,c){
 
-  const cell=cells[r][c];
+  const cell = cells[r][c];
 
   if(
     cell.revealed ||
@@ -794,10 +1502,13 @@ function revealCell(r,c){
     cell.mine
   ) return;
 
-  cell.revealed=true;
+  cell.revealed = true;
+
   revealed++;
 
-  if(cell.number===0){
+  addXP(3);
+
+  if(cell.number === 0){
 
     neighbors(r,c).forEach(n=>{
 
@@ -809,103 +1520,363 @@ function revealCell(r,c){
 
 }
 
+function calculateRevealScore(cell){
+
+  let base = 10;
+
+  if(cell.number === 0){
+    base += 10;
+  }
+
+  const difficultyBonus =
+    mode === "easy" ? 1 :
+    mode === "normal" ? 1.5 : 2;
+
+  return Math.floor(
+    base *
+    combo *
+    difficultyBonus
+  );
+
+}
+
+/* =========================
+   COMBO
+========================= */
+
+function addCombo(){
+
+  combo++;
+
+  if(combo > bestCombo){
+    bestCombo = combo;
+  }
+
+  clearTimeout(comboTimeout);
+
+  comboTimeout = setTimeout(()=>{
+
+    combo = 1;
+
+    updateAll();
+
+  },2500);
+
+  if(combo > 2){
+
+    showFloatingText(
+      "COMBO x"+combo
+    );
+
+  }
+
+}
+
+function addScore(value){
+
+  score += value;
+
+  showFloatingText(
+    "+"+value
+  );
+
+}
+
+function addXP(value){
+
+  xp += value;
+
+  while(xp >= 100){
+
+    xp -= 100;
+
+    level++;
+
+    score += 100;
+
+    showToast(
+      "⚡ LEVEL "+level+"!"
+    );
+
+    sound("bonus");
+
+  }
+
+}
+
+/* =========================
+   FLAGS
+========================= */
+
 function toggleFlag(r,c){
 
-  if(gameEnded) return;
+  if(gameEnded || paused) return;
 
-  const cell=cells[r][c];
+  const cell = cells[r][c];
 
   if(cell.revealed) return;
 
   if(cell.flagged){
 
-    cell.flagged=false;
+    cell.flagged = false;
+
     flags--;
+
+    sound("flag");
 
   }else{
 
-    if(flags>=mineTotal){
+    if(flags >= mineTotal){
 
-      showToast("No flags left");
+      showToast("🚩 No flags left");
 
       return;
 
     }
 
-    cell.flagged=true;
+    cell.flagged = true;
+
     flags++;
+
+    score += 5;
+
+    sound("flag");
 
   }
 
   renderBoard();
-  updateStats();
+
+  updateAll();
 
 }
 
-function addLongPress(el,r,c){
-
-  let timer=null;
-  let triggered=false;
-
-  el.addEventListener("touchstart",function(){
-
-    triggered=false;
-
-    timer=setTimeout(()=>{
-
-      triggered=true;
-
-      toggleFlag(r,c);
-
-    },550);
-
-  },{passive:true});
-
-  el.addEventListener("touchend",function(e){
-
-    clearTimeout(timer);
-
-    if(triggered){
-
-      e.preventDefault();
-
-    }
-
-  },{passive:false});
-
-  el.addEventListener("touchmove",function(){
-
-    clearTimeout(timer);
-
-  },{passive:true});
-
-}
+/* =========================
+   TIMER
+========================= */
 
 function startTimer(){
 
   clearInterval(timerInterval);
 
-  timerInterval=setInterval(()=>{
+  timerInterval = setInterval(()=>{
 
-    if(gameEnded) return;
+    if(gameEnded || paused) return;
 
     seconds++;
 
-    timerEl.textContent=seconds;
-
-    if(seconds>=999){
-      seconds=999;
+    if(seconds > 999){
+      seconds = 999;
     }
+
+    timerEl.textContent = seconds;
 
   },1000);
 
 }
 
+/* =========================
+   POWER RADAR
+========================= */
+
+function useRadar(){
+
+  if(
+    gameEnded ||
+    paused ||
+    radarUses <= 0
+  ) return;
+
+  radarUses--;
+
+  let minesFound = 0;
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      const cell = cells[r][c];
+
+      if(
+        cell.mine &&
+        !cell.flagged &&
+        !cell.revealed
+      ){
+
+        const nearbySafe = neighbors(r,c)
+          .some(n=>{
+            const x = cells[n.r][n.c];
+            return x.revealed;
+          });
+
+        if(nearbySafe){
+
+          cell.safeHint = false;
+          cell.flagged = true;
+
+          flags++;
+
+          minesFound++;
+
+        }
+
+      }
+
+    }
+
+  }
+
+  score += minesFound * 20;
+
+  sound("hint");
+
+  showToast(
+    minesFound
+      ? "📡 Radar marked "+minesFound+" mine"+(minesFound===1?"":"s")
+      : "📡 No nearby mines detected"
+  );
+
+  renderBoard();
+
+  updateAll();
+
+}
+
+/* =========================
+   SHIELD
+========================= */
+
+function useShield(r,c){
+
+  if(shieldUses <= 0){
+    loseGame(r,c);
+    return;
+  }
+
+  shieldUses--;
+
+  shieldActive = true;
+
+  score += 50;
+
+  addXP(15);
+
+  showToast(
+    "🛡️ Shield saved you!"
+  );
+
+  sound("shield");
+
+  cells[r][c].mine = false;
+
+  calculateNumbers();
+
+  revealCell(r,c);
+
+  shieldActive = false;
+
+  renderBoard();
+
+  updateAll();
+
+}
+
+/* =========================
+   HINT
+========================= */
+
+function useHint(){
+
+  if(
+    gameEnded ||
+    paused ||
+    hintUses <= 0
+  ) return;
+
+  const safeCells = [];
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      const cell = cells[r][c];
+
+      if(
+        !cell.revealed &&
+        !cell.mine &&
+        !cell.flagged
+      ){
+
+        safeCells.push(cell);
+
+      }
+
+    }
+
+  }
+
+  if(!safeCells.length) return;
+
+  hintUses--;
+
+  const chosen =
+    safeCells[
+      Math.floor(
+        Math.random()*safeCells.length
+      )
+    ];
+
+  chosen.safeHint = true;
+
+  score = Math.max(0,score-20);
+
+  showToast(
+    "💡 Green tile is safe!"
+  );
+
+  sound("hint");
+
+  renderBoard();
+
+  updateAll();
+
+  setTimeout(()=>{
+
+    chosen.safeHint = false;
+
+    renderBoard();
+
+  },1800);
+
+}
+
+/* =========================
+   CLEAR HINTS
+========================= */
+
+function clearHints(){
+
+  for(let r=0;r<rows;r++){
+
+    for(let c=0;c<cols;c++){
+
+      cells[r][c].safeHint = false;
+
+    }
+
+  }
+
+}
+
+/* =========================
+   WIN / LOSE
+========================= */
+
 function checkWin(){
 
-  const safeTiles=rows*cols-mineTotal;
+  const safeTiles =
+    rows*cols-mineTotal;
 
-  if(revealed>=safeTiles){
+  if(revealed >= safeTiles){
 
     winGame();
 
@@ -915,61 +1886,98 @@ function checkWin(){
 
 function winGame(){
 
-  gameEnded=true;
+  if(gameEnded) return;
+
+  gameEnded = true;
 
   clearInterval(timerInterval);
 
-  const oldBest=getBest();
+  const oldBestScore = getBestScore();
+  const oldBestTime = getBestTime();
 
-  let newRecord=false;
-
-  if(oldBest===null || seconds<oldBest){
-
-    localStorage.setItem(
-      bestKey(),
-      seconds
-    );
-
-    newRecord=true;
-
-  }
+  saveBestStats();
 
   revealAllMines();
 
   renderBoard();
 
-  updateBestDisplay();
+  const newScore =
+    score > oldBestScore;
 
-  resultTitle.textContent=
-    newRecord ? "🏆 New Record!" : "🎉 You Win!";
+  const newTime =
+    oldBestTime === null ||
+    seconds < oldBestTime;
 
-  resultText.textContent=
-    "You cleared the board in "+seconds+
-    " seconds."+
-    (newRecord ? " That's your new best time!" : "");
+  resultTitle.textContent =
+    newScore || newTime
+      ? "🏆 NEW RECORD!"
+      : "🎉 YOU WIN!";
+
+  resultText.textContent =
+    newScore
+      ? "Amazing run! You created a new high score."
+      : "Perfect sweep! Can you beat your record?";
+
+  finalScore.textContent = score;
+
+  finalTime.textContent =
+    seconds+"s";
+
+  finalCombo.textContent =
+    "x"+bestCombo;
 
   overlay.classList.add("show");
+
+  createParticles(
+    window.innerWidth/2,
+    window.innerHeight/2,
+    28
+  );
+
+  sound("win");
 
 }
 
 function loseGame(hitRow,hitCol){
 
-  gameEnded=true;
+  if(gameEnded) return;
+
+  gameEnded = true;
 
   clearInterval(timerInterval);
 
-  cells[hitRow][hitCol].mine=true;
+  cells[hitRow][hitCol].mine = true;
 
   revealAllMines();
 
   renderBoard();
 
-  resultTitle.textContent="💥 BOOM!";
+  resultTitle.textContent =
+    "💥 BOOM!";
 
-  resultText.textContent=
-    "You found a mine. Try again and beat your best time.";
+  resultText.textContent =
+    "You hit a mine. Use your clues and power-ups to survive the next run.";
+
+  finalScore.textContent = score;
+
+  finalTime.textContent =
+    seconds+"s";
+
+  finalCombo.textContent =
+    "x"+bestCombo;
 
   overlay.classList.add("show");
+
+  document.querySelector(".board")
+    .classList.add("shake");
+
+  createParticles(
+    window.innerWidth/2,
+    window.innerHeight/2,
+    18
+  );
+
+  sound("boom");
 
 }
 
@@ -981,7 +1989,7 @@ function revealAllMines(){
 
       if(cells[r][c].mine){
 
-        cells[r][c].revealed=true;
+        cells[r][c].revealed = true;
 
       }
 
@@ -991,16 +1999,103 @@ function revealAllMines(){
 
 }
 
-function updateStats(){
+/* =========================
+   PAUSE
+========================= */
 
-  mineCountEl.textContent=
-    Math.max(0,mineTotal-flags);
+function togglePause(){
 
-  timerEl.textContent=seconds;
+  if(gameEnded) return;
 
-  updateBestDisplay();
+  paused = !paused;
+
+  if(paused){
+
+    pauseBtn.textContent =
+      "▶️ Resume";
+
+    showToast(
+      "⏸️ Game Paused"
+    );
+
+  }else{
+
+    pauseBtn.textContent =
+      "⏸️ Pause";
+
+    showToast(
+      "▶️ Game Resumed"
+    );
+
+  }
 
 }
+
+/* =========================
+   STATS
+========================= */
+
+function updateAll(){
+
+  mineCountEl.textContent =
+    Math.max(0,mineTotal-flags);
+
+  timerEl.textContent =
+    seconds;
+
+  scoreEl.textContent =
+    score.toLocaleString();
+
+  comboEl.textContent =
+    "x"+combo;
+
+  levelEl.textContent =
+    level;
+
+  const percent =
+    Math.min(100,xp);
+
+  xpFill.style.width =
+    percent+"%";
+
+  xpText.textContent =
+    xp+" / 100";
+
+  updatePowerups();
+
+}
+
+function updatePowerups(){
+
+  radarCount.textContent =
+    radarUses+" use"+(radarUses===1?"":"s");
+
+  shieldCount.textContent =
+    shieldUses+" use"+(shieldUses===1?"":"s");
+
+  hintCount.textContent =
+    hintUses+" use"+(hintUses===1?"":"s");
+
+  radarBtn.disabled =
+    radarUses <= 0 ||
+    gameEnded ||
+    paused;
+
+  shieldBtn.disabled =
+    shieldUses <= 0 ||
+    gameEnded ||
+    paused;
+
+  hintBtn.disabled =
+    hintUses <= 0 ||
+    gameEnded ||
+    paused;
+
+}
+
+/* =========================
+   OVERLAY
+========================= */
 
 function hideOverlay(){
 
@@ -1008,36 +2103,121 @@ function hideOverlay(){
 
 }
 
+/* =========================
+   TOAST
+========================= */
+
+let toastTimer = null;
+
 function showToast(message){
 
-  const el=document.getElementById("toast");
+  toast.textContent = message;
 
-  el.textContent=message;
+  toast.classList.add("show");
 
-  el.classList.add("show");
+  clearTimeout(toastTimer);
 
-  clearTimeout(showToast.timer);
+  toastTimer = setTimeout(()=>{
 
-  showToast.timer=setTimeout(()=>{
+    toast.classList.remove("show");
 
-    el.classList.remove("show");
+  },1100);
 
+}
+
+/* =========================
+   FLOATING SCORE
+========================= */
+
+function showFloatingText(text){
+
+  const el =
+    document.createElement("div");
+
+  el.className =
+    "float-score";
+
+  el.textContent =
+    text;
+
+  el.style.left =
+    (window.innerWidth/2-30)+"px";
+
+  el.style.top =
+    (window.innerHeight/2)+"px";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>{
+    el.remove();
   },800);
 
 }
 
-/* Difficulty */
+/* =========================
+   PARTICLES
+========================= */
 
-document.querySelectorAll(".diff").forEach(btn=>{
+function createParticles(x,y,count){
+
+  for(let i=0;i<count;i++){
+
+    const p =
+      document.createElement("div");
+
+    p.className =
+      "particle";
+
+    p.style.left =
+      x+"px";
+
+    p.style.top =
+      y+"px";
+
+    const angle =
+      Math.random()*Math.PI*2;
+
+    const distance =
+      40+Math.random()*120;
+
+    p.style.setProperty(
+      "--x",
+      Math.cos(angle)*distance+"px"
+    );
+
+    p.style.setProperty(
+      "--y",
+      Math.sin(angle)*distance+"px"
+    );
+
+    document.body.appendChild(p);
+
+    setTimeout(()=>{
+      p.remove();
+    },750);
+
+  }
+
+}
+
+/* =========================
+   DIFFICULTY
+========================= */
+
+document.querySelectorAll(".diff")
+.forEach(btn=>{
 
   btn.addEventListener("click",()=>{
 
-    document.querySelectorAll(".diff")
-      .forEach(b=>b.classList.remove("active"));
+    document
+      .querySelectorAll(".diff")
+      .forEach(b=>{
+        b.classList.remove("active");
+      });
 
     btn.classList.add("active");
 
-    mode=btn.dataset.mode;
+    mode = btn.dataset.mode;
 
     startGame();
 
@@ -1045,49 +2225,191 @@ document.querySelectorAll(".diff").forEach(btn=>{
 
 });
 
-/* Buttons */
+/* =========================
+   BUTTONS
+========================= */
 
-document.getElementById("newGame")
-.addEventListener("click",()=>{
+document
+  .getElementById("newGame")
+  .addEventListener("click",()=>{
 
-  startGame();
+    initAudio();
+    startGame();
 
-});
+  });
 
-document.getElementById("playAgain")
-.addEventListener("click",()=>{
+document
+  .getElementById("playAgain")
+  .addEventListener("click",()=>{
 
-  startGame();
+    initAudio();
+    startGame();
 
-});
+  });
 
-document.getElementById("flagMode")
-.addEventListener("click",function(){
+pauseBtn.addEventListener(
+  "click",
+  togglePause
+);
 
-  flagMode=!flagMode;
+flagModeBtn.addEventListener(
+  "click",
+  ()=>{
 
-  this.textContent=
-    flagMode
-    ? "🚩 Flag Mode ON"
-    : "🚩 Flag Mode";
+    if(gameEnded || paused) return;
 
-  showToast(
-    flagMode
-    ? "Tap tiles to place flags"
-    : "Flag mode off"
-  );
+    flagMode = !flagMode;
 
-});
+    flagModeBtn.textContent =
+      flagMode
+        ? "🚩 Flag ON"
+        : "🚩 Flag";
 
-/* Prevent accidental browser menu */
+    showToast(
+      flagMode
+        ? "🚩 Tap tiles to flag"
+        : "Flag mode off"
+    );
 
-document.addEventListener("contextmenu",e=>{
-
-  if(e.target.classList.contains("cell")){
-    e.preventDefault();
   }
+);
 
-});
+radarBtn.addEventListener(
+  "click",
+  ()=>{
+
+    initAudio();
+    useRadar();
+
+  }
+);
+
+shieldBtn.addEventListener(
+  "click",
+  ()=>{
+
+    initAudio();
+
+    if(shieldUses > 0){
+
+      showToast(
+        "🛡️ Shield active for your next mine!"
+      );
+
+      shieldUses--;
+
+      shieldActive = true;
+
+      updatePowerups();
+
+    }
+
+  }
+);
+
+hintBtn.addEventListener(
+  "click",
+  ()=>{
+
+    initAudio();
+    useHint();
+
+  }
+);
+
+/* =========================
+   RIGHT CLICK
+========================= */
+
+document.addEventListener(
+  "contextmenu",
+  e=>{
+
+    if(
+      e.target &&
+      e.target.classList &&
+      e.target.classList.contains("cell")
+    ){
+
+      e.preventDefault();
+
+    }
+
+  }
+);
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener(
+  "keydown",
+  e=>{
+
+    if(e.key.toLowerCase()==="f"){
+
+      flagModeBtn.click();
+
+    }
+
+    if(e.key.toLowerCase()==="p"){
+
+      togglePause();
+
+    }
+
+    if(e.key.toLowerCase()==="h"){
+
+      hintBtn.click();
+
+    }
+
+    if(e.key.toLowerCase()==="r"){
+
+      radarBtn.click();
+
+    }
+
+    if(e.key==="Escape"){
+
+      if(!gameEnded){
+        paused = true;
+        pauseBtn.textContent =
+          "▶️ Resume";
+      }
+
+    }
+
+  }
+);
+
+/* =========================
+   AUTO PAUSE
+========================= */
+
+document.addEventListener(
+  "visibilitychange",
+  ()=>{
+
+    if(
+      document.hidden &&
+      !gameEnded &&
+      !firstClick
+    ){
+
+      paused = true;
+
+      pauseBtn.textContent =
+        "▶️ Resume";
+
+    }
+
+  }
+);
+
+/* =========================
+   START
+========================= */
 
 startGame();
 
