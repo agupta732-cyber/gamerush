@@ -2,29 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 
 <title>Stack Master - Addictive Block Stacking Game | GameRush</title>
-<meta name="description" content="Play Stack Master on GameRush. Stack moving blocks, build perfect combos, beat your high score and survive as the game gets faster. Free browser game.">
+<meta name="description" content="Play Stack Master free on GameRush. Stack moving blocks, create perfect placements, build combos and beat your high score.">
 <meta name="keywords" content="Stack Master, stacking game, block game, arcade game, free browser game, GameRush">
+<meta name="robots" content="index,follow">
+
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/stack-master.html">
+
+<meta property="og:title" content="Stack Master - GameRush">
+<meta property="og:description" content="Stack moving blocks, build combos and beat your high score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agupta732-cyber.github.io/gamerush/stack-master.html">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
 
 <style>
 *{
   box-sizing:border-box;
   margin:0;
   padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+  --cyan:#22d3ee;
+  --blue:#3b82f6;
+  --purple:#8b5cf6;
+  --pink:#f472b6;
+  --yellow:#facc15;
+  --green:#4ade80;
 }
 
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(circle at top,#16245c 0%,#080b20 45%,#03040d 100%);
-  color:#fff;
   min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(34,211,238,.18),transparent 28%),
+    radial-gradient(circle at 90% 20%,rgba(139,92,246,.25),transparent 30%),
+    radial-gradient(circle at 50% 100%,rgba(244,114,182,.12),transparent 35%),
+    #040711;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
   display:flex;
   justify-content:center;
-  align-items:center;
-  padding:15px;
+  padding:12px;
+  overflow-x:hidden;
 }
 
 .game-wrap{
@@ -33,115 +64,218 @@ body{
   text-align:center;
 }
 
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+
 .logo{
-  font-size:28px;
+  color:#fff;
+  text-decoration:none;
+  font-size:25px;
   font-weight:900;
-  margin-bottom:8px;
-  letter-spacing:.5px;
+  letter-spacing:-.5px;
 }
 
 .logo span{
-  color:#00eaff;
+  color:var(--cyan);
+}
+
+.home{
+  color:#cbd5e1;
+  text-decoration:none;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:800;
 }
 
 .subtitle{
-  color:#aeb9dc;
-  font-size:14px;
-  margin-bottom:15px;
+  color:#a5b4fc;
+  font-size:13px;
+  margin-bottom:12px;
+  font-weight:700;
 }
 
 .panel{
-  background:rgba(10,15,45,.86);
-  border:1px solid rgba(0,234,255,.25);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12,20,55,.9),
+      rgba(5,9,25,.92)
+    );
+  border:1px solid rgba(34,211,238,.2);
   border-radius:22px;
-  padding:15px;
-  box-shadow:0 0 40px rgba(0,234,255,.08);
-  backdrop-filter:blur(10px);
+  padding:14px;
+  box-shadow:
+    0 20px 70px rgba(0,0,0,.35),
+    0 0 45px rgba(34,211,238,.06);
+  backdrop-filter:blur(12px);
 }
 
 .stats{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-bottom:12px;
+  gap:7px;
+  margin-bottom:10px;
 }
 
 .stat{
-  background:#11183b;
-  border-radius:12px;
-  padding:9px 5px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.09),
+      rgba(255,255,255,.035)
+    );
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:13px;
+  padding:9px 4px;
 }
 
 .stat small{
   display:block;
-  color:#8996c4;
-  font-size:10px;
+  color:#94a3b8;
+  font-size:9px;
   margin-bottom:3px;
   text-transform:uppercase;
+  letter-spacing:.7px;
+  font-weight:800;
 }
 
 .stat strong{
-  font-size:18px;
+  font-size:19px;
+}
+
+.stat:nth-child(1) strong{
+  color:#67e8f9;
+}
+
+.stat:nth-child(2) strong{
+  color:#c4b5fd;
+}
+
+.stat:nth-child(3) strong{
+  color:#fde68a;
+}
+
+.stat:nth-child(4) strong{
+  color:#86efac;
+}
+
+.canvas-wrap{
+  position:relative;
+  width:100%;
+  max-width:760px;
+  margin:auto;
 }
 
 #gameCanvas{
   width:100%;
-  max-width:760px;
   height:auto;
   display:block;
   margin:auto;
-  border-radius:16px;
-  background:#070a19;
-  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  background:#060a18;
+  border:2px solid rgba(34,211,238,.18);
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.4),
+    0 0 30px rgba(34,211,238,.06);
   touch-action:none;
 }
 
+.canvas-label{
+  position:absolute;
+  top:10px;
+  left:12px;
+  padding:5px 9px;
+  border-radius:8px;
+  background:rgba(2,6,23,.55);
+  border:1px solid rgba(255,255,255,.08);
+  color:#94a3b8;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.8px;
+  pointer-events:none;
+}
+
 .controls{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:13px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:11px;
 }
 
 button{
+  min-height:46px;
   border:0;
-  border-radius:12px;
-  padding:11px 18px;
-  font-weight:800;
+  border-radius:13px;
+  padding:10px 9px;
+  font-weight:900;
   color:#fff;
-  background:#18224c;
+  background:
+    linear-gradient(135deg,#172554,#1e3a8a);
+  border:1px solid rgba(255,255,255,.08);
   cursor:pointer;
-  transition:.15s;
+  transition:.12s;
+  box-shadow:0 7px 18px rgba(0,0,0,.15);
 }
 
 button:hover{
-  transform:translateY(-2px);
-  background:#24336c;
+  transform:translateY(-1px);
+}
+
+button:active{
+  transform:scale(.95);
 }
 
 #startBtn{
-  background:linear-gradient(135deg,#00d9ff,#006eff);
+  background:linear-gradient(135deg,#06b6d4,#2563eb);
+}
+
+#dropBtn{
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
 }
 
 #restartBtn{
-  background:linear-gradient(135deg,#ff3c9e,#ff1744);
+  background:linear-gradient(135deg,#ec4899,#e11d48);
 }
 
 #soundBtn{
-  background:#202b58;
+  background:linear-gradient(135deg,#0891b2,#0e7490);
+}
+
+#pauseBtn{
+  background:linear-gradient(135deg,#334155,#475569);
 }
 
 .help{
-  margin-top:12px;
-  color:#8f9bc1;
+  margin-top:11px;
+  color:#94a3b8;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.help strong{
+  color:#c4b5fd;
+}
+
+.message{
+  min-height:20px;
+  margin-top:7px;
+  color:#67e8f9;
   font-size:12px;
+  font-weight:900;
 }
 
 .overlay{
   position:fixed;
   inset:0;
-  background:rgba(2,4,15,.78);
+  background:rgba(2,4,15,.82);
+  backdrop-filter:blur(7px);
   display:none;
   justify-content:center;
   align-items:center;
@@ -149,45 +283,128 @@ button:hover{
   z-index:10;
 }
 
+.overlay.show{
+  display:flex;
+}
+
 .overlay-box{
-  width:min(420px,100%);
-  background:#101638;
-  border:1px solid rgba(0,234,255,.3);
-  border-radius:22px;
+  width:min(430px,100%);
+  background:
+    linear-gradient(
+      145deg,
+      #111936,
+      #090f25
+    );
+  border:1px solid rgba(34,211,238,.25);
+  border-radius:24px;
   padding:28px 20px;
   text-align:center;
-  box-shadow:0 0 60px rgba(0,0,0,.5);
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.55),
+    0 0 40px rgba(34,211,238,.08);
+}
+
+.overlay-icon{
+  font-size:45px;
+  margin-bottom:4px;
 }
 
 .overlay-box h2{
   font-size:32px;
-  margin-bottom:8px;
+  margin-bottom:5px;
 }
 
 .final-score{
-  font-size:48px;
-  font-weight:900;
-  color:#00eaff;
-  margin:10px 0;
+  font-size:52px;
+  font-weight:1000;
+  color:var(--cyan);
+  margin:8px 0;
+  text-shadow:0 0 25px rgba(34,211,238,.3);
 }
 
-.message{
+.final-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin:15px 0;
+}
+
+.final-stat{
+  padding:10px;
+  border-radius:12px;
+  background:rgba(255,255,255,.055);
+}
+
+.final-stat small{
+  display:block;
+  color:#64748b;
+  font-size:9px;
+}
+
+.final-stat strong{
+  display:block;
+  margin-top:3px;
+  font-size:19px;
+}
+
+.final-message{
   color:#aeb9dc;
-  margin-bottom:20px;
+  margin-bottom:17px;
+  line-height:1.5;
+  font-size:13px;
+}
+
+#playAgain{
+  width:100%;
+  background:linear-gradient(135deg,#06b6d4,#2563eb);
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translate(-50%,25px) scale(.95);
+  opacity:0;
+  pointer-events:none;
+  z-index:20;
+  padding:10px 18px;
+  border-radius:13px;
+  background:rgba(15,23,42,.96);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 12px 35px rgba(0,0,0,.35);
+  font-size:13px;
+  font-weight:900;
+  transition:.2s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0) scale(1);
+}
+
+.new-best{
+  animation:newBest .55s ease;
+}
+
+@keyframes newBest{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.12)}
+  100%{transform:scale(1)}
 }
 
 @media(max-width:600px){
+
   body{
-    padding:8px;
+    padding:7px;
   }
 
   .logo{
-    font-size:23px;
+    font-size:22px;
   }
 
   .panel{
-    padding:10px;
-    border-radius:17px;
+    padding:9px;
+    border-radius:18px;
   }
 
   .stats{
@@ -195,20 +412,48 @@ button:hover{
   }
 
   .stat{
-    padding:7px 3px;
+    padding:8px 3px;
+  }
+
+  .stat strong{
+    font-size:16px;
+  }
+
+  .controls{
+    gap:5px;
+  }
+
+  button{
+    min-height:48px;
+    padding:9px 4px;
+    font-size:11px;
+  }
+
+  .help{
+    font-size:10px;
+  }
+}
+
+@media(max-width:390px){
+
+  .home{
+    padding:8px 9px;
+  }
+
+  .controls{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  #dropBtn{
+    grid-column:span 2;
+  }
+
+  .stat small{
+    font-size:8px;
   }
 
   .stat strong{
     font-size:15px;
-  }
-
-  button{
-    padding:10px 14px;
-    font-size:12px;
-  }
-
-  .help{
-    font-size:11px;
   }
 }
 </style>
@@ -218,12 +463,19 @@ button:hover{
 
 <div class="game-wrap">
 
-  <div class="logo">🎮 <span>GameRush</span></div>
-  <div class="subtitle">Stack Master — How high can you build?</div>
+  <div class="top">
+    <a href="index.html" class="logo">Game<span>Rush</span></a>
+    <a href="index.html" class="home">← Games</a>
+  </div>
+
+  <div class="subtitle">
+    Stack Master — Build higher. Stack smarter. 🧱
+  </div>
 
   <div class="panel">
 
     <div class="stats">
+
       <div class="stat">
         <small>Score</small>
         <strong id="score">0</strong>
@@ -243,188 +495,330 @@ button:hover{
         <small>Best</small>
         <strong id="best">0</strong>
       </div>
+
     </div>
 
-    <canvas id="gameCanvas" width="760" height="600"></canvas>
+    <div class="canvas-wrap">
+
+      <canvas
+        id="gameCanvas"
+        width="760"
+        height="600">
+      </canvas>
+
+      <div class="canvas-label">
+        STACK ZONE
+      </div>
+
+    </div>
 
     <div class="controls">
-      <button id="startBtn">▶ Start Game</button>
-      <button id="restartBtn">↻ Restart</button>
-      <button id="soundBtn">🔊 Sound ON</button>
+
+      <button id="startBtn">
+        ▶ Start
+      </button>
+
+      <button id="dropBtn">
+        🎯 DROP
+      </button>
+
+      <button id="pauseBtn">
+        ⏸ Pause
+      </button>
+
+      <button id="restartBtn">
+        ↻ New Game
+      </button>
+
+      <button id="soundBtn">
+        🔊 Sound
+      </button>
+
     </div>
 
     <div class="help">
-      Tap / Click / Press SPACE to drop the block • Perfect placement gives bonus points
+      <strong>Tap / Click / SPACE</strong> to drop the block.
+      Perfect placement gives bigger bonuses.
+      Press <strong>P</strong> to pause.
+    </div>
+
+    <div class="message" id="message">
+      Ready to build?
     </div>
 
   </div>
+
 </div>
 
 <div class="overlay" id="gameOver">
 
   <div class="overlay-box">
 
-    <h2>🏆 Game Over</h2>
+    <div class="overlay-icon" id="overIcon">
+      💥
+    </div>
 
-    <div class="final-score" id="finalScore">0</div>
+    <h2 id="overTitle">
+      Game Over
+    </h2>
 
-    <div class="message" id="finalMessage">
+    <div class="final-score" id="finalScore">
+      0
+    </div>
+
+    <div class="final-grid">
+
+      <div class="final-stat">
+        <small>LEVEL</small>
+        <strong id="finalLevel">1</strong>
+      </div>
+
+      <div class="final-stat">
+        <small>BEST</small>
+        <strong id="finalBest">0</strong>
+      </div>
+
+    </div>
+
+    <div class="final-message" id="finalMessage">
       Great stack! Try to beat your record.
     </div>
 
-    <button id="playAgain">▶ Play Again</button>
+    <button id="playAgain">
+      ▶ PLAY AGAIN
+    </button>
 
   </div>
 
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
 
-const scoreEl = document.getElementById("score");
-const levelEl = document.getElementById("level");
-const comboEl = document.getElementById("combo");
-const bestEl = document.getElementById("best");
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
 
-const startBtn = document.getElementById("startBtn");
-const restartBtn = document.getElementById("restartBtn");
-const soundBtn = document.getElementById("soundBtn");
+const scoreEl=document.getElementById("score");
+const levelEl=document.getElementById("level");
+const comboEl=document.getElementById("combo");
+const bestEl=document.getElementById("best");
 
-const gameOverEl = document.getElementById("gameOver");
-const finalScoreEl = document.getElementById("finalScore");
-const finalMessageEl = document.getElementById("finalMessage");
-const playAgainBtn = document.getElementById("playAgain");
+const startBtn=document.getElementById("startBtn");
+const dropBtn=document.getElementById("dropBtn");
+const pauseBtn=document.getElementById("pauseBtn");
+const restartBtn=document.getElementById("restartBtn");
+const soundBtn=document.getElementById("soundBtn");
 
-let audioCtx = null;
-let soundOn = true;
+const messageEl=document.getElementById("message");
 
-let gameRunning = false;
-let gameOver = false;
+const gameOverEl=document.getElementById("gameOver");
+const overIcon=document.getElementById("overIcon");
+const overTitle=document.getElementById("overTitle");
+const finalScoreEl=document.getElementById("finalScore");
+const finalLevelEl=document.getElementById("finalLevel");
+const finalBestEl=document.getElementById("finalBest");
+const finalMessageEl=document.getElementById("finalMessage");
+const playAgain=document.getElementById("playAgain");
 
-let score = 0;
-let level = 1;
-let combo = 0;
+const toast=document.getElementById("toast");
 
-let best = Number(localStorage.getItem("stackMasterBest") || 0);
-bestEl.textContent = best;
+const W=canvas.width;
+const H=canvas.height;
 
-const W = canvas.width;
-const H = canvas.height;
+const blockHeight=28;
+const baseY=H-55;
 
-const blockHeight = 28;
-const baseY = H - 55;
-
-let blocks = [];
-let current = null;
-
-let speed = 3;
-let direction = 1;
-
-let lastTime = 0;
-let animationId = null;
-
-let particles = [];
-
-const colors = [
-  "#00eaff",
-  "#7c4dff",
-  "#ff3cac",
-  "#ff4d4d",
-  "#ffd43b",
-  "#00f5a0",
-  "#ff7a00"
+const colors=[
+  "#22d3ee",
+  "#8b5cf6",
+  "#f472b6",
+  "#ef4444",
+  "#facc15",
+  "#4ade80",
+  "#fb923c",
+  "#60a5fa"
 ];
 
+let audioCtx=null;
+
+let soundOn=
+  localStorage.getItem("stackMasterSound")!=="off";
+
+let gameRunning=false;
+let gameOver=false;
+
+let score=0;
+let level=1;
+let combo=0;
+
+let best=
+  Number(
+    localStorage.getItem("stackMasterBest")||0
+  );
+
+let blocks=[];
+let current=null;
+
+let speed=3;
+let direction=1;
+
+let lastTime=0;
+let animationId=null;
+
+let particles=[];
+
+let cameraOffset=0;
+
+let shake=0;
+
+bestEl.textContent=best;
+
 function initAudio(){
-  if(!soundOn) return;
+
+  if(!soundOn)return;
 
   if(!audioCtx){
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    audioCtx=
+      new(
+        window.AudioContext||
+        window.webkitAudioContext
+      )();
+
   }
 
-  if(audioCtx.state === "suspended"){
+  if(audioCtx.state==="suspended"){
     audioCtx.resume();
   }
+
 }
 
-function beep(freq,duration=.07,type="sine",volume=.035){
-  if(!soundOn) return;
+function beep(
+  frequency,
+  duration=.07,
+  type="sine",
+  volume=.035
+){
+
+  if(!soundOn)return;
 
   initAudio();
 
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+  if(!audioCtx)return;
 
-  osc.type = type;
-  osc.frequency.value = freq;
+  const osc=
+    audioCtx.createOscillator();
 
-  gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+  const gain=
+    audioCtx.createGain();
+
+  osc.type=type;
+  osc.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(
+    volume,
+    audioCtx.currentTime
+  );
+
   gain.gain.exponentialRampToValueAtTime(
-    0.001,
-    audioCtx.currentTime + duration
+    .001,
+    audioCtx.currentTime+duration
   );
 
   osc.connect(gain);
   gain.connect(audioCtx.destination);
 
   osc.start();
-  osc.stop(audioCtx.currentTime + duration);
+
+  osc.stop(
+    audioCtx.currentTime+
+    duration+
+    .02
+  );
+
 }
 
 function resetGame(){
 
   cancelAnimationFrame(animationId);
 
-  score = 0;
-  level = 1;
-  combo = 0;
+  score=0;
+  level=1;
+  combo=0;
 
-  speed = 3;
+  speed=3;
+  direction=1;
 
-  blocks = [];
+  blocks=[];
+  particles=[];
 
-  particles = [];
+  cameraOffset=0;
+  shake=0;
 
-  gameRunning = false;
-  gameOver = false;
+  gameRunning=false;
+  gameOver=false;
 
-  gameOverEl.style.display = "none";
+  gameOverEl.classList.remove("show");
 
-  const baseWidth = 250;
+  const baseWidth=260;
 
   blocks.push({
+
     x:(W-baseWidth)/2,
     y:baseY,
     width:baseWidth,
-    color:"#00eaff"
+    color:"#22d3ee"
+
   });
 
   createCurrentBlock();
 
   updateStats();
+
+  messageEl.textContent=
+    "Ready to build?";
+
+  startBtn.textContent=
+    "▶ Start";
+
+  pauseBtn.textContent=
+    "⏸ Pause";
+
   draw();
 
 }
 
 function createCurrentBlock(){
 
-  const previous = blocks[blocks.length-1];
+  const previous=
+    blocks[blocks.length-1];
 
-  const width = Math.max(
-    60,
-    previous.width
-  );
+  const width=
+    Math.max(
+      55,
+      previous.width
+    );
 
-  current = {
+  current={
+
     x:40,
     y:previous.y-blockHeight,
     width:width,
     height:blockHeight,
-    color:colors[Math.floor(Math.random()*colors.length)]
+    color:
+      colors[
+        Math.floor(
+          Math.random()*colors.length
+        )
+      ]
+
   };
 
-  direction = 1;
+  direction=
+    Math.random()>.5
+    ?1
+    :-1;
 
 }
 
@@ -432,185 +826,340 @@ function startGame(){
 
   initAudio();
 
-  if(gameRunning) return;
+  if(gameRunning)return;
 
   if(gameOver){
     resetGame();
   }
 
-  gameRunning = true;
-  gameOver = false;
+  gameRunning=true;
+  gameOver=false;
 
-  startBtn.textContent = "⏸ Pause";
+  startBtn.textContent=
+    "⏸ Pause";
 
-  lastTime = performance.now();
+  pauseBtn.textContent=
+    "⏸ Pause";
 
-  animationId = requestAnimationFrame(loop);
+  messageEl.textContent=
+    "Watch the block...";
 
-  beep(500,.08,"square");
+  lastTime=
+    performance.now();
+
+  animationId=
+    requestAnimationFrame(loop);
+
+  beep(
+    520,
+    .08,
+    "square",
+    .035
+  );
 
 }
 
 function pauseGame(){
 
-  if(!gameRunning) return;
+  if(!gameRunning)return;
 
-  gameRunning = false;
+  gameRunning=false;
 
-  cancelAnimationFrame(animationId);
+  cancelAnimationFrame(
+    animationId
+  );
 
-  startBtn.textContent = "▶ Resume";
+  startBtn.textContent=
+    "▶ Resume";
+
+  pauseBtn.textContent=
+    "▶ Resume";
+
+  messageEl.textContent=
+    "⏸ Game paused";
 
   draw();
+
+}
+
+function resumeGame(){
+
+  if(gameOver)return;
+
+  if(gameRunning)return;
+
+  gameRunning=true;
+
+  startBtn.textContent=
+    "⏸ Pause";
+
+  pauseBtn.textContent=
+    "⏸ Pause";
+
+  messageEl.textContent=
+    "Back to stacking!";
+
+  lastTime=
+    performance.now();
+
+  animationId=
+    requestAnimationFrame(loop);
 
 }
 
 function loop(time){
 
-  if(!gameRunning) return;
+  if(!gameRunning)return;
 
-  const delta = Math.min(
-    (time-lastTime)/16.67,
-    2
-  );
+  const delta=
+    Math.min(
+      (time-lastTime)/16.67,
+      2
+    );
 
-  lastTime = time;
+  lastTime=time;
 
   update(delta);
   draw();
 
-  animationId = requestAnimationFrame(loop);
+  animationId=
+    requestAnimationFrame(loop);
 
 }
 
 function update(delta){
 
-  if(!current) return;
+  if(!current)return;
 
-  current.x += speed * direction * delta;
+  current.x+=
+    speed*
+    direction*
+    delta;
 
-  if(current.x + current.width >= W-25){
-    current.x = W-25-current.width;
-    direction = -1;
+  if(
+    current.x+
+    current.width>=W-25
+  ){
+
+    current.x=
+      W-25-current.width;
+
+    direction=-1;
+
   }
 
-  if(current.x <= 25){
-    current.x = 25;
-    direction = 1;
+  if(current.x<=25){
+
+    current.x=25;
+
+    direction=1;
+
   }
 
   updateParticles(delta);
+
+  if(shake>0){
+    shake-=.7*delta;
+  }
 
 }
 
 function dropBlock(){
 
-  if(!gameRunning) return;
+  if(!gameRunning)return;
 
-  const previous = blocks[blocks.length-1];
+  const previous=
+    blocks[blocks.length-1];
 
-  const currentLeft = current.x;
-  const currentRight = current.x + current.width;
+  const currentLeft=current.x;
+  const currentRight=
+    current.x+current.width;
 
-  const previousLeft = previous.x;
-  const previousRight = previous.x + previous.width;
+  const previousLeft=
+    previous.x;
 
-  const overlapLeft = Math.max(
-    currentLeft,
-    previousLeft
-  );
+  const previousRight=
+    previous.x+previous.width;
 
-  const overlapRight = Math.min(
-    currentRight,
-    previousRight
-  );
+  const overlapLeft=
+    Math.max(
+      currentLeft,
+      previousLeft
+    );
 
-  const overlap = overlapRight-overlapLeft;
+  const overlapRight=
+    Math.min(
+      currentRight,
+      previousRight
+    );
 
-  if(overlap <= 0){
+  const overlap=
+    overlapRight-overlapLeft;
+
+  if(overlap<=0){
 
     createParticles(
-      current.x + current.width/2,
-      current.y,
+      current.x+
+      current.width/2,
+      current.y+
+      cameraOffset,
       current.color,
-      20
+      30
+    );
+
+    shake=10;
+
+    beep(
+      130,
+      .3,
+      "sawtooth",
+      .05
     );
 
     endGame();
 
     return;
+
   }
 
-  const perfectTolerance = 8;
+  const perfectTolerance=7;
 
-  const isPerfect =
-    Math.abs(currentLeft-previousLeft) <= perfectTolerance &&
-    Math.abs(currentRight-previousRight) <= perfectTolerance;
+  const leftDiff=
+    Math.abs(
+      currentLeft-
+      previousLeft
+    );
 
-  let newWidth = overlap;
+  const rightDiff=
+    Math.abs(
+      currentRight-
+      previousRight
+    );
 
-  let newX = overlapLeft;
+  const isPerfect=
+    leftDiff<=perfectTolerance &&
+    rightDiff<=perfectTolerance;
 
-  let points = 10;
+  let newWidth=overlap;
+  let newX=overlapLeft;
+
+  let points=10;
 
   if(isPerfect){
 
-    newWidth = previous.width;
-    newX = previous.x;
+    newWidth=previous.width;
+    newX=previous.x;
 
     combo++;
 
-    points = 30 + combo*10;
+    points=
+      30+
+      combo*15+
+      level*5;
 
     createParticles(
-      newX + newWidth/2,
-      current.y,
+      newX+
+      newWidth/2,
+      current.y+
+      cameraOffset,
       "#ffffff",
-      25
+      35
     );
 
-    beep(900 + combo*40,.12,"triangle",.05);
+    showToast(
+      combo>=3
+      ?"🔥 PERFECT x"+combo
+      :"✨ PERFECT!"
+    );
+
+    messageEl.textContent=
+      "Perfect placement! +"+points;
+
+    beep(
+      850+
+      combo*50,
+      .12,
+      "triangle",
+      .055
+    );
+
+    shake=4;
 
   }else{
 
-    combo = 0;
+    combo=0;
 
-    beep(500,.07,"square",.035);
+    messageEl.textContent=
+      "Nice stack! +"+points;
+
+    beep(
+      470,
+      .07,
+      "square",
+      .035
+    );
 
   }
 
-  score += points;
+  score+=points;
 
-  if(score > best){
+  const oldBest=best;
 
-    best = score;
+  if(score>best){
+
+    best=score;
 
     localStorage.setItem(
       "stackMasterBest",
       best
     );
 
+    if(best>oldBest){
+
+      bestEl.classList.remove(
+        "new-best"
+      );
+
+      void bestEl.offsetWidth;
+
+      bestEl.classList.add(
+        "new-best"
+      );
+
+    }
+
   }
 
   blocks.push({
+
     x:newX,
     y:current.y,
     width:newWidth,
     color:current.color
+
   });
 
-  level = Math.floor(blocks.length/5)+1;
+  level=
+    Math.floor(
+      (blocks.length-1)/5
+    )+1;
 
-  speed = Math.min(
-    10,
-    3 + (level-1)*0.45
-  );
-
-  if(blocks.length > 15){
-    cameraOffset = Math.min(
-      220,
-      (blocks.length-15)*blockHeight
+  speed=
+    Math.min(
+      11,
+      3+
+      (level-1)*.5
     );
+
+  if(blocks.length>15){
+
+    cameraOffset=
+      Math.min(
+        235,
+        (blocks.length-15)*
+        blockHeight
+      );
+
   }
 
   updateStats();
@@ -619,26 +1168,44 @@ function dropBlock(){
 
 }
 
-let cameraOffset = 0;
-
-function createParticles(x,y,color,count){
+function createParticles(
+  x,
+  y,
+  color,
+  count
+){
 
   for(let i=0;i<count;i++){
 
-    const angle =
-      Math.random()*Math.PI*2;
+    const angle=
+      Math.random()*
+      Math.PI*2;
 
-    const velocity =
-      1 + Math.random()*4;
+    const velocity=
+      1+
+      Math.random()*4;
 
     particles.push({
+
       x:x,
       y:y,
-      vx:Math.cos(angle)*velocity,
-      vy:Math.sin(angle)*velocity,
+
+      vx:
+        Math.cos(angle)*
+        velocity,
+
+      vy:
+        Math.sin(angle)*
+        velocity,
+
       life:1,
+
       color:color,
-      size:2+Math.random()*4
+
+      size:
+        2+
+        Math.random()*4
+
     });
 
   }
@@ -649,65 +1216,109 @@ function updateParticles(delta){
 
   particles.forEach(p=>{
 
-    p.x += p.vx*delta;
-    p.y += p.vy*delta;
+    p.x+=
+      p.vx*
+      delta;
 
-    p.vy += .08*delta;
+    p.y+=
+      p.vy*
+      delta;
 
-    p.life -= .025*delta;
+    p.vy+=
+      .08*
+      delta;
+
+    p.life-=
+      .026*
+      delta;
 
   });
 
-  particles =
-    particles.filter(p=>p.life>0);
+  particles=
+    particles.filter(
+      p=>p.life>0
+    );
 
 }
 
 function drawBackground(){
 
-  const gradient =
+  const gradient=
     ctx.createLinearGradient(
-      0,0,0,H
+      0,
+      0,
+      0,
+      H
     );
 
   gradient.addColorStop(
     0,
-    "#0c1230"
+    "#0b1235"
+  );
+
+  gradient.addColorStop(
+    .5,
+    "#070b20"
   );
 
   gradient.addColorStop(
     1,
-    "#03050f"
+    "#02040c"
   );
 
-  ctx.fillStyle = gradient;
+  ctx.fillStyle=gradient;
 
   ctx.fillRect(
-    0,0,W,H
+    0,
+    0,
+    W,
+    H
   );
 
-  ctx.strokeStyle =
+  ctx.strokeStyle=
     "rgba(255,255,255,.035)";
 
-  ctx.lineWidth = 1;
+  ctx.lineWidth=1;
 
-  for(let x=0;x<W;x+=40){
+  for(
+    let x=0;
+    x<=W;
+    x+=40
+  ){
 
     ctx.beginPath();
 
-    ctx.moveTo(x,0);
-    ctx.lineTo(x,H);
+    ctx.moveTo(
+      x,
+      0
+    );
+
+    ctx.lineTo(
+      x,
+      H
+    );
 
     ctx.stroke();
 
   }
 
-  for(let y=0;y<H;y+=40){
+  for(
+    let y=0;
+    y<=H;
+    y+=40
+  ){
 
     ctx.beginPath();
 
-    ctx.moveTo(0,y);
-    ctx.lineTo(W,y);
+    ctx.moveTo(
+      0,
+      y
+    );
+
+    ctx.lineTo(
+      W,
+      y
+    );
 
     ctx.stroke();
 
@@ -717,17 +1328,24 @@ function drawBackground(){
 
 function drawBlock(block){
 
-  const y =
-    block.y + cameraOffset;
+  const y=
+    block.y+
+    cameraOffset;
 
-  if(y < -50 || y > H+50) return;
+  if(
+    y<-60 ||
+    y>H+60
+  )return;
 
   ctx.save();
 
-  ctx.shadowColor = block.color;
-  ctx.shadowBlur = 18;
+  ctx.shadowColor=
+    block.color;
 
-  ctx.fillStyle = block.color;
+  ctx.shadowBlur=18;
+
+  ctx.fillStyle=
+    block.color;
 
   ctx.fillRect(
     block.x,
@@ -736,16 +1354,34 @@ function drawBlock(block){
     blockHeight
   );
 
-  ctx.shadowBlur = 0;
+  ctx.shadowBlur=0;
 
-  ctx.fillStyle =
+  ctx.fillStyle=
     "rgba(255,255,255,.25)";
 
   ctx.fillRect(
-    block.x,
-    y,
-    block.width,
+    block.x+1,
+    y+1,
+    Math.max(
+      0,
+      block.width-2
+    ),
     5
+  );
+
+  ctx.fillStyle=
+    "rgba(0,0,0,.13)";
+
+  ctx.fillRect(
+    block.x+1,
+    y+
+    blockHeight-
+    5,
+    Math.max(
+      0,
+      block.width-2
+    ),
+    4
   );
 
   ctx.restore();
@@ -754,20 +1390,36 @@ function drawBlock(block){
 
 function draw(){
 
+  ctx.save();
+
+  if(shake>0){
+
+    ctx.translate(
+      (Math.random()-.5)*shake,
+      (Math.random()-.5)*shake
+    );
+
+  }
+
   drawBackground();
 
-  blocks.forEach(drawBlock);
+  blocks.forEach(
+    drawBlock
+  );
 
   if(current){
 
-    const temp = {
-      x:current.x,
-      y:current.y,
-      width:current.width,
-      color:current.color
-    };
+    drawBlock({
 
-    drawBlock(temp);
+      x:current.x,
+
+      y:current.y,
+
+      width:current.width,
+
+      color:current.color
+
+    });
 
   }
 
@@ -775,16 +1427,23 @@ function draw(){
 
     ctx.save();
 
-    ctx.globalAlpha = p.life;
+    ctx.globalAlpha=
+      Math.max(
+        0,
+        p.life
+      );
 
-    ctx.fillStyle = p.color;
+    ctx.fillStyle=
+      p.color;
 
-    ctx.shadowColor = p.color;
-    ctx.shadowBlur = 10;
+    ctx.shadowColor=
+      p.color;
+
+    ctx.shadowBlur=10;
 
     ctx.fillRect(
       p.x,
-      p.y + cameraOffset,
+      p.y,
       p.size,
       p.size
     );
@@ -793,158 +1452,308 @@ function draw(){
 
   });
 
-  if(!gameRunning && !gameOver){
+  if(
+    !gameRunning &&
+    !gameOver
+  ){
 
-    ctx.fillStyle =
+    ctx.fillStyle=
       "rgba(0,0,0,.28)";
 
     ctx.fillRect(
-      0,0,W,H
+      0,
+      0,
+      W,
+      H
     );
-
-    ctx.fillStyle="#fff";
 
     ctx.textAlign="center";
 
-    ctx.font="bold 28px Arial";
+    ctx.font=
+      "900 30px Arial";
+
+    ctx.fillStyle="#fff";
 
     ctx.fillText(
       "STACK MASTER",
       W/2,
-      H/2-20
+      H/2-18
     );
 
-    ctx.font="16px Arial";
+    ctx.font=
+      "bold 15px Arial";
 
-    ctx.fillStyle="#9eabd3";
+    ctx.fillStyle="#94a3b8";
 
     ctx.fillText(
-      "Press Start to begin",
+      "Press Start to build",
       W/2,
       H/2+15
     );
 
   }
 
+  ctx.restore();
+
 }
 
 function endGame(){
 
-  gameRunning = false;
-  gameOver = true;
+  gameRunning=false;
+  gameOver=true;
 
-  cancelAnimationFrame(animationId);
+  cancelAnimationFrame(
+    animationId
+  );
 
-  startBtn.textContent = "▶ Start Game";
+  startBtn.textContent=
+    "▶ Start";
 
-  finalScoreEl.textContent = score;
+  pauseBtn.textContent=
+    "⏸ Pause";
 
-  if(score >= best && score > 0){
+  finalScoreEl.textContent=
+    score;
 
-    finalMessageEl.textContent =
-      "🔥 NEW HIGH SCORE! You're a Stack Master!";
+  finalLevelEl.textContent=
+    level;
 
-  }else if(score >= 300){
+  finalBestEl.textContent=
+    best;
 
-    finalMessageEl.textContent =
-      "Amazing stack! Can you go even higher?";
+  if(
+    score>=best &&
+    score>0
+  ){
 
-  }else if(score >= 100){
+    overIcon.textContent="🏆";
+    overTitle.textContent=
+      "NEW HIGH SCORE!";
 
-    finalMessageEl.textContent =
-      "Great job! Try building a bigger tower.";
+    finalMessageEl.textContent=
+      "Amazing! You built a record-breaking tower.";
+
+  }else if(score>=500){
+
+    overIcon.textContent="🔥";
+    overTitle.textContent=
+      "STACK MASTER!";
+
+    finalMessageEl.textContent=
+      "That was an incredible tower. Go even higher!";
+
+  }else if(score>=200){
+
+    overIcon.textContent="⚡";
+    overTitle.textContent=
+      "GREAT RUN!";
+
+    finalMessageEl.textContent=
+      "Nice stacking. One more run could beat your record.";
 
   }else{
 
-    finalMessageEl.textContent =
-      "Keep practicing — your next tower can be huge!";
+    overIcon.textContent="💥";
+    overTitle.textContent=
+      "GAME OVER";
+
+    finalMessageEl.textContent=
+      "Keep practicing and build a taller tower.";
 
   }
 
-  gameOverEl.style.display = "flex";
-
-  beep(180,.18,"sawtooth",.05);
+  gameOverEl.classList.add(
+    "show"
+  );
 
 }
 
 function updateStats(){
 
-  scoreEl.textContent = score;
-  levelEl.textContent = level;
-  comboEl.textContent = combo;
-  bestEl.textContent = best;
+  scoreEl.textContent=
+    score;
+
+  levelEl.textContent=
+    level;
+
+  comboEl.textContent=
+    combo;
+
+  bestEl.textContent=
+    best;
+
+}
+
+function showToast(text){
+
+  toast.textContent=text;
+
+  toast.classList.add(
+    "show"
+  );
+
+  clearTimeout(
+    showToast.timer
+  );
+
+  showToast.timer=
+    setTimeout(
+      ()=>{
+        toast.classList.remove(
+          "show"
+        );
+      },
+      900
+    );
 
 }
 
 function toggleSound(){
 
-  soundOn = !soundOn;
+  soundOn=!soundOn;
 
-  soundBtn.textContent =
+  localStorage.setItem(
+    "stackMasterSound",
     soundOn
-      ? "🔊 Sound ON"
-      : "🔇 Sound OFF";
+    ?"on"
+    :"off"
+  );
+
+  soundBtn.textContent=
+    soundOn
+    ?"🔊 Sound"
+    :"🔇 Sound";
+
+  if(soundOn){
+
+    initAudio();
+
+    beep(
+      650,
+      .08,
+      "triangle"
+    );
+
+    showToast(
+      "🔊 SOUND ON"
+    );
+
+  }else{
+
+    showToast(
+      "🔇 SOUND OFF"
+    );
+
+  }
 
 }
 
-function handleAction(){
+function handleDrop(){
 
   initAudio();
 
   if(!gameRunning){
 
     if(gameOver){
+
       resetGame();
+
       startGame();
+
     }else{
+
       startGame();
+
     }
 
     return;
+
   }
 
   dropBlock();
 
 }
 
-startBtn.addEventListener("click",()=>{
+startBtn.addEventListener(
+  "click",
+  ()=>{
 
-  if(gameRunning){
-    pauseGame();
-  }else{
-    startGame();
+    if(gameRunning){
+
+      pauseGame();
+
+    }else{
+
+      resumeGame();
+
+    }
+
   }
+);
 
-});
+dropBtn.addEventListener(
+  "click",
+  ()=>{
 
-restartBtn.addEventListener("click",()=>{
+    handleDrop();
 
-  initAudio();
+  }
+);
 
-  resetGame();
+pauseBtn.addEventListener(
+  "click",
+  ()=>{
 
-  startGame();
+    if(gameRunning){
 
-});
+      pauseGame();
+
+    }else{
+
+      resumeGame();
+
+    }
+
+  }
+);
+
+restartBtn.addEventListener(
+  "click",
+  ()=>{
+
+    initAudio();
+
+    resetGame();
+
+    startGame();
+
+  }
+);
 
 soundBtn.addEventListener(
   "click",
   toggleSound
 );
 
-playAgainBtn.addEventListener(
+playAgain.addEventListener(
   "click",
   ()=>{
+
     resetGame();
+
     startGame();
+
   }
 );
 
 canvas.addEventListener(
   "pointerdown",
   e=>{
+
     e.preventDefault();
-    handleAction();
+
+    handleDrop();
+
   }
 );
 
@@ -960,22 +1769,35 @@ document.addEventListener(
 
       e.preventDefault();
 
-      handleAction();
+      handleDrop();
 
     }
 
-    if(e.code==="KeyP"){
+    if(
+      e.code==="KeyP"
+    ){
+
+      e.preventDefault();
 
       if(gameRunning){
+
         pauseGame();
+
       }else{
-        startGame();
+
+        resumeGame();
+
       }
 
     }
 
   }
 );
+
+soundBtn.textContent=
+  soundOn
+  ?"🔊 Sound"
+  :"🔇 Sound";
 
 resetGame();
 
