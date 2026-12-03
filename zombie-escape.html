@@ -2,16 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Zombie Escape - GameRush</title>
-<meta name="description" content="Play Zombie Escape free online. Run, dodge zombies, collect coins and survive as long as possible.">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
+<title>Zombie Escape - Free Online Survival Game | GameRush</title>
+<meta name="description" content="Play Zombie Escape free online on GameRush. Run, dash, collect coins, use power-ups, survive zombie waves and defeat boss zombies.">
 <meta name="robots" content="index,follow">
+<meta name="theme-color" content="#07101c">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  background:#050713;
+  background:
+    radial-gradient(circle at 50% -10%,#183c52 0%,#0b1727 38%,#03070d 100%);
   color:#fff;
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
@@ -20,30 +33,40 @@ body{
 
 .top{
   width:100%;
-  padding:16px;
+  padding:14px 18px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  background:#080d20;
-  border-bottom:1px solid #182244;
+  background:rgba(4,12,23,.94);
+  border-bottom:1px solid #24415b;
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(12px);
 }
 
 .logo{
-  font-size:20px;
+  font-size:21px;
   font-weight:900;
-  color:#00eaff;
+  color:#20e7ff;
   text-decoration:none;
+  text-shadow:0 0 16px rgba(32,231,255,.35);
 }
 
 .home{
-  color:#9ba8d1;
+  color:#d9e7f7;
   text-decoration:none;
   font-size:13px;
+  font-weight:bold;
+  background:#14253a;
+  border:1px solid #2b4b68;
+  padding:9px 13px;
+  border-radius:10px;
 }
 
 .wrap{
-  width:min(850px,94%);
-  margin:20px auto 40px;
+  width:min(900px,94%);
+  margin:20px auto 45px;
 }
 
 .title{
@@ -52,100 +75,126 @@ body{
 }
 
 .title h1{
-  font-size:34px;
-  margin-bottom:6px;
+  font-size:36px;
+  margin-bottom:7px;
+  background:linear-gradient(90deg,#48f6ff,#ffffff,#63ff9a);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 25px rgba(40,235,255,.15);
 }
 
 .title p{
-  color:#8e9abe;
-  font-size:13px;
+  color:#c5d8eb;
+  font-size:14px;
 }
 
 .hud{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
   margin-bottom:10px;
 }
 
 .box{
-  background:#0d1430;
-  border:1px solid #1b2850;
-  border-radius:10px;
+  background:linear-gradient(180deg,#13243a,#0b1728);
+  border:1px solid #2b4a65;
+  border-radius:12px;
   padding:9px 4px;
   text-align:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
 }
 
 .box small{
   display:block;
-  color:#7180aa;
+  color:#9fc0da;
   font-size:9px;
   text-transform:uppercase;
-  margin-bottom:3px;
+  margin-bottom:4px;
+  font-weight:bold;
 }
 
 .box strong{
   font-size:16px;
+  color:#fff;
 }
 
 #game{
   width:100%;
   display:block;
-  background:#080d18;
-  border:2px solid #1c2a50;
-  border-radius:15px;
-  box-shadow:0 0 35px rgba(0,234,255,.08);
+  background:#07131c;
+  border:2px solid #32617d;
+  border-radius:18px;
+  box-shadow:
+    0 0 0 1px rgba(55,221,255,.08),
+    0 0 45px rgba(0,210,255,.14),
+    0 20px 60px rgba(0,0,0,.4);
   touch-action:none;
 }
 
 .controls{
   display:flex;
   justify-content:center;
-  gap:10px;
+  gap:9px;
   margin-top:12px;
   flex-wrap:wrap;
 }
 
 button{
   border:0;
-  border-radius:11px;
-  padding:11px 18px;
-  background:#111b3b;
+  border-radius:12px;
+  padding:12px 17px;
+  background:linear-gradient(180deg,#18304a,#11243a);
   color:#fff;
-  border:1px solid #25345f;
-  font-weight:bold;
+  border:1px solid #345875;
+  font-weight:900;
   cursor:pointer;
+  transition:.12s;
+  box-shadow:0 6px 15px rgba(0,0,0,.2);
 }
 
 button:hover{
-  background:#172653;
+  transform:translateY(-1px);
+  background:linear-gradient(180deg,#21425f,#17304b);
+}
+
+button:active{
+  transform:scale(.96);
 }
 
 .start{
-  background:linear-gradient(135deg,#00d9ff,#006eff);
-  color:#03101a;
+  background:linear-gradient(135deg,#28efff,#087cff);
+  color:#02111a;
+  border-color:#55efff;
+}
+
+.dash{
+  background:linear-gradient(135deg,#8d5cff,#5730d8);
+  border-color:#a88bff;
 }
 
 .info{
   text-align:center;
-  color:#7886ad;
+  color:#a9c0d5;
   font-size:12px;
-  margin-top:12px;
+  line-height:1.6;
+  margin-top:13px;
 }
 
 .touch{
   display:none;
-  width:230px;
+  width:min(310px,90%);
   margin:15px auto 0;
   grid-template-columns:repeat(3,1fr);
   gap:7px;
+  touch-action:none;
 }
 
 .touch button{
   height:52px;
   font-size:20px;
   padding:0;
-  background:#101a39;
+  background:linear-gradient(180deg,#17304a,#0e2035);
 }
 
 .touch .up{grid-column:2}
@@ -153,11 +202,23 @@ button:hover{
 .touch .down{grid-column:2}
 .touch .right{grid-column:3}
 
+.tip{
+  margin:15px auto 0;
+  max-width:700px;
+  background:rgba(24,55,75,.55);
+  border:1px solid #28506a;
+  border-radius:14px;
+  padding:12px 15px;
+  color:#c8dbea;
+  text-align:center;
+  font-size:12px;
+}
+
 .overlay{
   position:fixed;
   inset:0;
-  background:rgba(2,4,12,.82);
-  backdrop-filter:blur(7px);
+  background:rgba(1,5,11,.82);
+  backdrop-filter:blur(9px);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -166,28 +227,31 @@ button:hover{
 }
 
 .panel{
-  width:min(400px,100%);
+  width:min(430px,100%);
   text-align:center;
-  background:#0b1230;
-  border:1px solid #263664;
-  border-radius:22px;
+  background:
+    radial-gradient(circle at 50% 0%,#1c3a4e,#0b1728 65%);
+  border:1px solid #39627d;
+  border-radius:24px;
   padding:30px 22px;
-  box-shadow:0 20px 80px #000;
+  box-shadow:
+    0 25px 100px rgba(0,0,0,.7),
+    0 0 45px rgba(0,220,255,.08);
 }
 
 .panel .emoji{
-  font-size:55px;
+  font-size:58px;
   margin-bottom:10px;
 }
 
 .panel h2{
-  font-size:28px;
+  font-size:30px;
   margin-bottom:8px;
 }
 
 .panel p{
-  color:#8997bd;
-  line-height:1.6;
+  color:#c0d2e3;
+  line-height:1.7;
   font-size:13px;
   margin-bottom:18px;
 }
@@ -195,32 +259,119 @@ button:hover{
 .big{
   width:100%;
   padding:14px;
-  background:linear-gradient(135deg,#00eaff,#006eff);
-  color:#03101a;
+  background:linear-gradient(135deg,#27efff,#087cff);
+  color:#02111a;
   font-size:15px;
+  border-color:#5bf2ff;
 }
 
 .hidden{
   display:none;
 }
 
-@media(max-width:600px){
+.levelFlash{
+  position:fixed;
+  left:50%;
+  top:25%;
+  transform:translate(-50%,-50%) scale(.7);
+  opacity:0;
+  pointer-events:none;
+  z-index:80;
+  font-size:36px;
+  font-weight:1000;
+  color:#fff;
+  text-shadow:
+    0 0 10px #20eaff,
+    0 0 35px #20eaff;
+  transition:.2s;
+}
+
+.levelFlash.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.bossWarning{
+  position:fixed;
+  left:50%;
+  top:17%;
+  transform:translateX(-50%);
+  padding:10px 18px;
+  border-radius:12px;
+  background:#7d1631;
+  border:1px solid #ff557b;
+  color:#fff;
+  font-weight:1000;
+  box-shadow:0 0 30px rgba(255,40,90,.5);
+  opacity:0;
+  pointer-events:none;
+  z-index:70;
+}
+
+.bossWarning.show{
+  animation:warning 2.2s ease-out forwards;
+}
+
+@keyframes warning{
+  0%{opacity:0;transform:translateX(-50%) scale(.8)}
+  15%,70%{opacity:1;transform:translateX(-50%) scale(1)}
+  100%{opacity:0;transform:translateX(-50%) scale(1.05)}
+}
+
+@media(max-width:700px){
 
   .hud{
     grid-template-columns:repeat(3,1fr);
   }
 
-  .box:nth-child(4),
-  .box:nth-child(5){
-    display:none;
-  }
-
   .title h1{
-    font-size:28px;
+    font-size:29px;
   }
 
   .touch{
     display:grid;
+  }
+
+}
+
+@media(max-width:430px){
+
+  .wrap{
+    width:96%;
+  }
+
+  .top{
+    padding:12px;
+  }
+
+  .logo{
+    font-size:18px;
+  }
+
+  .home{
+    font-size:12px;
+    padding:8px 10px;
+  }
+
+  .title h1{
+    font-size:26px;
+  }
+
+  .title p{
+    font-size:12px;
+  }
+
+  .box{
+    padding:8px 2px;
+  }
+
+  .box strong{
+    font-size:14px;
+  }
+
+  .controls button{
+    flex:1;
+    min-width:105px;
   }
 
 }
@@ -238,7 +389,7 @@ button:hover{
 
   <div class="title">
     <h1>🧟 Zombie Escape</h1>
-    <p>Run. Dodge. Survive. How long can you escape?</p>
+    <p>Run • Dash • Collect • Survive • Defeat the Horde</p>
   </div>
 
   <div class="hud">
@@ -264,6 +415,11 @@ button:hover{
     </div>
 
     <div class="box">
+      <small>Combo</small>
+      <strong id="combo">x1</strong>
+    </div>
+
+    <div class="box">
       <small>Best</small>
       <strong id="best">0</strong>
     </div>
@@ -275,7 +431,11 @@ button:hover{
   <div class="controls">
 
     <button class="start" id="startBtn">
-      ▶ Start Game
+      ▶ Start
+    </button>
+
+    <button class="dash" id="dashBtn">
+      ⚡ Dash
     </button>
 
     <button id="pauseBtn">
@@ -289,32 +449,48 @@ button:hover{
   </div>
 
   <div class="touch">
+
     <button class="up" data-key="ArrowUp">▲</button>
+
     <button class="left" data-key="ArrowLeft">◀</button>
+
     <button class="down" data-key="ArrowDown">▼</button>
+
     <button class="right" data-key="ArrowRight">▶</button>
+
   </div>
 
   <div class="info">
-    Keyboard: Arrow Keys / WASD · Collect coins · Avoid zombies · Survive!
+    Arrow Keys / WASD to move · Space to dash · P to pause · Collect coins and power-ups
+  </div>
+
+  <div class="tip">
+    💡 <b>Tip:</b> Keep moving! Build your combo by collecting coins and survive the increasingly dangerous waves.
   </div>
 
 </main>
 
+<div class="levelFlash" id="levelFlash">
+  LEVEL UP!
+</div>
+
+<div class="bossWarning" id="bossWarning">
+  ☠️ BOSS ZOMBIE INCOMING!
+</div>
 
 <div class="overlay" id="overlay">
 
   <div class="panel">
 
-    <div class="emoji">🧟</div>
+    <div class="emoji" id="panelEmoji">🧟</div>
 
     <h2 id="panelTitle">
       Zombie Escape
     </h2>
 
     <p id="panelText">
-      Zombies are coming! Move around the arena, collect coins and survive
-      for as long as possible.
+      Zombies are coming! Move around the arena, collect coins,
+      use power-ups and survive as long as possible.
     </p>
 
     <button class="big" id="panelBtn">
@@ -325,77 +501,90 @@ button:hover{
 
 </div>
 
-
 <script>
 
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
 
-const scoreEl = document.getElementById("score");
-const coinsEl = document.getElementById("coins");
-const levelEl = document.getElementById("level");
-const healthEl = document.getElementById("health");
-const bestEl = document.getElementById("best");
+const scoreEl=document.getElementById("score");
+const coinsEl=document.getElementById("coins");
+const levelEl=document.getElementById("level");
+const healthEl=document.getElementById("health");
+const comboEl=document.getElementById("combo");
+const bestEl=document.getElementById("best");
 
-const overlay = document.getElementById("overlay");
-const panelTitle = document.getElementById("panelTitle");
-const panelText = document.getElementById("panelText");
-const panelBtn = document.getElementById("panelBtn");
+const overlay=document.getElementById("overlay");
+const panelTitle=document.getElementById("panelTitle");
+const panelText=document.getElementById("panelText");
+const panelBtn=document.getElementById("panelBtn");
+const panelEmoji=document.getElementById("panelEmoji");
 
-const startBtn = document.getElementById("startBtn");
-const pauseBtn = document.getElementById("pauseBtn");
-const soundBtn = document.getElementById("soundBtn");
+const startBtn=document.getElementById("startBtn");
+const dashBtn=document.getElementById("dashBtn");
+const pauseBtn=document.getElementById("pauseBtn");
+const soundBtn=document.getElementById("soundBtn");
 
-let W = canvas.width;
-let H = canvas.height;
+const levelFlash=document.getElementById("levelFlash");
+const bossWarning=document.getElementById("bossWarning");
 
-let running = false;
-let paused = false;
-let soundOn = true;
+let W=canvas.width;
+let H=canvas.height;
 
-let score = 0;
-let coins = 0;
-let level = 1;
-let health = 3;
+let running=false;
+let paused=false;
+let soundOn=true;
 
-let best = Number(localStorage.getItem("zombieEscapeBest") || 0);
+let score=0;
+let coins=0;
+let level=1;
+let health=3;
+let combo=1;
+let comboTimer=0;
 
-bestEl.textContent = best;
+let best=Number(localStorage.getItem("zombieEscapeBest")||0);
 
-const keys = {};
+bestEl.textContent=best;
 
-let zombies = [];
-let coinItems = [];
-let particles = [];
-let powerups = [];
+const keys={};
 
-let lastTime = 0;
-let spawnTimer = 0;
-let coinTimer = 0;
-let powerTimer = 0;
-let survivalTimer = 0;
+let zombies=[];
+let coinItems=[];
+let particles=[];
+let powerups=[];
+let shockwaves=[];
 
-let audioCtx = null;
+let lastTime=0;
+let spawnTimer=0;
+let coinTimer=0;
+let powerTimer=0;
+let survivalTimer=0;
+let bossLevel=0;
 
-const player = {
+let dashCooldown=0;
+let dashTime=0;
+let dashVX=0;
+let dashVY=0;
+
+let audioCtx=null;
+
+const player={
   x:W/2,
   y:H/2,
   r:15,
-  speed:230,
-  inv:0
+  speed:225,
+  inv:0,
+  shield:0
 };
 
 
 function resizeCanvas(){
 
-  const ratio = W/H;
+  const ratio=W/H;
 
-  let width =
-    Math.min(800, window.innerWidth * .94);
+  let width=Math.min(900,window.innerWidth*.94);
 
-  canvas.style.width = width + "px";
-  canvas.style.height =
-    (width / ratio) + "px";
+  canvas.style.width=width+"px";
+  canvas.style.height=(width/ratio)+"px";
 
 }
 
@@ -406,9 +595,11 @@ resizeCanvas();
 function initAudio(){
 
   if(!audioCtx){
-    audioCtx =
-      new (window.AudioContext ||
+
+    audioCtx=
+      new (window.AudioContext||
       window.webkitAudioContext)();
+
   }
 
 }
@@ -416,29 +607,26 @@ function initAudio(){
 
 function beep(freq,duration,type="sine"){
 
-  if(!soundOn) return;
+  if(!soundOn)return;
 
   try{
 
     initAudio();
 
-    const osc =
-      audioCtx.createOscillator();
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
 
-    const gain =
-      audioCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.value = freq;
+    osc.type=type;
+    osc.frequency.value=freq;
 
     gain.gain.setValueAtTime(
-      .05,
+      .045,
       audioCtx.currentTime
     );
 
     gain.gain.exponentialRampToValueAtTime(
       .001,
-      audioCtx.currentTime + duration
+      audioCtx.currentTime+duration
     );
 
     osc.connect(gain);
@@ -447,7 +635,7 @@ function beep(freq,duration,type="sine"){
     osc.start();
 
     osc.stop(
-      audioCtx.currentTime + duration
+      audioCtx.currentTime+duration
     );
 
   }catch(e){}
@@ -457,24 +645,32 @@ function beep(freq,duration,type="sine"){
 
 function resetGame(){
 
-  score = 0;
-  coins = 0;
-  level = 1;
-  health = 3;
+  score=0;
+  coins=0;
+  level=1;
+  health=3;
+  combo=1;
+  comboTimer=0;
+  bossLevel=0;
 
-  zombies = [];
-  coinItems = [];
-  particles = [];
-  powerups = [];
+  zombies=[];
+  coinItems=[];
+  particles=[];
+  powerups=[];
+  shockwaves=[];
 
-  spawnTimer = 0;
-  coinTimer = 0;
-  powerTimer = 0;
-  survivalTimer = 0;
+  spawnTimer=0;
+  coinTimer=0;
+  powerTimer=0;
+  survivalTimer=0;
 
-  player.x = W/2;
-  player.y = H/2;
-  player.inv = 0;
+  dashCooldown=0;
+  dashTime=0;
+
+  player.x=W/2;
+  player.y=H/2;
+  player.inv=0;
+  player.shield=0;
 
   updateHUD();
 
@@ -483,18 +679,15 @@ function resetGame(){
 
 function updateHUD(){
 
-  scoreEl.textContent =
-    Math.floor(score);
+  scoreEl.textContent=Math.floor(score);
+  coinsEl.textContent=coins;
+  levelEl.textContent=level;
 
-  coinsEl.textContent =
-    coins;
+  healthEl.textContent=
+    "❤️".repeat(Math.max(0,health))+
+    "🖤".repeat(Math.max(0,3-health));
 
-  levelEl.textContent =
-    level;
-
-  healthEl.textContent =
-    "❤️".repeat(Math.max(0,health));
-
+  comboEl.textContent="x"+combo;
 }
 
 
@@ -504,12 +697,14 @@ function startGame(){
 
   resetGame();
 
-  running = true;
-  paused = false;
+  running=true;
+  paused=false;
 
   overlay.classList.add("hidden");
 
-  lastTime = performance.now();
+  pauseBtn.textContent="⏸ Pause";
+
+  lastTime=performance.now();
 
   requestAnimationFrame(loop);
 
@@ -518,14 +713,13 @@ function startGame(){
 
 function gameOver(){
 
-  running = false;
+  running=false;
 
-  const finalScore =
-    Math.floor(score);
+  const finalScore=Math.floor(score);
 
-  if(finalScore > best){
+  if(finalScore>best){
 
-    best = finalScore;
+    best=finalScore;
 
     localStorage.setItem(
       "zombieEscapeBest",
@@ -534,43 +728,44 @@ function gameOver(){
 
   }
 
-  bestEl.textContent = best;
+  bestEl.textContent=best;
 
-  panelTitle.textContent =
-    "💀 GAME OVER";
+  panelEmoji.textContent="💀";
 
-  panelText.innerHTML =
-    "You survived to level <b>" +
-    level +
-    "</b> and scored <b>" +
-    finalScore +
-    "</b> points.<br><br>" +
-    "🪙 Coins: " + coins +
-    "<br>🏆 Best: " + best;
+  panelTitle.textContent="GAME OVER";
 
-  panelBtn.textContent =
-    "🔄 PLAY AGAIN";
+  panelText.innerHTML=
+    "You survived to <b>Level "+level+
+    "</b>.<br><br>"+
+    "🏆 Score: <b>"+finalScore+
+    "</b><br>"+
+    "🪙 Coins: <b>"+coins+
+    "</b><br>"+
+    "🔥 Best Combo: <b>x"+combo+
+    "</b><br>"+
+    "🏅 Best Score: <b>"+best+"</b>";
+
+  panelBtn.textContent="🔄 PLAY AGAIN";
 
   overlay.classList.remove("hidden");
 
-  beep(120,.35,"sawtooth");
+  beep(90,.4,"sawtooth");
 
 }
 
 
 function togglePause(){
 
-  if(!running) return;
+  if(!running)return;
 
-  paused = !paused;
+  paused=!paused;
 
-  pauseBtn.textContent =
-    paused ? "▶ Resume" : "⏸ Pause";
+  pauseBtn.textContent=
+    paused?"▶ Resume":"⏸ Pause";
 
   if(!paused){
 
-    lastTime =
-      performance.now();
+    lastTime=performance.now();
 
     requestAnimationFrame(loop);
 
@@ -579,56 +774,145 @@ function togglePause(){
 }
 
 
+function showLevelUp(){
+
+  levelFlash.classList.add("show");
+
+  setTimeout(()=>{
+    levelFlash.classList.remove("show");
+  },900);
+
+  beep(650,.1,"square");
+
+  setTimeout(()=>{
+    beep(900,.15,"square");
+  },100);
+
+}
+
+
+function showBossWarning(){
+
+  bossWarning.classList.remove("show");
+
+  void bossWarning.offsetWidth;
+
+  bossWarning.classList.add("show");
+
+  beep(120,.25,"sawtooth");
+
+}
+
+
 function spawnZombie(){
 
-  const side =
-    Math.floor(Math.random()*4);
+  const side=Math.floor(Math.random()*4);
 
   let x,y;
 
   if(side===0){
     x=Math.random()*W;
-    y=-30;
+    y=-35;
   }
 
   if(side===1){
-    x=W+30;
+    x=W+35;
     y=Math.random()*H;
   }
 
   if(side===2){
     x=Math.random()*W;
-    y=H+30;
+    y=H+35;
   }
 
   if(side===3){
-    x=-30;
+    x=-35;
     y=Math.random()*H;
   }
 
-  const typeRoll =
-    Math.random();
+  const roll=Math.random();
 
   let type="normal";
 
-  if(level>=4 && typeRoll<.18)
+  if(level>=3 && roll<.2)
     type="fast";
 
-  if(level>=7 && typeRoll<.10)
+  if(level>=6 && roll<.12)
     type="tank";
 
+  const size=
+    type==="tank"?22:
+    type==="fast"?13:16;
+
   zombies.push({
+
     x,
     y,
-    r:type==="tank"?20:15,
+
+    r:size,
+
     type,
+
     speed:
       type==="fast"
-      ? 115 + level*4
-      : type==="tank"
-      ? 48 + level*2
-      : 65 + level*3
+      ?130+level*5
+      :type==="tank"
+      ?52+level*2
+      :70+level*3,
+
+    hp:type==="tank"?2:1,
+
+    pulse:Math.random()*Math.PI*2
+
   });
+
+}
+
+
+function spawnBoss(){
+
+  const side=Math.floor(Math.random()*4);
+
+  let x,y;
+
+  if(side===0){
+    x=W/2;
+    y=-70;
+  }
+
+  if(side===1){
+    x=W+70;
+    y=H/2;
+  }
+
+  if(side===2){
+    x=W/2;
+    y=H+70;
+  }
+
+  if(side===3){
+    x=-70;
+    y=H/2;
+  }
+
+  zombies.push({
+
+    x,
+    y,
+
+    r:34,
+
+    type:"boss",
+
+    speed:42+level*1.5,
+
+    hp:8+level,
+
+    pulse:0
+
+  });
+
+  showBossWarning();
 
 }
 
@@ -636,10 +920,15 @@ function spawnZombie(){
 function spawnCoin(){
 
   coinItems.push({
-    x:30 + Math.random()*(W-60),
-    y:30 + Math.random()*(H-60),
-    r:8,
+
+    x:35+Math.random()*(W-70),
+
+    y:35+Math.random()*(H-70),
+
+    r:10,
+
     pulse:Math.random()*Math.PI*2
+
   });
 
 }
@@ -647,15 +936,31 @@ function spawnCoin(){
 
 function spawnPowerup(){
 
+  const roll=Math.random();
+
+  let type;
+
+  if(roll<.34)
+    type="health";
+  else if(roll<.67)
+    type="shield";
+  else
+    type="boost";
+
   powerups.push({
-    x:35 + Math.random()*(W-70),
-    y:35 + Math.random()*(H-70),
-    r:11,
-    type:
-      Math.random()<.5
-      ? "health"
-      : "shield",
-    life:8
+
+    x:45+Math.random()*(W-90),
+
+    y:45+Math.random()*(H-90),
+
+    r:14,
+
+    type,
+
+    life:9,
+
+    pulse:0
+
   });
 
 }
@@ -671,23 +976,31 @@ function distance(a,b){
 }
 
 
-function addParticles(x,y,type){
+function addParticles(x,y,type,count=14){
 
-  for(let i=0;i<12;i++){
+  for(let i=0;i<count;i++){
 
-    const angle =
-      Math.random()*Math.PI*2;
+    const angle=Math.random()*Math.PI*2;
 
-    const speed =
-      30+Math.random()*120;
+    const speed=35+Math.random()*150;
 
     particles.push({
+
       x,
       y,
+
       vx:Math.cos(angle)*speed,
+
       vy:Math.sin(angle)*speed,
-      life:.5+Math.random()*.5,
+
+      life:.35+Math.random()*.7,
+
+      maxLife:1,
+
+      size:2+Math.random()*3,
+
       type
+
     });
 
   }
@@ -695,22 +1008,52 @@ function addParticles(x,y,type){
 }
 
 
+function addShockwave(x,y,color="#21eaff"){
+
+  shockwaves.push({
+
+    x,
+    y,
+
+    r:5,
+
+    max:65,
+
+    life:.45,
+
+    color
+
+  });
+
+}
+
+
 function hurtPlayer(){
 
-  if(player.inv>0)
+  if(player.inv>0 || player.shield>0)
     return;
 
   health--;
 
-  player.inv = 1.2;
+  combo=1;
+  comboTimer=0;
+
+  player.inv=1.15;
 
   addParticles(
     player.x,
     player.y,
-    "hit"
+    "hit",
+    22
   );
 
-  beep(90,.15,"square");
+  addShockwave(
+    player.x,
+    player.y,
+    "#ff416d"
+  );
+
+  beep(80,.18,"square");
 
   if(health<=0){
 
@@ -726,21 +1069,40 @@ function hurtPlayer(){
 
 function collectCoin(index){
 
-  const c =
-    coinItems[index];
+  const c=coinItems[index];
 
   coins++;
 
-  score +=
-    50 + level*5;
+  comboTimer=3;
+
+  combo=Math.min(
+    12,
+    combo+1
+  );
+
+  const reward=
+    (40+level*8)*combo;
+
+  score+=reward;
 
   addParticles(
     c.x,
     c.y,
-    "coin"
+    "coin",
+    16
   );
 
-  beep(700,.08,"sine");
+  addShockwave(
+    c.x,
+    c.y,
+    "#ffd43b"
+  );
+
+  beep(
+    650+combo*35,
+    .08,
+    "sine"
+  );
 
   coinItems.splice(index,1);
 
@@ -751,32 +1113,64 @@ function collectCoin(index){
 
 function collectPowerup(index){
 
-  const p =
-    powerups[index];
+  const p=powerups[index];
 
   if(p.type==="health"){
 
-    health =
-      Math.min(3,health+1);
+    health=Math.min(
+      3,
+      health+1
+    );
 
-    beep(500,.15,"sine");
+    addParticles(
+      p.x,
+      p.y,
+      "health",
+      20
+    );
 
-  }else{
-
-    player.inv =
-      Math.max(player.inv,5);
-
-    beep(900,.2,"triangle");
+    beep(520,.16,"sine");
 
   }
 
-  score +=100;
+  if(p.type==="shield"){
 
-  addParticles(
-    p.x,
-    p.y,
-    "power"
-  );
+    player.shield=7;
+
+    addParticles(
+      p.x,
+      p.y,
+      "shield",
+      22
+    );
+
+    beep(850,.2,"triangle");
+
+  }
+
+  if(p.type==="boost"){
+
+    player.speed=350;
+
+    setTimeout(()=>{
+
+      if(running)
+        player.speed=225;
+
+    },5000);
+
+    addParticles(
+      p.x,
+      p.y,
+      "boost",
+      22
+    );
+
+    beep(1000,.18,"square");
+
+  }
+
+  score+=150;
 
   powerups.splice(index,1);
 
@@ -785,76 +1179,162 @@ function collectPowerup(index){
 }
 
 
-function update(dt){
+function dash(){
 
-  survivalTimer += dt;
-
-  score +=
-    dt * (8 + level*2);
-
-  const nextLevel =
-    Math.floor(survivalTimer/15)+1;
-
-  if(nextLevel > level){
-
-    level = nextLevel;
-
-    beep(500,.12,"square");
-
-  }
-
-  player.inv =
-    Math.max(0,player.inv-dt);
+  if(!running || paused || dashCooldown>0)
+    return;
 
   let dx=0;
   let dy=0;
 
-  if(keys.ArrowUp || keys.w) dy--;
-  if(keys.ArrowDown || keys.s) dy++;
-  if(keys.ArrowLeft || keys.a) dx--;
-  if(keys.ArrowRight || keys.d) dx++;
+  if(keys.ArrowUp||keys.w)dy--;
+  if(keys.ArrowDown||keys.s)dy++;
+  if(keys.ArrowLeft||keys.a)dx--;
+  if(keys.ArrowRight||keys.d)dx++;
 
-  if(dx!==0 || dy!==0){
+  if(dx===0 && dy===0){
 
-    const length =
-      Math.hypot(dx,dy);
-
-    dx/=length;
-    dy/=length;
-
-    player.x +=
-      dx * player.speed * dt;
-
-    player.y +=
-      dy * player.speed * dt;
+    dy=-1;
 
   }
 
-  player.x =
-    Math.max(player.r,
-      Math.min(W-player.r,player.x));
+  const len=Math.hypot(dx,dy)||1;
 
-  player.y =
-    Math.max(player.r,
-      Math.min(H-player.r,player.y));
+  dashVX=dx/len;
+  dashVY=dy/len;
+
+  dashTime=.22;
+  dashCooldown=1.4;
+  player.inv=.3;
+
+  addShockwave(
+    player.x,
+    player.y,
+    "#a66cff"
+  );
+
+  addParticles(
+    player.x,
+    player.y,
+    "dash",
+    18
+  );
+
+  beep(950,.1,"triangle");
+
+}
 
 
-  spawnTimer += dt;
+function update(dt){
 
-  const spawnDelay =
+  survivalTimer+=dt;
+
+  score+=dt*(7+level*2);
+
+  if(comboTimer>0){
+
+    comboTimer-=dt;
+
+    if(comboTimer<=0){
+
+      combo=1;
+      updateHUD();
+
+    }
+
+  }
+
+  dashCooldown=
+    Math.max(0,dashCooldown-dt);
+
+  player.inv=
+    Math.max(0,player.inv-dt);
+
+  player.shield=
+    Math.max(0,player.shield-dt);
+
+
+  const nextLevel=
+    Math.floor(survivalTimer/15)+1;
+
+  if(nextLevel>level){
+
+    level=nextLevel;
+
+    showLevelUp();
+
+    if(level%5===0){
+
+      spawnBoss();
+
+    }
+
+  }
+
+
+  let dx=0;
+  let dy=0;
+
+  if(keys.ArrowUp||keys.w)dy--;
+  if(keys.ArrowDown||keys.s)dy++;
+  if(keys.ArrowLeft||keys.a)dx--;
+
+  if(keys.ArrowRight||keys.d)dx++;
+
+
+  if(dashTime>0){
+
+    dashTime-=dt;
+
+    player.x+=
+      dashVX*850*dt;
+
+    player.y+=
+      dashVY*850*dt;
+
+  }else if(dx!==0 || dy!==0){
+
+    const len=Math.hypot(dx,dy);
+
+    dx/=len;
+    dy/=len;
+
+    player.x+=
+      dx*player.speed*dt;
+
+    player.y+=
+      dy*player.speed*dt;
+
+  }
+
+
+  player.x=Math.max(
+    player.r,
+    Math.min(W-player.r,player.x)
+  );
+
+  player.y=Math.max(
+    player.r,
+    Math.min(H-player.r,player.y)
+  );
+
+
+  spawnTimer+=dt;
+
+  const spawnDelay=
     Math.max(
-      .28,
-      1.25 - level*.07
+      .23,
+      1.1-level*.055
     );
 
   if(spawnTimer>=spawnDelay){
 
     spawnTimer=0;
 
-    const count =
-      level>=8 && Math.random()<.2
-      ? 2
-      : 1;
+    const count=
+      level>=8 && Math.random()<.3
+      ?2
+      :1;
 
     for(let i=0;i<count;i++)
       spawnZombie();
@@ -862,25 +1342,25 @@ function update(dt){
   }
 
 
-  coinTimer += dt;
+  coinTimer+=dt;
 
-  if(coinTimer>=1.8){
+  if(coinTimer>=1.45){
 
     coinTimer=0;
 
-    if(coinItems.length<7)
+    if(coinItems.length<8)
       spawnCoin();
 
   }
 
 
-  powerTimer += dt;
+  powerTimer+=dt;
 
-  if(powerTimer>=12){
+  if(powerTimer>=10){
 
     powerTimer=0;
 
-    if(powerups.length<1)
+    if(powerups.length<2)
       spawnPowerup();
 
   }
@@ -888,33 +1368,39 @@ function update(dt){
 
   for(let i=zombies.length-1;i>=0;i--){
 
-    const z =
-      zombies[i];
+    const z=zombies[i];
 
-    const dx =
-      player.x-z.x;
+    const zx=player.x-z.x;
+    const zy=player.y-z.y;
 
-    const dy =
-      player.y-z.y;
+    const d=Math.hypot(zx,zy)||1;
 
-    const d =
-      Math.hypot(dx,dy)||1;
+    z.pulse+=dt*5;
 
-    z.x +=
-      dx/d*z.speed*dt;
+    z.x+=
+      zx/d*z.speed*dt;
 
-    z.y +=
-      dy/d*z.speed*dt;
+    z.y+=
+      zy/d*z.speed*dt;
 
-    if(d < player.r+z.r){
 
-      hurtPlayer();
+    if(d<player.r+z.r){
 
-      z.x -=
-        dx/d*35;
+      if(z.type==="boss"){
 
-      z.y -=
-        dy/d*35;
+        hurtPlayer();
+
+        z.x-=zx/d*45;
+        z.y-=zy/d*45;
+
+      }else{
+
+        hurtPlayer();
+
+        z.x-=zx/d*40;
+        z.y-=zy/d*40;
+
+      }
 
     }
 
@@ -923,13 +1409,11 @@ function update(dt){
 
   for(let i=coinItems.length-1;i>=0;i--){
 
-    const c =
-      coinItems[i];
+    const c=coinItems[i];
 
-    c.pulse += dt*5;
+    c.pulse+=dt*6;
 
-    if(distance(player,c) <
-      player.r+c.r){
+    if(distance(player,c)<player.r+c.r){
 
       collectCoin(i);
 
@@ -940,10 +1424,10 @@ function update(dt){
 
   for(let i=powerups.length-1;i>=0;i--){
 
-    const p =
-      powerups[i];
+    const p=powerups[i];
 
-    p.life -= dt;
+    p.life-=dt;
+    p.pulse+=dt*5;
 
     if(p.life<=0){
 
@@ -952,8 +1436,7 @@ function update(dt){
 
     }
 
-    if(distance(player,p) <
-      player.r+p.r){
+    if(distance(player,p)<player.r+p.r){
 
       collectPowerup(i);
 
@@ -964,16 +1447,33 @@ function update(dt){
 
   for(let i=particles.length-1;i>=0;i--){
 
-    const p =
-      particles[i];
+    const p=particles[i];
 
-    p.x += p.vx*dt;
-    p.y += p.vy*dt;
+    p.x+=p.vx*dt;
+    p.y+=p.vy*dt;
 
-    p.life -= dt;
+    p.vx*=.97;
+    p.vy*=.97;
+
+    p.life-=dt;
 
     if(p.life<=0)
       particles.splice(i,1);
+
+  }
+
+
+  for(let i=shockwaves.length-1;i>=0;i--){
+
+    const s=shockwaves[i];
+
+    s.r+=
+      (s.max-s.r)*dt*8;
+
+    s.life-=dt;
+
+    if(s.life<=0)
+      shockwaves.splice(i,1);
 
   }
 
@@ -985,10 +1485,33 @@ function update(dt){
 
 function drawBackground(){
 
-  ctx.fillStyle="#070c18";
+  const bg=
+    ctx.createLinearGradient(
+      0,0,W,H
+    );
+
+  bg.addColorStop(
+    0,
+    "#0b2430"
+  );
+
+  bg.addColorStop(
+    .5,
+    "#071923"
+  );
+
+  bg.addColorStop(
+    1,
+    "#030b12"
+  );
+
+  ctx.fillStyle=bg;
   ctx.fillRect(0,0,W,H);
 
-  ctx.strokeStyle="rgba(0,234,255,.045)";
+
+  ctx.strokeStyle=
+    "rgba(65,220,255,.075)";
+
   ctx.lineWidth=1;
 
   const grid=40;
@@ -1011,54 +1534,99 @@ function drawBackground(){
 
   }
 
-  const g =
+
+  const g=
     ctx.createRadialGradient(
-      W/2,H/2,30,
-      W/2,H/2,W*.7
+      W/2,H/2,20,
+      W/2,H/2,W*.75
     );
 
   g.addColorStop(
     0,
-    "rgba(0,234,255,.04)"
+    "rgba(40,235,255,.09)"
+  );
+
+  g.addColorStop(
+    .5,
+    "rgba(40,100,140,.035)"
   );
 
   g.addColorStop(
     1,
-    "rgba(0,0,0,.25)"
+    "rgba(0,0,0,.2)"
   );
 
   ctx.fillStyle=g;
   ctx.fillRect(0,0,W,H);
+
+
+  ctx.strokeStyle=
+    "rgba(80,240,255,.18)";
+
+  ctx.lineWidth=2;
+
+  ctx.strokeRect(
+    8,8,W-16,H-16
+  );
 
 }
 
 
 function drawPlayer(){
 
-  if(player.inv>0 &&
-     Math.floor(player.inv*12)%2===0)
+  if(
+    player.inv>0 &&
+    Math.floor(player.inv*14)%2===0
+  )
     return;
+
 
   ctx.save();
 
-  if(player.inv>0){
+
+  if(player.shield>0){
 
     ctx.beginPath();
+
     ctx.arc(
       player.x,
       player.y,
-      player.r+8,
+      player.r+12+
+      Math.sin(performance.now()/100)*2,
       0,
       Math.PI*2
     );
 
-    ctx.strokeStyle="#00eaff";
+    ctx.strokeStyle=
+      "#4ea7ff";
+
     ctx.lineWidth=3;
+
+    ctx.shadowBlur=25;
+    ctx.shadowColor="#3d9cff";
+
     ctx.stroke();
 
   }
 
+
   ctx.beginPath();
+
+  ctx.arc(
+    player.x,
+    player.y,
+    player.r+3,
+    0,
+    Math.PI*2
+  );
+
+  ctx.fillStyle="#06131d";
+
+  ctx.fill();
+
+
+  ctx.beginPath();
+
   ctx.arc(
     player.x,
     player.y,
@@ -1067,34 +1635,59 @@ function drawPlayer(){
     Math.PI*2
   );
 
-  ctx.fillStyle="#00eaff";
-  ctx.shadowBlur=20;
-  ctx.shadowColor="#00eaff";
+  ctx.fillStyle="#26eaff";
+
+  ctx.shadowBlur=24;
+  ctx.shadowColor="#26eaff";
+
   ctx.fill();
 
   ctx.shadowBlur=0;
 
-  ctx.fillStyle="#06101b";
+
+  ctx.fillStyle="#06202a";
 
   ctx.beginPath();
+
   ctx.arc(
     player.x-5,
     player.y-3,
-    2.5,
+    3,
     0,
     Math.PI*2
   );
+
   ctx.fill();
 
+
   ctx.beginPath();
+
   ctx.arc(
     player.x+5,
     player.y-3,
-    2.5,
+    3,
     0,
     Math.PI*2
   );
+
   ctx.fill();
+
+
+  ctx.strokeStyle="#06202a";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+
+  ctx.arc(
+    player.x,
+    player.y+2,
+    7,
+    0,
+    Math.PI
+  );
+
+  ctx.stroke();
+
 
   ctx.restore();
 
@@ -1105,85 +1698,191 @@ function drawZombie(z){
 
   ctx.save();
 
-  ctx.shadowBlur=14;
-  ctx.shadowColor =
-    z.type==="tank"
-    ? "#ff355e"
-    : z.type==="fast"
-    ? "#ff9d00"
-    : "#39ff88";
+  const pulse=
+    Math.sin(z.pulse)*1.5;
 
-  ctx.fillStyle =
-    z.type==="tank"
-    ? "#b91c3b"
-    : z.type==="fast"
-    ? "#d87800"
-    : "#27a85c";
+  const r=z.r+pulse;
+
+
+  let main;
+  let glow;
+
+  if(z.type==="boss"){
+
+    main="#c0264d";
+    glow="#ff315e";
+
+  }else if(z.type==="tank"){
+
+    main="#a81d3d";
+    glow="#ff4165";
+
+  }else if(z.type==="fast"){
+
+    main="#e07b12";
+    glow="#ffad32";
+
+  }else{
+
+    main="#27b968";
+    glow="#49ff9a";
+
+  }
+
+
+  ctx.shadowBlur=
+    z.type==="boss"?28:18;
+
+  ctx.shadowColor=glow;
+
+  ctx.fillStyle=main;
 
   ctx.beginPath();
+
   ctx.arc(
     z.x,
     z.y,
-    z.r,
+    r,
     0,
     Math.PI*2
   );
 
   ctx.fill();
 
+
   ctx.shadowBlur=0;
+
+
+  if(z.type==="boss"){
+
+    ctx.strokeStyle="#ff6d8c";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      z.x,
+      z.y,
+      r+7,
+      0,
+      Math.PI*2
+    );
+
+    ctx.stroke();
+
+  }
+
 
   ctx.fillStyle="#fff";
 
   ctx.beginPath();
+
   ctx.arc(
-    z.x-5,
-    z.y-3,
-    3,
+    z.x-r*.32,
+    z.y-r*.18,
+    z.type==="boss"?5:3,
     0,
     Math.PI*2
   );
+
   ctx.fill();
 
+
   ctx.beginPath();
+
   ctx.arc(
-    z.x+5,
-    z.y-3,
-    3,
+    z.x+r*.32,
+    z.y-r*.18,
+    z.type==="boss"?5:3,
     0,
     Math.PI*2
   );
+
   ctx.fill();
+
 
   ctx.fillStyle="#111";
 
   ctx.beginPath();
+
   ctx.arc(
-    z.x-5,
-    z.y-3,
-    1.5,
+    z.x-r*.32,
+    z.y-r*.18,
+    1.8,
     0,
     Math.PI*2
   );
+
   ctx.fill();
+
 
   ctx.beginPath();
+
   ctx.arc(
-    z.x+5,
-    z.y-3,
-    1.5,
+    z.x+r*.32,
+    z.y-r*.18,
+    1.8,
     0,
     Math.PI*2
   );
+
   ctx.fill();
 
-  ctx.strokeStyle="#07100c";
+
+  ctx.strokeStyle="#08100c";
   ctx.lineWidth=2;
 
   ctx.beginPath();
-  ctx.moveTo(z.x-6,z.y+6);
-  ctx.lineTo(z.x+6,z.y+6);
+
+  ctx.moveTo(
+    z.x-r*.4,
+    z.y+r*.35
+  );
+
+  ctx.lineTo(
+    z.x+r*.4,
+    z.y+r*.35
+  );
+
   ctx.stroke();
+
+
+  if(z.type==="boss"){
+
+    ctx.fillStyle="#fff";
+
+    ctx.font="bold 9px Arial";
+    ctx.textAlign="center";
+
+    ctx.fillText(
+      "BOSS",
+      z.x,
+      z.y-r-9
+    );
+
+    ctx.fillStyle="#111";
+
+    ctx.fillRect(
+      z.x-28,
+      z.y-r-5,
+      56,
+      5
+    );
+
+    ctx.fillStyle="#ff315e";
+
+    ctx.fillRect(
+      z.x-28,
+      z.y-r-5,
+      56*Math.max(
+        0,
+        z.hp/(8+level)
+      ),
+      5
+    );
+
+  }
+
 
   ctx.restore();
 
@@ -1192,17 +1891,18 @@ function drawZombie(z){
 
 function drawCoin(c){
 
-  const pulse =
-    Math.sin(c.pulse)*2;
+  const pulse=
+    Math.sin(c.pulse)*2.5;
 
   ctx.save();
 
-  ctx.shadowBlur=15;
-  ctx.shadowColor="#ffd43b";
+  ctx.shadowBlur=22;
+  ctx.shadowColor="#ffd83d";
 
-  ctx.fillStyle="#ffd43b";
+  ctx.fillStyle="#ffd83d";
 
   ctx.beginPath();
+
   ctx.arc(
     c.x,
     c.y,
@@ -1213,11 +1913,35 @@ function drawCoin(c){
 
   ctx.fill();
 
-  ctx.fillStyle="#8a5a00";
-  ctx.font="bold 10px Arial";
+
+  ctx.strokeStyle="#fff4a8";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+
+  ctx.arc(
+    c.x,
+    c.y,
+    c.r+pulse-3,
+    0,
+    Math.PI*2
+  );
+
+  ctx.stroke();
+
+
+  ctx.fillStyle="#805500";
+
+  ctx.font="bold 12px Arial";
+
   ctx.textAlign="center";
   ctx.textBaseline="middle";
-  ctx.fillText("$",c.x,c.y);
+
+  ctx.fillText(
+    "$",
+    c.x,
+    c.y
+  );
 
   ctx.restore();
 
@@ -1226,38 +1950,65 @@ function drawCoin(c){
 
 function drawPowerup(p){
 
+  const pulse=
+    Math.sin(p.pulse)*2;
+
+  let color;
+  let symbol;
+
+  if(p.type==="health"){
+
+    color="#ff4d78";
+    symbol="+";
+
+  }else if(p.type==="shield"){
+
+    color="#4ea7ff";
+    symbol="S";
+
+  }else{
+
+    color="#b36cff";
+    symbol="⚡";
+
+  }
+
+
   ctx.save();
 
-  ctx.shadowBlur=20;
-  ctx.shadowColor =
-    p.type==="health"
-    ? "#ff3d71"
-    : "#00eaff";
+  ctx.shadowBlur=25;
+  ctx.shadowColor=color;
 
-  ctx.fillStyle =
-    p.type==="health"
-    ? "#ff3d71"
-    : "#00eaff";
+  ctx.fillStyle=color;
 
   ctx.beginPath();
 
   ctx.arc(
     p.x,
     p.y,
-    p.r,
+    p.r+pulse,
     0,
     Math.PI*2
   );
 
   ctx.fill();
 
-  ctx.fillStyle="#06101b";
-  ctx.font="bold 12px Arial";
+
+  ctx.strokeStyle="#fff";
+  ctx.lineWidth=2;
+
+  ctx.stroke();
+
+
+  ctx.fillStyle="#fff";
+
+  ctx.font="bold 13px Arial";
+
   ctx.textAlign="center";
   ctx.textBaseline="middle";
 
   ctx.fillText(
-    p.type==="health" ? "+" : "S",
+    symbol,
     p.x,
     p.y
   );
@@ -1271,27 +2022,68 @@ function drawParticles(){
 
   for(const p of particles){
 
-    ctx.globalAlpha =
-      Math.max(0,p.life);
+    ctx.globalAlpha=
+      Math.max(
+        0,
+        Math.min(1,p.life/p.maxLife)
+      );
 
-    ctx.fillStyle =
-      p.type==="coin"
-      ? "#ffd43b"
-      : p.type==="power"
-      ? "#00eaff"
-      : "#ff426d";
+    if(p.type==="coin")
+      ctx.fillStyle="#ffd83d";
+    else if(p.type==="power")
+      ctx.fillStyle="#b36cff";
+    else if(p.type==="health")
+      ctx.fillStyle="#ff4d78";
+    else if(p.type==="shield")
+      ctx.fillStyle="#4ea7ff";
+    else if(p.type==="dash")
+      ctx.fillStyle="#a66cff";
+    else if(p.type==="boost")
+      ctx.fillStyle="#d48cff";
+    else
+      ctx.fillStyle="#ff416d";
+
 
     ctx.beginPath();
 
     ctx.arc(
       p.x,
       p.y,
-      2.5,
+      p.size,
       0,
       Math.PI*2
     );
 
     ctx.fill();
+
+  }
+
+  ctx.globalAlpha=1;
+
+}
+
+
+function drawShockwaves(){
+
+  for(const s of shockwaves){
+
+    ctx.globalAlpha=
+      Math.max(0,s.life/.45);
+
+    ctx.strokeStyle=s.color;
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      s.x,
+      s.y,
+      s.r,
+      0,
+      Math.PI*2
+    );
+
+    ctx.stroke();
 
   }
 
@@ -1317,18 +2109,32 @@ function draw(){
 
   drawParticles();
 
+  drawShockwaves();
+
+
   if(paused && running){
 
-    ctx.fillStyle="rgba(0,0,0,.5)";
+    ctx.fillStyle="rgba(0,0,0,.58)";
     ctx.fillRect(0,0,W,H);
 
     ctx.fillStyle="#fff";
     ctx.textAlign="center";
-    ctx.font="bold 36px Arial";
+    ctx.font="bold 38px Arial";
+
     ctx.fillText(
       "PAUSED",
       W/2,
       H/2
+    );
+
+    ctx.font="bold 14px Arial";
+
+    ctx.fillStyle="#bdeeff";
+
+    ctx.fillText(
+      "Press P or Resume to continue",
+      W/2,
+      H/2+30
     );
 
   }
@@ -1348,7 +2154,7 @@ function loop(time){
 
   }
 
-  const dt =
+  const dt=
     Math.min(
       .033,
       (time-lastTime)/1000
@@ -1373,7 +2179,8 @@ window.addEventListener(
       "ArrowDown",
       "ArrowLeft",
       "ArrowRight",
-      " "
+      " ",
+      "Spacebar"
     ].includes(e.key)){
 
       e.preventDefault();
@@ -1382,8 +2189,11 @@ window.addEventListener(
 
     keys[e.key]=true;
 
-    if(e.key==="p")
+    if(e.key==="p" || e.key==="P")
       togglePause();
+
+    if(e.key===" " || e.key==="Spacebar")
+      dash();
 
   }
 );
@@ -1392,7 +2202,9 @@ window.addEventListener(
 window.addEventListener(
   "keyup",
   e=>{
+
     keys[e.key]=false;
+
   }
 );
 
@@ -1401,14 +2213,14 @@ document
 .querySelectorAll(".touch button")
 .forEach(button=>{
 
-  const key =
-    button.dataset.key;
+  const key=button.dataset.key;
 
   button.addEventListener(
     "pointerdown",
     e=>{
 
       e.preventDefault();
+
       keys[key]=true;
 
     }
@@ -1419,6 +2231,7 @@ document
     e=>{
 
       e.preventDefault();
+
       keys[key]=false;
 
     }
@@ -1459,16 +2272,22 @@ pauseBtn.addEventListener(
 );
 
 
+dashBtn.addEventListener(
+  "click",
+  dash
+);
+
+
 soundBtn.addEventListener(
   "click",
   ()=>{
 
     soundOn=!soundOn;
 
-    soundBtn.textContent =
+    soundBtn.textContent=
       soundOn
-      ? "🔊 Sound"
-      : "🔇 Sound";
+      ?"🔊 Sound"
+      :"🔇 Sound";
 
     if(soundOn)
       beep(500,.08);
