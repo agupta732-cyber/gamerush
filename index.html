@@ -6,10 +6,10 @@
 <meta name="viewport"
 content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 
-<title>GameRush - Free Online Browser Games</title>
+<title>GameRush – Free Online Games | Play Browser Games Instantly</title>
 
 <meta name="description"
-content="Play free online browser games on GameRush. Enjoy action, arcade, puzzle, racing and casual games instantly on mobile, tablet or desktop.">
+content="Play free online games on GameRush. Enjoy action, arcade, puzzle, racing and casual browser games instantly on mobile, tablet or desktop.">
 
 <meta name="robots" content="index,follow">
 
@@ -20,10 +20,15 @@ href="https://agupta732-cyber.github.io/gamerush/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="GameRush - Free Online Browser Games">
-<meta property="og:description" content="Play free browser games instantly. Action, arcade, puzzle, racing and casual games with no download.">
+<meta property="og:title" content="GameRush – Free Online Games">
+<meta property="og:description" content="Play free browser games instantly. Discover action, arcade, puzzle, racing and casual games on GameRush.">
 <meta property="og:url" content="https://agupta732-cyber.github.io/gamerush/">
 <meta property="og:site_name" content="GameRush">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GameRush – Free Online Games">
+<meta name="twitter:description" content="Play free browser games instantly on GameRush.">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
@@ -42,12 +47,7 @@ gtag('config', 'G-2L1ERMJ3Q9');
   "@type":"WebSite",
   "name":"GameRush",
   "url":"https://agupta732-cyber.github.io/gamerush/",
-  "description":"Free online browser games including action, arcade, puzzle, racing and casual games.",
-  "potentialAction":{
-    "@type":"SearchAction",
-    "target":"https://agupta732-cyber.github.io/gamerush/?search={search_term_string}",
-    "query-input":"required name=search_term_string"
-  }
+  "description":"Free online browser games including action, arcade, puzzle, racing and casual games."
 }
 </script>
 
@@ -55,7 +55,7 @@ gtag('config', 'G-2L1ERMJ3Q9');
 {
   "@context":"https://schema.org",
   "@type":"ItemList",
-  "name":"GameRush Online Games",
+  "name":"GameRush Free Online Games",
   "numberOfItems":20,
   "itemListElement":[
     {"@type":"ListItem","position":1,"name":"Zombie Escape","url":"https://agupta732-cyber.github.io/gamerush/zombie-escape.html"},
@@ -116,15 +116,13 @@ input{
   font:inherit;
 }
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 header{
   position:sticky;
   top:0;
   z-index:1000;
-  background:rgba(5,7,18,.78);
+  background:rgba(5,7,18,.82);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
   border-bottom:1px solid rgba(255,255,255,.08);
@@ -193,15 +191,13 @@ header{
   color:#fff!important;
 }
 
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 .hero{
   position:relative;
   width:min(1220px,100%);
   margin:auto;
-  padding:72px 20px 38px;
+  padding:76px 20px 38px;
   text-align:center;
 }
 
@@ -209,13 +205,13 @@ header{
   content:"";
   position:absolute;
   left:50%;
-  top:15px;
-  width:520px;
-  height:260px;
+  top:10px;
+  width:560px;
+  height:300px;
   transform:translateX(-50%);
   background:radial-gradient(
     circle,
-    rgba(94,106,255,.20),
+    rgba(94,106,255,.22),
     transparent 70%
   );
   pointer-events:none;
@@ -269,16 +265,12 @@ header{
 }
 
 .hero p{
-  max-width:650px;
+  max-width:680px;
   margin:auto;
   color:#9da9c5;
   font-size:16px;
   line-height:1.7;
 }
-
-/* =========================
-   HERO ACTIONS
-========================= */
 
 .hero-actions{
   margin-top:25px;
@@ -299,6 +291,7 @@ header{
   font-size:13px;
   font-weight:900;
   border:1px solid rgba(255,255,255,.10);
+  transition:.2s;
 }
 
 .hero-btn.primary{
@@ -315,9 +308,7 @@ header{
   transform:translateY(-2px);
 }
 
-/* =========================
-   STATS
-========================= */
+/* STATS */
 
 .stats{
   width:min(850px,100%);
@@ -328,7 +319,6 @@ header{
 }
 
 .stat{
-  position:relative;
   padding:17px 10px;
   border-radius:17px;
   background:rgba(255,255,255,.045);
@@ -349,9 +339,35 @@ header{
   letter-spacing:1.1px;
 }
 
-/* =========================
-   GAMES SECTION
-========================= */
+/* TRUST STRIP */
+
+.trust{
+  width:min(1100px,calc(100% - 40px));
+  margin:15px auto 35px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.trust-item{
+  padding:13px 12px;
+  text-align:center;
+  border-radius:13px;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.06);
+  color:#8d99b3;
+  font-size:10px;
+  font-weight:800;
+}
+
+.trust-item b{
+  display:block;
+  color:#dce4f4;
+  margin-bottom:3px;
+  font-size:12px;
+}
+
+/* GAMES */
 
 .games-section{
   width:min(1220px,100%);
@@ -379,9 +395,7 @@ header{
   margin-top:5px;
 }
 
-/* =========================
-   SEARCH
-========================= */
+/* SEARCH */
 
 .search-wrap{
   position:relative;
@@ -417,9 +431,7 @@ header{
   box-shadow:0 0 0 3px rgba(80,160,255,.08);
 }
 
-/* =========================
-   FEATURED
-========================= */
+/* FEATURED */
 
 .featured{
   display:grid;
@@ -508,9 +520,7 @@ header{
   font-weight:1000;
 }
 
-/* =========================
-   FILTERS
-========================= */
+/* FILTERS */
 
 .filters{
   display:flex;
@@ -547,9 +557,7 @@ header{
   border-color:#fff;
 }
 
-/* =========================
-   GAME GRID
-========================= */
+/* GAME GRID */
 
 .grid{
   display:grid;
@@ -571,10 +579,7 @@ header{
   background:
     linear-gradient(145deg,rgba(24,34,59,.98),rgba(10,15,28,.99));
   border:1px solid rgba(255,255,255,.08);
-  transition:
-    transform .2s,
-    border-color .2s,
-    box-shadow .2s;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
 }
 
 .card::before{
@@ -664,23 +669,51 @@ header{
   letter-spacing:.6px;
 }
 
-/* different card accent hints */
+/* WHY GAMERUSH */
 
-.card[data-category*="action"] .card-icon{
-  box-shadow:inset 0 0 25px rgba(255,65,130,.06);
+.why{
+  width:min(1100px,100%);
+  margin:auto;
+  padding:0 20px 70px;
 }
 
-.card[data-category*="puzzle"] .card-icon{
-  box-shadow:inset 0 0 25px rgba(90,130,255,.07);
+.why-title{
+  text-align:center;
+  font-size:28px;
+  font-weight:1000;
+  margin-bottom:20px;
 }
 
-.card[data-category*="racing"] .card-icon{
-  box-shadow:inset 0 0 25px rgba(255,150,50,.07);
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
 }
 
-/* =========================
-   NO RESULTS
-========================= */
+.why-card{
+  padding:24px;
+  border-radius:20px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07);
+}
+
+.why-icon{
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.why-card h3{
+  font-size:16px;
+  margin-bottom:7px;
+}
+
+.why-card p{
+  color:#8591ab;
+  font-size:12px;
+  line-height:1.65;
+}
+
+/* NO RESULTS */
 
 .no-results{
   display:none;
@@ -706,19 +739,17 @@ header{
   margin-top:6px;
 }
 
-/* =========================
-   ABOUT
-========================= */
+/* ABOUT */
 
 .about{
   width:min(900px,100%);
   margin:auto;
-  padding:15px 20px 75px;
+  padding:0 20px 75px;
   text-align:center;
 }
 
 .about-box{
-  padding:30px 25px;
+  padding:32px 25px;
   border-radius:24px;
   background:
     radial-gradient(circle at 50% 0%,rgba(100,110,255,.12),transparent 55%),
@@ -737,9 +768,7 @@ header{
   line-height:1.8;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer{
   border-top:1px solid rgba(255,255,255,.08);
@@ -753,6 +782,7 @@ footer{
   display:flex;
   justify-content:center;
   gap:18px;
+  flex-wrap:wrap;
   margin-bottom:12px;
 }
 
@@ -769,9 +799,7 @@ footer strong{
   color:#aeb9d0;
 }
 
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE */
 
 @media(max-width:1050px){
 
@@ -824,6 +852,12 @@ footer strong{
   .stats{
     grid-template-columns:repeat(2,1fr);
     margin-top:30px;
+  }
+
+  .trust{
+    width:calc(100% - 28px);
+    grid-template-columns:repeat(2,1fr);
+    margin-bottom:25px;
   }
 
   .games-section{
@@ -892,6 +926,14 @@ footer strong{
     top:10px;
     right:10px;
   }
+
+  .why{
+    padding:0 14px 55px;
+  }
+
+  .why-grid{
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:420px){
@@ -938,7 +980,9 @@ footer strong{
 
 <nav class="nav">
 
-<a class="logo" href="./" aria-label="GameRush home">
+<a class="logo"
+href="./"
+aria-label="GameRush home">
 
 <span class="logo-mark">🎮</span>
 
@@ -963,9 +1007,9 @@ PLAY NOW
 </header>
 
 
-<!-- =========================
-     HERO
-========================= -->
+<main>
+
+<!-- HERO -->
 
 <section class="hero">
 
@@ -983,9 +1027,9 @@ Rush Again.
 </h1>
 
 <p>
-Fast, fun and addictive browser games.
-Play instantly on your phone, tablet or computer.
-Challenge yourself and try to beat your best score.
+Fast, fun browser games for quick gaming sessions.
+Play action, arcade, puzzle, racing and casual games
+instantly on your phone, tablet or computer.
 </p>
 
 <div class="hero-actions">
@@ -1029,9 +1073,34 @@ Challenge yourself and try to beat your best score.
 </section>
 
 
-<!-- =========================
-     GAMES
-========================= -->
+<!-- TRUST -->
+
+<section class="trust" aria-label="GameRush features">
+
+<div class="trust-item">
+<b>⚡ Instant Play</b>
+No downloads
+</div>
+
+<div class="trust-item">
+<b>📱 Mobile Friendly</b>
+Phone and tablet ready
+</div>
+
+<div class="trust-item">
+<b>🎮 20 Games</b>
+Multiple game genres
+</div>
+
+<div class="trust-item">
+<b>🏆 High Scores</b>
+Beat your best
+</div>
+
+</section>
+
+
+<!-- GAMES -->
 
 <section class="games-section" id="games">
 
@@ -1040,11 +1109,11 @@ Challenge yourself and try to beat your best score.
 <div>
 
 <div class="section-title">
-🔥 Play Now
+🔥 Play Free Games
 </div>
 
 <div class="section-sub">
-20 free browser games. Pick one and start playing.
+20 browser games. Pick a game and start playing instantly.
 </div>
 
 </div>
@@ -1070,8 +1139,7 @@ autocomplete="off">
 
 <div class="featured">
 
-<a
-class="featured-card main"
+<a class="featured-card main"
 href="fruit-slash.html">
 
 <span class="featured-label">
@@ -1083,8 +1151,7 @@ href="fruit-slash.html">
 <h3>Fruit Slash</h3>
 
 <p>
-Slice colorful fruit, build huge combos
-and avoid dangerous bombs.
+Slice colorful fruit, build combos and avoid dangerous bombs.
 </p>
 
 <span class="featured-play">
@@ -1094,8 +1161,7 @@ PLAY NOW →
 </a>
 
 
-<a
-class="featured-card space"
+<a class="featured-card space"
 href="space-survivor.html">
 
 <span class="featured-label">
@@ -1117,8 +1183,7 @@ PLAY NOW →
 </a>
 
 
-<a
-class="featured-card racing"
+<a class="featured-card racing"
 href="traffic-racer-2.html">
 
 <span class="featured-label">
@@ -1144,7 +1209,7 @@ PLAY NOW →
 
 <!-- FILTERS -->
 
-<div class="filters">
+<div class="filters" aria-label="Game categories">
 
 <button class="filter active"
 data-category="all">
@@ -1183,14 +1248,12 @@ data-category="casual">
 
 <div class="grid" id="gameGrid">
 
-
 <a class="card"
 href="zombie-escape.html"
 data-category="action arcade"
 data-name="zombie escape">
 
 <span class="tag">ACTION</span>
-
 <span class="card-icon">🧟</span>
 
 <h3>Zombie Escape</h3>
@@ -1210,7 +1273,6 @@ data-category="puzzle casual"
 data-name="2048 rush">
 
 <span class="tag">PUZZLE</span>
-
 <span class="card-icon">🔢</span>
 
 <h3>2048 Rush</h3>
@@ -1230,7 +1292,6 @@ data-category="puzzle arcade"
 data-name="block drop">
 
 <span class="tag">PUZZLE</span>
-
 <span class="card-icon">🧱</span>
 
 <h3>Block Drop</h3>
@@ -1250,7 +1311,6 @@ data-category="arcade casual"
 data-name="stack master">
 
 <span class="tag">ARCADE</span>
-
 <span class="card-icon">🏗️</span>
 
 <h3>Stack Master</h3>
@@ -1270,7 +1330,6 @@ data-category="action arcade"
 data-name="knife dodge">
 
 <span class="tag">ACTION</span>
-
 <span class="card-icon">🔪</span>
 
 <h3>Knife Dodge</h3>
@@ -1290,7 +1349,6 @@ data-category="arcade casual"
 data-name="color rush">
 
 <span class="tag">FAST</span>
-
 <span class="card-icon">🎨</span>
 
 <h3>Color Rush</h3>
@@ -1310,7 +1368,6 @@ data-category="action arcade"
 data-name="space survivor">
 
 <span class="tag">ACTION</span>
-
 <span class="card-icon">🚀</span>
 
 <h3>Space Survivor</h3>
@@ -1330,7 +1387,6 @@ data-category="racing action"
 data-name="traffic racer">
 
 <span class="tag">RACING</span>
-
 <span class="card-icon">🏎️</span>
 
 <h3>Traffic Racer</h3>
@@ -1350,7 +1406,6 @@ data-category="arcade casual"
 data-name="tap speed">
 
 <span class="tag">FAST</span>
-
 <span class="card-icon">👆</span>
 
 <h3>Tap Speed</h3>
@@ -1370,7 +1425,6 @@ data-category="arcade casual"
 data-name="snake">
 
 <span class="tag">CLASSIC</span>
-
 <span class="card-icon">🐍</span>
 
 <h3>Snake</h3>
@@ -1390,7 +1444,6 @@ data-category="arcade"
 data-name="breakout">
 
 <span class="tag">CLASSIC</span>
-
 <span class="card-icon">🧱</span>
 
 <h3>Breakout</h3>
@@ -1410,7 +1463,6 @@ data-category="puzzle casual"
 data-name="memory match">
 
 <span class="tag">BRAIN</span>
-
 <span class="card-icon">🧠</span>
 
 <h3>Memory Match</h3>
@@ -1430,7 +1482,6 @@ data-category="puzzle casual"
 data-name="number guess">
 
 <span class="tag">BRAIN</span>
-
 <span class="card-icon">🎯</span>
 
 <h3>Number Guess</h3>
@@ -1450,7 +1501,6 @@ data-category="arcade action"
 data-name="coin catcher">
 
 <span class="tag">ARCADE</span>
-
 <span class="card-icon">🪙</span>
 
 <h3>Coin Catcher</h3>
@@ -1470,7 +1520,6 @@ data-category="puzzle casual"
 data-name="block puzzle">
 
 <span class="tag">PUZZLE</span>
-
 <span class="card-icon">🟦</span>
 
 <h3>Block Puzzle</h3>
@@ -1490,7 +1539,6 @@ data-category="puzzle"
 data-name="mines rush minesweeper">
 
 <span class="tag">BRAIN</span>
-
 <span class="card-icon">💣</span>
 
 <h3>Mines Rush</h3>
@@ -1510,7 +1558,6 @@ data-category="arcade action"
 data-name="arrow escape">
 
 <span class="tag">NEW</span>
-
 <span class="card-icon">🏹</span>
 
 <h3>Arrow Escape</h3>
@@ -1530,7 +1577,6 @@ data-category="arcade casual"
 data-name="flappy rush">
 
 <span class="tag">NEW</span>
-
 <span class="card-icon">🐦</span>
 
 <h3>Flappy Rush</h3>
@@ -1550,7 +1596,6 @@ data-category="arcade action"
 data-name="fruit slash">
 
 <span class="tag">NEW</span>
-
 <span class="card-icon">🍉</span>
 
 <h3>Fruit Slash</h3>
@@ -1570,7 +1615,6 @@ data-category="casual arcade"
 data-name="coin clicker">
 
 <span class="tag">NEW</span>
-
 <span class="card-icon">🪙</span>
 
 <h3>Coin Clicker</h3>
@@ -1582,7 +1626,6 @@ Tap the coin, buy upgrades and build your coin empire.
 <span class="play">▶ PLAY NOW</span>
 
 </a>
-
 
 </div>
 
@@ -1602,9 +1645,62 @@ Try another search or choose a different category.
 </section>
 
 
-<!-- =========================
-     ABOUT
-========================= -->
+<!-- WHY GAMERUSH -->
+
+<section class="why">
+
+<h2 class="why-title">
+Why Play GameRush?
+</h2>
+
+<div class="why-grid">
+
+<div class="why-card">
+
+<div class="why-icon">⚡</div>
+
+<h3>Play Instantly</h3>
+
+<p>
+Choose a game and start playing directly in your browser.
+No game launcher or installation is required.
+</p>
+
+</div>
+
+
+<div class="why-card">
+
+<div class="why-icon">📱</div>
+
+<h3>Made for Mobile</h3>
+
+<p>
+GameRush is designed to work across phones, tablets and desktop browsers.
+</p>
+
+</div>
+
+
+<div class="why-card">
+
+<div class="why-icon">🏆</div>
+
+<h3>Beat Your Best</h3>
+
+<p>
+Many games are built around scores, speed, survival and replayability.
+Keep playing and try to improve your personal best.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
 
 <section class="about" id="about">
 
@@ -1613,31 +1709,33 @@ Try another search or choose a different category.
 <h2>🎮 Welcome to GameRush</h2>
 
 <p>
-GameRush is a free browser gaming collection built for
-quick and fun gaming sessions. Play action, arcade, puzzle,
-racing and casual games directly in your browser without
-downloads or complicated sign-ups. Choose a game, play
-instantly and try to beat your best score.
+GameRush is a free browser gaming collection featuring
+action, arcade, puzzle, racing and casual games.
+The games are designed for quick sessions on mobile,
+tablet and desktop devices. Choose a game, play instantly,
+and challenge yourself to beat your best score.
 </p>
 
 </div>
 
 </section>
 
+</main>
 
-<!-- =========================
-     FOOTER
-========================= -->
+
+<!-- FOOTER -->
 
 <footer>
 
 <div class="footer-links">
 
-<a href="#games">Games</a>
+<a href="#games">All Games</a>
 
-<a href="#about">About</a>
+<a href="#about">About GameRush</a>
 
 <a href="fruit-slash.html">Featured Game</a>
+
+<a href="coin-clicker.html">Coin Clicker</a>
 
 </div>
 
@@ -1742,12 +1840,13 @@ search.addEventListener(
 );
 
 
-/* Preserve search when using ?search= */
+/* Search from ?search= */
+
 const params =
-  new URLSearchParams(window.location.search);
+new URLSearchParams(window.location.search);
 
 const initialSearch =
-  params.get("search");
+params.get("search");
 
 if(initialSearch){
 
@@ -1758,14 +1857,18 @@ if(initialSearch){
 }
 
 
-/* Keyboard shortcut */
+/* "/" focuses search */
+
 document.addEventListener(
   "keydown",
   event => {
 
     if(
       event.key === "/" &&
-      document.activeElement !== search
+      document.activeElement !== search &&
+      !["INPUT","TEXTAREA"].includes(
+        document.activeElement.tagName
+      )
     ){
 
       event.preventDefault();
