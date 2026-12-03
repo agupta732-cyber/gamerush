@@ -2,118 +2,192 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
 
 <title>Knife Dodge - Free Arcade Game | GameRush</title>
 
-<meta name="description" content="Play Knife Dodge on GameRush. Dodge falling obstacles, collect coins, build combos and survive as long as possible in this fast arcade browser game.">
+<meta name="description" content="Play Knife Dodge free on GameRush. Dodge falling knives, collect coins, grab power-ups, build combos and survive the storm.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/knife-dodge.html">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  min-height:100%;
 }
 
 body{
   font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
   background:
-    radial-gradient(circle at top,#252052 0%,#090b20 45%,#03040c 100%);
+    radial-gradient(circle at 50% -10%,#3b236d 0%,#11152f 38%,#040611 85%);
   color:#fff;
   display:flex;
   justify-content:center;
-  align-items:center;
-  padding:12px;
+  padding:10px;
 }
 
 .game-wrap{
   width:100%;
-  max-width:850px;
+  max-width:900px;
   text-align:center;
 }
 
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
 .logo{
-  font-size:26px;
+  font-size:25px;
   font-weight:900;
-  margin-bottom:5px;
 }
 
 .logo span{
   color:#00eaff;
 }
 
+.nav{
+  display:flex;
+  gap:6px;
+}
+
+.nav a{
+  text-decoration:none;
+  color:#dce7ff;
+  background:rgba(19,29,65,.9);
+  border:1px solid rgba(0,234,255,.15);
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:800;
+}
+
 .subtitle{
-  color:#929fc8;
+  color:#9ca9d1;
   font-size:13px;
-  margin-bottom:12px;
-}
-
-.panel{
-  background:rgba(10,15,43,.9);
-  border:1px solid rgba(0,234,255,.2);
-  border-radius:22px;
-  padding:14px;
-  box-shadow:0 0 45px rgba(0,0,0,.35);
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
   margin-bottom:10px;
 }
 
+.panel{
+  position:relative;
+  background:
+    linear-gradient(145deg,rgba(16,24,62,.97),rgba(5,9,28,.97));
+  border:1px solid rgba(0,234,255,.22);
+  border-radius:24px;
+  padding:13px;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.45),
+    0 0 45px rgba(0,234,255,.05);
+  overflow:hidden;
+}
+
+.panel:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      transparent,
+      rgba(0,234,255,.035),
+      transparent);
+}
+
+.stats{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:7px;
+  margin-bottom:9px;
+}
+
 .stat{
-  background:#121a3d;
-  border-radius:11px;
+  min-height:58px;
+  background:
+    linear-gradient(145deg,#182452,#0d1433);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:13px;
   padding:8px 3px;
 }
 
 .stat small{
   display:block;
-  color:#7e8bb7;
-  font-size:9px;
-  text-transform:uppercase;
-  margin-bottom:3px;
+  color:#8493c3;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.6px;
+  margin-bottom:4px;
 }
 
 .stat strong{
   font-size:16px;
 }
 
+.stat.highlight strong{
+  color:#ffd43b;
+}
+
 #canvas{
+  position:relative;
   display:block;
   width:100%;
-  max-width:760px;
+  max-width:800px;
   height:auto;
   margin:auto;
   background:#050817;
-  border-radius:16px;
-  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,.5),
+    0 12px 35px rgba(0,0,0,.25);
   touch-action:none;
 }
 
 .controls{
+  position:relative;
+  z-index:3;
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
   gap:8px;
-  margin-top:12px;
+  margin-top:11px;
 }
 
 button{
-  border:0;
+  min-height:44px;
+  border:1px solid rgba(255,255,255,.08);
   color:#fff;
   background:#172044;
-  border-radius:11px;
+  border-radius:12px;
   padding:10px 16px;
-  font-weight:800;
+  font-weight:900;
   cursor:pointer;
+  transition:.15s;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
 }
 
 button:hover{
   transform:translateY(-2px);
+  filter:brightness(1.12);
+}
+
+button:active{
+  transform:scale(.96);
 }
 
 #startBtn{
@@ -124,16 +198,65 @@ button:hover{
   background:linear-gradient(135deg,#ff3c9e,#ff1744);
 }
 
-.help{
+#dashBtn{
+  background:linear-gradient(135deg,#8b5cf6,#5b21b6);
+}
+
+#soundBtn{
+  background:linear-gradient(135deg,#24345f,#162044);
+}
+
+.touch-controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
   margin-top:10px;
-  color:#7f8bb2;
+}
+
+.touch-btn{
+  width:72px;
+  min-height:52px;
+  font-size:20px;
+  border-radius:15px;
+}
+
+#leftBtn,#rightBtn{
+  background:linear-gradient(145deg,#1a2c5d,#101a3b);
+}
+
+#dashTouch{
+  width:120px;
+  background:linear-gradient(135deg,#8b5cf6,#5b21b6);
+}
+
+.help{
+  margin-top:9px;
+  color:#7f8db7;
   font-size:11px;
+}
+
+.powerbar{
+  margin:9px auto 0;
+  width:min(520px,95%);
+  height:8px;
+  background:#0a1028;
+  border-radius:99px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.power-fill{
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#00eaff,#8b5cf6,#ff3c9e);
+  transform-origin:left;
 }
 
 .overlay{
   position:fixed;
   inset:0;
-  background:rgba(2,3,13,.8);
+  background:rgba(2,3,13,.82);
+  backdrop-filter:blur(8px);
   display:none;
   justify-content:center;
   align-items:center;
@@ -142,64 +265,141 @@ button:hover{
 }
 
 .overlay-box{
-  width:min(400px,100%);
-  background:#11183b;
+  width:min(420px,100%);
+  background:
+    linear-gradient(145deg,#18234d,#0b102c);
   border:1px solid rgba(0,234,255,.25);
-  border-radius:22px;
-  padding:28px 20px;
+  border-radius:25px;
+  padding:30px 20px;
+  box-shadow:0 25px 80px rgba(0,0,0,.55);
 }
 
 .overlay-box h2{
   font-size:30px;
-  margin-bottom:8px;
+  margin-bottom:7px;
 }
 
 .final-score{
-  font-size:50px;
+  font-size:56px;
   font-weight:900;
   color:#00eaff;
   margin:8px 0;
+  text-shadow:0 0 25px rgba(0,234,255,.4);
 }
 
 .final-text{
   color:#9aa6cb;
+  line-height:1.5;
   margin-bottom:18px;
 }
 
-@media(max-width:600px){
+.overlay-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin:15px 0;
+}
+
+.overlay-stat{
+  background:#111a3b;
+  border-radius:12px;
+  padding:10px 4px;
+}
+
+.overlay-stat small{
+  display:block;
+  color:#7d8bb7;
+  font-size:9px;
+  margin-bottom:3px;
+}
+
+.overlay-stat strong{
+  font-size:17px;
+}
+
+.pause-icon{
+  font-size:50px;
+  margin-bottom:5px;
+}
+
+#pauseOverlay{
+  display:none;
+}
+
+@media(max-width:650px){
 
   body{
-    padding:7px;
+    padding:6px;
   }
 
-  .panel{
-    padding:9px;
-    border-radius:17px;
+  .topbar{
+    align-items:flex-start;
   }
 
   .logo{
-    font-size:23px;
+    font-size:21px;
+  }
+
+  .nav a{
+    padding:7px 9px;
+    font-size:10px;
+  }
+
+  .subtitle{
+    font-size:11px;
+  }
+
+  .panel{
+    padding:8px;
+    border-radius:18px;
   }
 
   .stats{
-    gap:4px;
+    grid-template-columns:repeat(3,1fr);
+    gap:5px;
   }
 
   .stat{
+    min-height:53px;
     padding:7px 2px;
   }
 
   .stat strong{
-    font-size:13px;
+    font-size:14px;
   }
 
   .stat small{
-    font-size:8px;
+    font-size:7px;
   }
 
   button{
     padding:9px 12px;
     font-size:11px;
+  }
+
+  #canvas{
+    border-radius:14px;
+  }
+
+  .help{
+    font-size:10px;
+    line-height:1.5;
+  }
+
+}
+
+@media(max-width:380px){
+
+  .nav a{
+    padding:6px 7px;
+  }
+
+  .touch-btn{
+    width:64px;
+  }
+
+  #dashTouch{
+    width:105px;
   }
 
 }
@@ -210,10 +410,21 @@ button:hover{
 
 <div class="game-wrap">
 
-  <div class="logo">🎮 <span>GameRush</span></div>
+  <div class="topbar">
+
+    <div class="logo">
+      🎮 <span>GameRush</span>
+    </div>
+
+    <div class="nav">
+      <a href="index.html">🏠 Home</a>
+      <a href="index.html#games">🎮 Games</a>
+    </div>
+
+  </div>
 
   <div class="subtitle">
-    Knife Dodge — Survive the falling storm
+    🔪 Knife Dodge — Survive the Falling Storm
   </div>
 
   <div class="panel">
@@ -230,7 +441,7 @@ button:hover{
         <strong id="combo">0</strong>
       </div>
 
-      <div class="stat">
+      <div class="stat highlight">
         <small>Coins</small>
         <strong id="coins">0</strong>
       </div>
@@ -241,32 +452,47 @@ button:hover{
       </div>
 
       <div class="stat">
+        <small>Lives</small>
+        <strong id="lives">3</strong>
+      </div>
+
+      <div class="stat">
         <small>Best</small>
         <strong id="best">0</strong>
       </div>
 
     </div>
 
-    <canvas id="canvas" width="760" height="600"></canvas>
+    <canvas id="canvas" width="800" height="600"></canvas>
+
+    <div class="powerbar">
+      <div class="power-fill" id="powerFill"></div>
+    </div>
 
     <div class="controls">
 
-      <button id="startBtn">
-        ▶ Start
-      </button>
+      <button id="startBtn">▶ Start</button>
 
-      <button id="restartBtn">
-        ↻ Restart
-      </button>
+      <button id="restartBtn">↻ Restart</button>
 
-      <button id="soundBtn">
-        🔊 Sound ON
-      </button>
+      <button id="dashBtn">⚡ Dash</button>
+
+      <button id="soundBtn">🔊 Sound ON</button>
+
+    </div>
+
+    <div class="touch-controls">
+
+      <button class="touch-btn" id="leftBtn">◀</button>
+
+      <button class="touch-btn" id="dashTouch">⚡ DASH</button>
+
+      <button class="touch-btn" id="rightBtn">▶</button>
 
     </div>
 
     <div class="help">
-      Move with mouse / touch / arrow keys • Dodge red knives • Collect gold coins
+      Move with mouse, touch or arrows • Collect 🪙 • Grab ⚡ shield • Use DASH to escape danger
     </div>
 
   </div>
@@ -280,17 +506,51 @@ button:hover{
 
     <h2>💥 Game Over</h2>
 
-    <div class="final-score" id="finalScore">
-      0
+    <div class="final-score" id="finalScore">0</div>
+
+    <div class="overlay-stats">
+
+      <div class="overlay-stat">
+        <small>COINS</small>
+        <strong id="finalCoins">0</strong>
+      </div>
+
+      <div class="overlay-stat">
+        <small>LEVEL</small>
+        <strong id="finalLevel">1</strong>
+      </div>
+
+      <div class="overlay-stat">
+        <small>BEST</small>
+        <strong id="finalBest">0</strong>
+      </div>
+
     </div>
 
     <div class="final-text" id="finalText">
-      How long can you survive?
+      Keep moving!
     </div>
 
-    <button id="playAgain">
-      ▶ Play Again
-    </button>
+    <button id="playAgain">▶ Play Again</button>
+
+  </div>
+
+</div>
+
+
+<div class="overlay" id="pauseOverlay">
+
+  <div class="overlay-box">
+
+    <div class="pause-icon">⏸️</div>
+
+    <h2>Game Paused</h2>
+
+    <div class="final-text">
+      Ready to dodge the next wave?
+    </div>
+
+    <button id="resumeBtn">▶ Resume</button>
 
   </div>
 
@@ -299,133 +559,137 @@ button:hover{
 
 <script>
 
-const canvas =
-  document.getElementById("canvas");
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
 
-const ctx =
-  canvas.getContext("2d");
+const scoreEl=document.getElementById("score");
+const comboEl=document.getElementById("combo");
+const coinsEl=document.getElementById("coins");
+const levelEl=document.getElementById("level");
+const livesEl=document.getElementById("lives");
+const bestEl=document.getElementById("best");
 
-const scoreEl =
-  document.getElementById("score");
+const startBtn=document.getElementById("startBtn");
+const restartBtn=document.getElementById("restartBtn");
+const dashBtn=document.getElementById("dashBtn");
+const soundBtn=document.getElementById("soundBtn");
 
-const comboEl =
-  document.getElementById("combo");
+const leftBtn=document.getElementById("leftBtn");
+const rightBtn=document.getElementById("rightBtn");
+const dashTouch=document.getElementById("dashTouch");
 
-const coinsEl =
-  document.getElementById("coins");
+const powerFill=document.getElementById("powerFill");
 
-const levelEl =
-  document.getElementById("level");
+const gameOverBox=document.getElementById("gameOver");
+const pauseOverlay=document.getElementById("pauseOverlay");
 
-const bestEl =
-  document.getElementById("best");
+const finalScore=document.getElementById("finalScore");
+const finalCoins=document.getElementById("finalCoins");
+const finalLevel=document.getElementById("finalLevel");
+const finalBest=document.getElementById("finalBest");
+const finalText=document.getElementById("finalText");
 
-const startBtn =
-  document.getElementById("startBtn");
+const playAgain=document.getElementById("playAgain");
+const resumeBtn=document.getElementById("resumeBtn");
 
-const restartBtn =
-  document.getElementById("restartBtn");
+const W=canvas.width;
+const H=canvas.height;
 
-const soundBtn =
-  document.getElementById("soundBtn");
+let running=false;
+let ended=false;
+let paused=false;
 
-const gameOverBox =
-  document.getElementById("gameOver");
+let score=0;
+let combo=0;
+let coins=0;
+let level=1;
+let lives=3;
+let best=Number(localStorage.getItem("knifeDodgeBest")||0);
 
-const finalScore =
-  document.getElementById("finalScore");
+let streak=0;
+let shield=false;
+let dashReady=true;
+let dashTimer=0;
 
-const finalText =
-  document.getElementById("finalText");
+let knives=[];
+let coinObjects=[];
+let powerups=[];
+let particles=[];
+let texts=[];
+let stars=[];
 
-const playAgain =
-  document.getElementById("playAgain");
+let lastTime=0;
+let knifeTimer=0;
+let coinTimer=0;
+let powerTimer=0;
+
+let spawnRate=700;
+let knifeSpeed=3;
+
+let soundOn=true;
+let audioCtx=null;
+let animationId=0;
+let shake=0;
+
+bestEl.textContent=best;
 
 
-const W = canvas.width;
-const H = canvas.height;
+/* STARS */
 
-let running = false;
-let ended = false;
+for(let i=0;i<90;i++){
 
-let score = 0;
-let combo = 0;
-let coins = 0;
-let level = 1;
+  stars.push({
+    x:Math.random()*W,
+    y:Math.random()*H,
+    r:Math.random()*1.8+.3,
+    speed:Math.random()*1.4+.3
+  });
 
-let best =
-  Number(
-    localStorage.getItem("knifeDodgeBest") || 0
-  );
+}
 
-bestEl.textContent = best;
 
-let player = {
+/* PLAYER */
+
+const player={
   x:W/2,
-  y:H-70,
-  width:42,
-  height:42,
-  targetX:W/2
+  y:H-65,
+  width:44,
+  height:44,
+  targetX:W/2,
+  invincible:0,
+  dashFlash:0
 };
-
-let knives = [];
-let coinObjects = [];
-let particles = [];
-
-let lastTime = 0;
-let knifeTimer = 0;
-let coinTimer = 0;
-
-let spawnRate = 700;
-let knifeSpeed = 3;
-
-let soundOn = true;
-let audioCtx = null;
-
-let animationId;
 
 
 /* AUDIO */
 
 function initAudio(){
 
-  if(!soundOn) return;
+  if(!soundOn)return;
 
   if(!audioCtx){
-
-    audioCtx =
-      new (window.AudioContext ||
-           window.webkitAudioContext)();
-
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
   }
 
-  if(audioCtx.state === "suspended"){
+  if(audioCtx.state==="suspended"){
     audioCtx.resume();
   }
 
 }
 
-function beep(
-  frequency,
-  duration=.08,
-  type="sine",
-  volume=.035
-){
+function beep(frequency,duration=.08,type="sine",volume=.035){
 
-  if(!soundOn) return;
+  if(!soundOn)return;
 
   initAudio();
 
-  const osc =
-    audioCtx.createOscillator();
+  if(!audioCtx)return;
 
-  const gain =
-    audioCtx.createGain();
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
 
-  osc.type = type;
-
-  osc.frequency.value =
-    frequency;
+  osc.type=type;
+  osc.frequency.value=frequency;
 
   gain.gain.setValueAtTime(
     volume,
@@ -434,17 +698,14 @@ function beep(
 
   gain.gain.exponentialRampToValueAtTime(
     .001,
-    audioCtx.currentTime + duration
+    audioCtx.currentTime+duration
   );
 
   osc.connect(gain);
   gain.connect(audioCtx.destination);
 
   osc.start();
-
-  osc.stop(
-    audioCtx.currentTime + duration
-  );
+  osc.stop(audioCtx.currentTime+duration);
 
 }
 
@@ -455,33 +716,47 @@ function resetGame(){
 
   cancelAnimationFrame(animationId);
 
-  score = 0;
-  combo = 0;
-  coins = 0;
-  level = 1;
+  score=0;
+  combo=0;
+  coins=0;
+  level=1;
+  lives=3;
+  streak=0;
 
-  knives = [];
-  coinObjects = [];
-  particles = [];
+  shield=false;
+  dashReady=true;
+  dashTimer=0;
 
-  knifeTimer = 0;
-  coinTimer = 0;
+  knives=[];
+  coinObjects=[];
+  powerups=[];
+  particles=[];
+  texts=[];
 
-  spawnRate = 700;
-  knifeSpeed = 3;
+  knifeTimer=0;
+  coinTimer=0;
+  powerTimer=0;
 
-  player.x = W/2;
-  player.targetX = W/2;
+  spawnRate=700;
+  knifeSpeed=3;
 
-  running = false;
-  ended = false;
+  player.x=W/2;
+  player.targetX=W/2;
+  player.invincible=0;
+  player.dashFlash=0;
 
-  gameOverBox.style.display = "none";
+  shake=0;
 
-  startBtn.textContent = "▶ Start";
+  running=false;
+  ended=false;
+  paused=false;
+
+  gameOverBox.style.display="none";
+  pauseOverlay.style.display="none";
+
+  startBtn.textContent="▶ Start";
 
   updateStats();
-
   draw();
 
 }
@@ -493,22 +768,21 @@ function startGame(){
 
   initAudio();
 
-  if(running) return;
+  if(running)return;
 
   if(ended){
     resetGame();
   }
 
-  running = true;
-  ended = false;
+  running=true;
+  ended=false;
+  paused=false;
 
-  startBtn.textContent = "⏸ Pause";
+  startBtn.textContent="⏸ Pause";
 
-  lastTime =
-    performance.now();
+  lastTime=performance.now();
 
-  animationId =
-    requestAnimationFrame(loop);
+  animationId=requestAnimationFrame(loop);
 
   beep(550,.08,"square");
 
@@ -519,16 +793,36 @@ function startGame(){
 
 function pauseGame(){
 
-  if(!running) return;
+  if(!running)return;
 
-  running = false;
+  running=false;
+  paused=true;
 
   cancelAnimationFrame(animationId);
 
-  startBtn.textContent =
-    "▶ Resume";
+  startBtn.textContent="▶ Resume";
 
-  draw();
+  pauseOverlay.style.display="flex";
+
+}
+
+
+/* RESUME */
+
+function resumeGame(){
+
+  if(!paused)return;
+
+  paused=false;
+  running=true;
+
+  pauseOverlay.style.display="none";
+
+  startBtn.textContent="⏸ Pause";
+
+  lastTime=performance.now();
+
+  animationId=requestAnimationFrame(loop);
 
 }
 
@@ -537,22 +831,19 @@ function pauseGame(){
 
 function loop(time){
 
-  if(!running) return;
+  if(!running)return;
 
-  const delta =
-    Math.min(
-      (time-lastTime)/16.67,
-      2
-    );
+  const delta=Math.min(
+    (time-lastTime)/16.67,
+    2
+  );
 
-  lastTime = time;
+  lastTime=time;
 
   update(delta);
-
   draw();
 
-  animationId =
-    requestAnimationFrame(loop);
+  animationId=requestAnimationFrame(loop);
 
 }
 
@@ -565,53 +856,80 @@ function update(delta){
 
   player.x +=
     (player.targetX-player.x)
-    * .18
-    * delta;
+    *.19
+    *delta;
 
-  player.x =
-    Math.max(
-      28,
-      Math.min(
-        W-28,
-        player.x
-      )
-    );
+  player.x=Math.max(
+    28,
+    Math.min(W-28,player.x)
+  );
+
+
+  if(player.invincible>0){
+    player.invincible-=delta;
+  }
+
+  if(player.dashFlash>0){
+    player.dashFlash-=delta;
+  }
 
 
   /* DIFFICULTY */
 
-  level =
-    Math.floor(score/250)+1;
+  level=Math.floor(score/300)+1;
 
-  knifeSpeed =
-    Math.min(
-      10,
-      3 + level*.45
-    );
+  knifeSpeed=Math.min(
+    12,
+    3+level*.48
+  );
 
-  spawnRate =
-    Math.max(
-      240,
-      700 - level*38
-    );
+  spawnRate=Math.max(
+    210,
+    690-level*36
+  );
+
+
+  /* DASH */
+
+  if(!dashReady){
+
+    dashTimer-=delta;
+
+    if(dashTimer<=0){
+
+      dashTimer=0;
+      dashReady=true;
+
+      addText(
+        player.x,
+        player.y-45,
+        "DASH READY!",
+        "#8b5cf6"
+      );
+
+      beep(700,.12,"triangle");
+
+    }
+
+  }
 
 
   /* KNIVES */
 
-  knifeTimer +=
-    delta * 16.67;
+  knifeTimer+=delta*16.67;
 
-  if(knifeTimer >= spawnRate){
+  if(knifeTimer>=spawnRate){
 
-    knifeTimer = 0;
+    knifeTimer=0;
 
     spawnKnife();
 
-    if(level >= 4 &&
-       Math.random() < .2){
-
+    if(level>=4&&Math.random()<.25){
       spawnKnife();
+    }
 
+    if(level>=8&&Math.random()<.12){
+      spawnKnife();
     }
 
   }
@@ -619,24 +937,19 @@ function update(delta){
 
   knives.forEach(k=>{
 
-    k.y +=
-      k.speed * delta;
-
-    k.rotation +=
-      k.spin * delta;
+    k.y+=k.speed*delta;
+    k.rotation+=k.spin*delta;
 
   });
 
 
   /* COINS */
 
-  coinTimer +=
-    delta * 16.67;
+  coinTimer+=delta*16.67;
 
-  if(coinTimer >= 1300){
+  if(coinTimer>=1150){
 
-    coinTimer = 0;
-
+    coinTimer=0;
     spawnCoin();
 
   }
@@ -644,11 +957,31 @@ function update(delta){
 
   coinObjects.forEach(c=>{
 
-    c.y +=
-      c.speed * delta;
+    c.y+=c.speed*delta;
+    c.rotation+=.05*delta;
 
-    c.rotation +=
-      .04 * delta;
+  });
+
+
+  /* POWERUP */
+
+  powerTimer+=delta*16.67;
+
+  if(powerTimer>=6500){
+
+    powerTimer=0;
+
+    if(Math.random()<.72){
+      spawnPowerup();
+    }
+
+  }
+
+
+  powerups.forEach(p=>{
+
+    p.y+=p.speed*delta;
+    p.rotation+=.04*delta;
 
   });
 
@@ -656,19 +989,27 @@ function update(delta){
   checkCollisions();
 
 
-  knives =
-    knives.filter(
-      k=>k.y < H+80
-    );
+  knives=knives.filter(
+    k=>k.y<H+80
+  );
 
+  coinObjects=coinObjects.filter(
+    c=>c.y<H+50&&!c.collected
+  );
 
-  coinObjects =
-    coinObjects.filter(
-      c=>c.y < H+50 && !c.collected
-    );
+  powerups=powerups.filter(
+    p=>p.y<H+50&&!p.collected
+  );
 
 
   updateParticles(delta);
+  updateTexts(delta);
+
+  if(shake>0){
+    shake-=delta;
+  }
+
+  updateStats();
 
 }
 
@@ -677,29 +1018,26 @@ function update(delta){
 
 function spawnKnife(){
 
-  const width =
-    18 + Math.random()*8;
+  const width=18+Math.random()*9;
 
   knives.push({
 
-    x:
-      25 + Math.random()*(W-50),
+    x:25+Math.random()*(W-50),
 
-    y:-50,
+    y:-55,
 
-    width:width,
+    width,
 
-    height:65,
+    height:68,
 
     speed:
-      knifeSpeed *
-      (.8 + Math.random()*.55),
+      knifeSpeed*(.82+Math.random()*.5),
 
     rotation:
       Math.random()*Math.PI,
 
     spin:
-      (Math.random()-.5)*.08
+      (Math.random()-.5)*.1
 
   });
 
@@ -712,15 +1050,36 @@ function spawnCoin(){
 
   coinObjects.push({
 
-    x:
-      30 + Math.random()*(W-60),
+    x:35+Math.random()*(W-70),
 
     y:-25,
 
-    radius:12,
+    radius:13,
 
-    speed:
-      2 + Math.random()*1.5,
+    speed:2.1+Math.random()*1.7,
+
+    rotation:0,
+
+    collected:false
+
+  });
+
+}
+
+
+/* POWERUP */
+
+function spawnPowerup(){
+
+  powerups.push({
+
+    x:40+Math.random()*(W-80),
+
+    y:-30,
+
+    radius:16,
+
+    speed:2.2+Math.random(),
 
     rotation:0,
 
@@ -735,28 +1094,71 @@ function spawnCoin(){
 
 function checkCollisions(){
 
-  const px =
-    player.x;
+  const px=player.x;
+  const py=player.y;
 
-  const py =
-    player.y;
+
+  /* KNIVES */
 
   for(const k of knives){
 
-    const dx =
-      Math.abs(
-        px-k.x
-      );
+    const dx=Math.abs(px-k.x);
+    const dy=Math.abs(
+      py-(k.y+18)
+    );
 
-    const dy =
-      Math.abs(
-        py-(k.y+25)
-      );
+    if(dx<30&&dy<35){
 
-    if(
-      dx < 30 &&
-      dy < 34
-    ){
+      if(player.invincible>0){
+        continue;
+      }
+
+      if(shield){
+
+        shield=false;
+        player.invincible=35;
+
+        createParticles(
+          px,
+          py,
+          "#00eaff",
+          30
+        );
+
+        addText(
+          px,
+          py-50,
+          "SHIELD BLOCK!",
+          "#00eaff"
+        );
+
+        beep(
+          500,
+          .18,
+          "square",
+          .05
+        );
+
+        shake=8;
+
+        k.y=H+100;
+
+        continue;
+
+      }
+
+
+      if(player.invincible>0){
+        continue;
+      }
+
+
+      lives--;
+
+      combo=0;
+      streak=0;
+
+      player.invincible=65;
 
       createParticles(
         px,
@@ -765,63 +1167,150 @@ function checkCollisions(){
         35
       );
 
+      shake=12;
+
       beep(
         120,
         .25,
         "sawtooth",
-        .06
+        .07
       );
 
-      endGame();
+      addText(
+        px,
+        py-50,
+        lives>0?"HIT!":"GAME OVER",
+        "#ff3c5c"
+      );
 
-      return;
+      k.y=H+100;
+
+
+      if(lives<=0){
+
+        endGame();
+        return;
+
+      }
 
     }
 
   }
 
 
+  /* COINS */
+
   for(const c of coinObjects){
 
-    if(c.collected) continue;
+    if(c.collected)continue;
 
-    const dx =
-      px-c.x;
+    const dx=px-c.x;
+    const dy=py-c.y;
 
-    const dy =
-      py-c.y;
+    const distance=Math.sqrt(
+      dx*dx+dy*dy
+    );
 
-    const distance =
-      Math.sqrt(
-        dx*dx+dy*dy
-      );
+    if(distance<38){
 
-    if(distance < 35){
-
-      c.collected = true;
+      c.collected=true;
 
       coins++;
-
       combo++;
+      streak++;
 
-      score +=
-        25 + combo*3;
+      const multiplier=
+        Math.min(5,1+Math.floor(combo/5));
+
+      score+=
+        25+combo*4;
 
       createParticles(
         c.x,
         c.y,
         "#ffd43b",
-        15
+        18
+      );
+
+      addText(
+        c.x,
+        c.y-20,
+        "+"+(25+combo*4),
+        "#ffd43b"
+      );
+
+      if(combo%5===0){
+
+        addText(
+          px,
+          py-65,
+          multiplier+"X COMBO!",
+          "#ff3c9e"
+        );
+
+        beep(
+          1100,
+          .12,
+          "triangle"
+        );
+
+      }else{
+
+        beep(
+          850+combo*25,
+          .07,
+          "triangle",
+          .045
+        );
+
+      }
+
+    }
+
+  }
+
+
+  /* POWERUP */
+
+  for(const p of powerups){
+
+    if(p.collected)continue;
+
+    const dx=px-p.x;
+    const dy=py-p.y;
+
+    const distance=Math.sqrt(
+      dx*dx+dy*dy
+    );
+
+    if(distance<42){
+
+      p.collected=true;
+
+      shield=true;
+
+      score+=100;
+
+      createParticles(
+        p.x,
+        p.y,
+        "#00eaff",
+        28
+      );
+
+      addText(
+        p.x,
+        p.y-25,
+        "🛡 SHIELD!",
+        "#00eaff"
       );
 
       beep(
-        900+combo*30,
-        .08,
-        "triangle",
-        .045
+        1000,
+        .2,
+        "sine",
+        .05
       );
-
-      updateStats();
 
     }
 
@@ -830,25 +1319,73 @@ function checkCollisions(){
 }
 
 
+/* DASH */
+
+function dash(){
+
+  if(!running||!dashReady)return;
+
+  initAudio();
+
+  dashReady=false;
+  dashTimer=220;
+
+  player.invincible=32;
+  player.dashFlash=22;
+
+  createParticles(
+    player.x,
+    player.y,
+    "#8b5cf6",
+    32
+  );
+
+  addText(
+    player.x,
+    player.y-45,
+    "⚡ DASH!",
+    "#a78bfa"
+  );
+
+  beep(
+    700,
+    .12,
+    "square",
+    .05
+  );
+
+}
+
+
 /* DRAW */
 
 function draw(){
 
+  ctx.save();
+
+  if(shake>0){
+
+    ctx.translate(
+      (Math.random()-.5)*shake,
+      (Math.random()-.5)*shake
+    );
+
+  }
+
   drawBackground();
-
   drawCoinObjects();
-
+  drawPowerups();
   drawKnives();
-
   drawPlayer();
-
   drawParticles();
+  drawTexts();
+
+  ctx.restore();
 
 
-  if(!running && !ended){
+  if(!running&&!ended&&!paused){
 
-    ctx.fillStyle =
-      "rgba(0,0,0,.3)";
+    ctx.fillStyle="rgba(2,4,15,.48)";
 
     ctx.fillRect(
       0,
@@ -857,31 +1394,36 @@ function draw(){
       H
     );
 
-    ctx.textAlign =
-      "center";
+    ctx.textAlign="center";
 
-    ctx.fillStyle =
-      "#fff";
+    ctx.fillStyle="#fff";
 
-    ctx.font =
-      "bold 30px Arial";
+    ctx.font="900 34px Arial";
 
     ctx.fillText(
       "KNIFE DODGE",
       W/2,
-      H/2-20
+      H/2-30
     );
 
-    ctx.font =
-      "16px Arial";
+    ctx.font="bold 16px Arial";
 
-    ctx.fillStyle =
-      "#9aa7cc";
+    ctx.fillStyle="#9aa7cc";
 
     ctx.fillText(
-      "Press Start to survive",
+      "Dodge • Collect • Dash • Survive",
       W/2,
-      H/2+15
+      H/2+5
+    );
+
+    ctx.fillStyle="#00eaff";
+
+    ctx.font="bold 14px Arial";
+
+    ctx.fillText(
+      "Press START to play",
+      W/2,
+      H/2+38
     );
 
   }
@@ -893,26 +1435,15 @@ function draw(){
 
 function drawBackground(){
 
-  const gradient =
-    ctx.createLinearGradient(
-      0,
-      0,
-      0,
-      H
-    );
-
-  gradient.addColorStop(
-    0,
-    "#111632"
+  const gradient=ctx.createLinearGradient(
+    0,0,0,H
   );
 
-  gradient.addColorStop(
-    1,
-    "#03050f"
-  );
+  gradient.addColorStop(0,"#121936");
+  gradient.addColorStop(.55,"#080d22");
+  gradient.addColorStop(1,"#02040c");
 
-  ctx.fillStyle =
-    gradient;
+  ctx.fillStyle=gradient;
 
   ctx.fillRect(
     0,
@@ -922,21 +1453,48 @@ function drawBackground(){
   );
 
 
-  /* grid */
+  stars.forEach(s=>{
 
-  ctx.strokeStyle =
-    "rgba(255,255,255,.035)";
+    s.y+=s.speed;
 
-  ctx.lineWidth = 1;
+    if(s.y>H){
+      s.y=-5;
+      s.x=Math.random()*W;
+    }
+
+    ctx.globalAlpha=.3+s.r*.2;
+
+    ctx.fillStyle="#fff";
+
+    ctx.beginPath();
+
+    ctx.arc(
+      s.x,
+      s.y,
+      s.r,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+
+  });
+
+  ctx.globalAlpha=1;
+
+
+  /* GRID */
+
+  ctx.strokeStyle=
+    "rgba(0,234,255,.035)";
+
+  ctx.lineWidth=1;
 
   for(let x=0;x<W;x+=40){
 
     ctx.beginPath();
-
     ctx.moveTo(x,0);
-
     ctx.lineTo(x,H);
-
     ctx.stroke();
 
   }
@@ -944,31 +1502,25 @@ function drawBackground(){
   for(let y=0;y<H;y+=40){
 
     ctx.beginPath();
-
     ctx.moveTo(0,y);
-
     ctx.lineTo(W,y);
-
     ctx.stroke();
 
   }
 
 
-  /* danger glow */
+  /* BOTTOM GLOW */
 
-  const danger =
-    ctx.createRadialGradient(
-      W/2,
-      H,
-      20,
-      W/2,
-      H,
-      300
-    );
+  const danger=ctx.createRadialGradient(
+    W/2,H,
+    20,
+    W/2,H,
+    330
+  );
 
   danger.addColorStop(
     0,
-    "rgba(255,30,80,.12)"
+    "rgba(255,30,80,.15)"
   );
 
   danger.addColorStop(
@@ -976,8 +1528,7 @@ function drawBackground(){
     "rgba(255,30,80,0)"
   );
 
-  ctx.fillStyle =
-    danger;
+  ctx.fillStyle=danger;
 
   ctx.fillRect(
     0,
@@ -1000,44 +1551,80 @@ function drawPlayer(){
     player.y
   );
 
-  ctx.shadowColor =
-    "#00eaff";
 
-  ctx.shadowBlur = 20;
+  if(player.invincible>0){
 
-  ctx.fillStyle =
-    "#00eaff";
+    ctx.globalAlpha=
+      Math.sin(player.invincible*.5)>.1
+      ?.75
+      :.25;
+
+  }
+
+
+  if(shield){
+
+    ctx.strokeStyle="#00eaff";
+    ctx.lineWidth=3;
+    ctx.shadowColor="#00eaff";
+    ctx.shadowBlur=25;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      0,
+      0,
+      34,
+      0,
+      Math.PI*2
+    );
+
+    ctx.stroke();
+
+  }
+
+
+  if(player.dashFlash>0){
+
+    ctx.fillStyle=
+      "rgba(139,92,246,.35)";
+
+    ctx.shadowColor="#8b5cf6";
+    ctx.shadowBlur=35;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      0,
+      0,
+      38,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+
+  }
+
+
+  ctx.shadowColor="#00eaff";
+  ctx.shadowBlur=22;
+
+  ctx.fillStyle="#00eaff";
 
   ctx.beginPath();
 
-  ctx.moveTo(
-    0,
-    -23
-  );
-
-  ctx.lineTo(
-    20,
-    17
-  );
-
-  ctx.lineTo(
-    0,
-    10
-  );
-
-  ctx.lineTo(
-    -20,
-    17
-  );
-
+  ctx.moveTo(0,-24);
+  ctx.lineTo(21,16);
+  ctx.lineTo(0,10);
+  ctx.lineTo(-21,16);
   ctx.closePath();
 
   ctx.fill();
 
-  ctx.shadowBlur = 0;
+  ctx.shadowBlur=0;
 
-  ctx.fillStyle =
-    "#fff";
+  ctx.fillStyle="#fff";
 
   ctx.beginPath();
 
@@ -1073,47 +1660,24 @@ function drawKnives(){
       k.rotation
     );
 
-    ctx.shadowColor =
-      "#ff1744";
+    ctx.shadowColor="#ff1744";
+    ctx.shadowBlur=18;
 
-    ctx.shadowBlur = 15;
 
-    /* blade */
-
-    ctx.fillStyle =
-      "#e8ecf7";
+    ctx.fillStyle="#eef2ff";
 
     ctx.beginPath();
 
-    ctx.moveTo(
-      0,
-      -32
-    );
-
-    ctx.lineTo(
-      7,
-      20
-    );
-
-    ctx.lineTo(
-      0,
-      28
-    );
-
-    ctx.lineTo(
-      -7,
-      20
-    );
-
+    ctx.moveTo(0,-34);
+    ctx.lineTo(8,20);
+    ctx.lineTo(0,29);
+    ctx.lineTo(-8,20);
     ctx.closePath();
 
     ctx.fill();
 
 
-    /* handle */
-
-    ctx.fillStyle =
-      "#ff1744";
+    ctx.fillStyle="#ff1744";
 
     ctx.fillRect(
       -7,
@@ -1123,15 +1687,15 @@ function drawKnives(){
     );
 
 
-    ctx.fillStyle =
-      "#151a2e";
+    ctx.fillStyle="#171a30";
 
     ctx.fillRect(
-      -9,
+      -10,
       42,
-      18,
+      20,
       5
     );
+
 
     ctx.restore();
 
@@ -1146,7 +1710,7 @@ function drawCoinObjects(){
 
   coinObjects.forEach(c=>{
 
-    if(c.collected) return;
+    if(c.collected)return;
 
     ctx.save();
 
@@ -1159,13 +1723,10 @@ function drawCoinObjects(){
       c.rotation
     );
 
-    ctx.shadowColor =
-      "#ffd43b";
+    ctx.shadowColor="#ffd43b";
+    ctx.shadowBlur=20;
 
-    ctx.shadowBlur = 18;
-
-    ctx.fillStyle =
-      "#ffd43b";
+    ctx.fillStyle="#ffd43b";
 
     ctx.beginPath();
 
@@ -1179,22 +1740,86 @@ function drawCoinObjects(){
 
     ctx.fill();
 
-    ctx.shadowBlur = 0;
+    ctx.shadowBlur=0;
 
-    ctx.fillStyle =
-      "#8b5d00";
+    ctx.strokeStyle="#fff0a3";
+    ctx.lineWidth=2;
 
-    ctx.font =
-      "bold 13px Arial";
+    ctx.stroke();
 
-    ctx.textAlign =
-      "center";
+    ctx.fillStyle="#8b5d00";
 
-    ctx.textBaseline =
-      "middle";
+    ctx.font="900 14px Arial";
+
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
 
     ctx.fillText(
       "$",
+      0,
+      1
+    );
+
+    ctx.restore();
+
+  });
+
+}
+
+
+/* POWERUPS */
+
+function drawPowerups(){
+
+  powerups.forEach(p=>{
+
+    if(p.collected)return;
+
+    ctx.save();
+
+    ctx.translate(
+      p.x,
+      p.y
+    );
+
+    ctx.rotate(
+      p.rotation
+    );
+
+    ctx.shadowColor="#00eaff";
+    ctx.shadowBlur=25;
+
+    ctx.strokeStyle="#00eaff";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      0,
+      0,
+      p.radius,
+      0,
+      Math.PI*2
+    );
+
+    ctx.stroke();
+
+    ctx.fillStyle=
+      "rgba(0,234,255,.22)";
+
+    ctx.fill();
+
+    ctx.shadowBlur=0;
+
+    ctx.fillStyle="#fff";
+
+    ctx.font="900 17px Arial";
+
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+
+    ctx.fillText(
+      "⚡",
       0,
       1
     );
@@ -1215,18 +1840,13 @@ function createParticles(
   amount
 ){
 
-  for(
-    let i=0;
-    i<amount;
-    i++
-  ){
+  for(let i=0;i<amount;i++){
 
-    const angle =
-      Math.random() *
-      Math.PI*2;
+    const angle=
+      Math.random()*Math.PI*2;
 
-    const speed =
-      1 + Math.random()*4;
+    const speed=
+      1+Math.random()*5;
 
     particles.push({
 
@@ -1257,24 +1877,18 @@ function updateParticles(delta){
 
   particles.forEach(p=>{
 
-    p.x +=
-      p.vx*delta;
+    p.x+=p.vx*delta;
+    p.y+=p.vy*delta;
 
-    p.y +=
-      p.vy*delta;
+    p.vy+=.08*delta;
 
-    p.vy +=
-      .08*delta;
-
-    p.life -=
-      .025*delta;
+    p.life-=.025*delta;
 
   });
 
-  particles =
-    particles.filter(
-      p=>p.life>0
-    );
+  particles=particles.filter(
+    p=>p.life>0
+  );
 
 }
 
@@ -1285,16 +1899,12 @@ function drawParticles(){
 
     ctx.save();
 
-    ctx.globalAlpha =
-      p.life;
+    ctx.globalAlpha=p.life;
 
-    ctx.fillStyle =
-      p.color;
+    ctx.fillStyle=p.color;
 
-    ctx.shadowColor =
-      p.color;
-
-    ctx.shadowBlur = 10;
+    ctx.shadowColor=p.color;
+    ctx.shadowBlur=10;
 
     ctx.fillRect(
       p.x,
@@ -1310,54 +1920,121 @@ function drawParticles(){
 }
 
 
+/* FLOATING TEXT */
+
+function addText(x,y,text,color){
+
+  texts.push({
+    x:x,
+    y:y,
+    text:text,
+    color:color,
+    life:1
+  });
+
+}
+
+
+function updateTexts(delta){
+
+  texts.forEach(t=>{
+
+    t.y-=.7*delta;
+    t.life-=.025*delta;
+
+  });
+
+  texts=texts.filter(
+    t=>t.life>0
+  );
+
+}
+
+
+function drawTexts(){
+
+  texts.forEach(t=>{
+
+    ctx.save();
+
+    ctx.globalAlpha=t.life;
+
+    ctx.textAlign="center";
+
+    ctx.font="900 15px Arial";
+
+    ctx.fillStyle=t.color;
+
+    ctx.shadowColor=t.color;
+    ctx.shadowBlur=10;
+
+    ctx.fillText(
+      t.text,
+      t.x,
+      t.y
+    );
+
+    ctx.restore();
+
+  });
+
+}
+
+
 /* GAME OVER */
 
 function endGame(){
 
-  running = false;
-  ended = true;
+  running=false;
+  ended=true;
 
   cancelAnimationFrame(
     animationId
   );
 
-  startBtn.textContent =
-    "▶ Start";
+  startBtn.textContent="▶ Start";
 
-  if(score > best){
+  if(score>best){
 
-    best = score;
+    best=score;
 
     localStorage.setItem(
       "knifeDodgeBest",
       best
     );
 
-    finalText.textContent =
-      "🔥 NEW HIGH SCORE! Incredible dodge skills!";
+    finalText.textContent=
+      "🏆 NEW HIGH SCORE! You're a Knife Dodge master!";
 
-  }else if(score >= 1000){
+  }else if(score>=2000){
 
-    finalText.textContent =
-      "⚡ Amazing! You survived the storm.";
+    finalText.textContent=
+      "🔥 Incredible run! The storm couldn't stop you.";
 
-  }else if(score >= 500){
+  }else if(score>=1000){
 
-    finalText.textContent =
-      "🔥 Great run! Can you go even higher?";
+    finalText.textContent=
+      "⚡ Amazing! You survived a serious storm.";
+
+  }else if(score>=500){
+
+    finalText.textContent=
+      "🔥 Great run! Try to beat your record.";
 
   }else{
 
-    finalText.textContent =
-      "Keep moving! Your next run can be much better.";
+    finalText.textContent=
+      "Keep moving and use DASH when the storm gets dangerous.";
 
   }
 
-  finalScore.textContent =
-    score;
 
-  gameOverBox.style.display =
-    "flex";
+  finalScore.textContent=score;
+  finalCoins.textContent=coins;
+  finalLevel.textContent=level;
+  finalBest.textContent=best;
+
+  gameOverBox.style.display="flex";
 
   updateStats();
 
@@ -1368,39 +2045,40 @@ function endGame(){
 
 function updateStats(){
 
-  scoreEl.textContent =
-    score;
+  scoreEl.textContent=score;
+  comboEl.textContent=combo;
+  coinsEl.textContent=coins;
+  levelEl.textContent=level;
+  livesEl.textContent=lives;
+  bestEl.textContent=best;
 
-  comboEl.textContent =
-    combo;
-
-  coinsEl.textContent =
-    coins;
-
-  levelEl.textContent =
-    level;
-
-  bestEl.textContent =
-    best;
+  powerFill.style.transform=
+    dashReady
+      ?"scaleX(1)"
+      :"scaleX("+
+        Math.max(0,1-dashTimer/220)+
+        ")";
 
 }
 
 
-/* MOUSE / TOUCH */
+/* MOVE PLAYER */
 
 function movePlayer(clientX){
 
-  const rect =
+  const rect=
     canvas.getBoundingClientRect();
 
-  const scaleX =
+  const scaleX=
     W/rect.width;
 
-  player.targetX =
-    (clientX-rect.left)
-    * scaleX;
+  player.targetX=
+    (clientX-rect.left)*scaleX;
 
 }
+
+
+/* POINTER */
 
 canvas.addEventListener(
   "pointermove",
@@ -1425,33 +2103,36 @@ document.addEventListener(
   e=>{
 
     if(
-      e.code==="ArrowLeft"
+      e.code==="ArrowLeft"||
+      e.code==="KeyA"
     ){
 
       e.preventDefault();
 
-      player.targetX -= 55;
+      player.targetX-=65;
 
     }
+
 
     if(
-      e.code==="ArrowRight"
+      e.code==="ArrowRight"||
+      e.code==="KeyD"
     ){
 
       e.preventDefault();
 
-      player.targetX += 55;
+      player.targetX+=65;
 
     }
 
-    player.targetX =
-      Math.max(
-        25,
-        Math.min(
-          W-25,
-          player.targetX
-        )
-      );
+
+    player.targetX=Math.max(
+      25,
+      Math.min(
+        W-25,
+        player.targetX
+      )
+    );
 
 
     if(e.code==="Space"){
@@ -1460,12 +2141,65 @@ document.addEventListener(
 
       if(running){
         pauseGame();
+      }else if(paused){
+        resumeGame();
       }else{
         startGame();
       }
 
     }
 
+
+    if(e.code==="ShiftLeft"||
+       e.code==="ShiftRight"||
+       e.code==="KeyE"){
+
+      e.preventDefault();
+
+      dash();
+
+    }
+
+  }
+);
+
+
+/* TOUCH BUTTONS */
+
+leftBtn.addEventListener(
+  "pointerdown",
+  ()=>{
+    player.targetX-=80;
+
+    player.targetX=Math.max(
+      25,
+      player.targetX
+    );
+
+    initAudio();
+  }
+);
+
+
+rightBtn.addEventListener(
+  "pointerdown",
+  ()=>{
+    player.targetX+=80;
+
+    player.targetX=Math.min(
+      W-25,
+      player.targetX
+    );
+
+    initAudio();
+  }
+);
+
+
+dashTouch.addEventListener(
+  "pointerdown",
+  ()=>{
+    dash();
   }
 );
 
@@ -1478,6 +2212,8 @@ startBtn.addEventListener(
 
     if(running){
       pauseGame();
+    }else if(paused){
+      resumeGame();
     }else{
       startGame();
     }
@@ -1493,9 +2229,24 @@ restartBtn.addEventListener(
     initAudio();
 
     resetGame();
-
     startGame();
 
+  }
+);
+
+
+dashBtn.addEventListener(
+  "click",
+  ()=>{
+    dash();
+  }
+);
+
+
+resumeBtn.addEventListener(
+  "click",
+  ()=>{
+    resumeGame();
   }
 );
 
@@ -1505,7 +2256,6 @@ playAgain.addEventListener(
   ()=>{
 
     resetGame();
-
     startGame();
 
   }
@@ -1516,16 +2266,16 @@ soundBtn.addEventListener(
   "click",
   ()=>{
 
-    soundOn =
-      !soundOn;
+    soundOn=!soundOn;
 
-    soundBtn.textContent =
+    soundBtn.textContent=
       soundOn
-        ? "🔊 Sound ON"
-        : "🔇 Sound OFF";
+        ?"🔊 Sound ON"
+        :"🔇 Sound OFF";
 
     if(soundOn){
       initAudio();
+      beep(650,.08,"sine");
     }
 
   }
