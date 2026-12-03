@@ -1,12 +1,268 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Coin Catcher 2 — GameRush</title><style>
-*{box-sizing:border-box}body{margin:0;background:#060912;color:#fff;font-family:Arial;overflow:hidden}.hud{position:fixed;top:10px;left:10px;right:10px;z-index:3;display:flex;justify-content:space-around;background:#0d1423cc;border:1px solid #2b3955;border-radius:13px;padding:10px}.hud span{font-size:11px;color:#8492aa}.hud b{display:block;color:#fff;font-size:17px}canvas{width:100vw;height:100vh;display:block;background:linear-gradient(#071426,#03050c)}.help{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:9px 13px;background:#101a2bcc;border-radius:10px;color:#8e9bb1;font-size:11px}</style></head><body><div class="hud"><span>SCORE<b id="s">0</b></span><span>LEVEL<b id="l">1</b></span><span>LIVES<b id="v">3</b></span><span>BEST<b id="b">0</b></span></div><canvas id="c"></canvas><div class="help">Move with finger, mouse or ← → · Catch 🪙 · Avoid 💣</div><script>
-const c=document.querySelector('#c'),x=c.getContext('2d');let W,H,dpr,player,items,score,lives,level,best=+localStorage.coinCatcher2Best||0,last,spawn,run;
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',size);size();
-function reset(){player={x:W/2,y:H-80,w:70,h:18};items=[];score=0;lives=3;level=1;spawn=0;run=true;last=performance.now();requestAnimationFrame(loop)}
-function add(){items.push({x:20+Math.random()*(W-40),y:-20,r:13,bomb:Math.random()<.18,v:130+level*18})}
-function loop(t){if(!run)return;let dt=Math.min(.03,(t-last)/1000);last=t;spawn-=dt;if(spawn<=0){add();spawn=Math.max(.2,.65-level*.035)}level=1+Math.floor(score/250);items.forEach(o=>o.y+=o.v*dt);for(const o of items){if(o.y+o.r>player.y&&o.y-o.r<player.y+player.h&&Math.abs(o.x-player.x)<player.w/2){o.hit=true;if(o.bomb)lives--;else score+=25}}items=items.filter(o=>!o.hit&&o.y<H+30);best=Math.max(best,score);localStorage.coinCatcher2Best=best;if(lives<=0)run=false;ui();draw();if(run)requestAnimationFrame(loop)}
-function ui(){s.textContent=score;l.textContent=level;v.textContent=lives;b.textContent=best}
-function draw(){x.clearRect(0,0,W,H);for(let i=0;i<70;i++){x.fillStyle='#ffffff55';x.fillRect((i*97)%W,(i*53)%H,1,1)}items.forEach(o=>{x.font='26px Arial';x.textAlign='center';x.fillText(o.bomb?'💣':'🪙',o.x,o.y)});x.fillStyle='#4ddfff';x.beginPath();x.roundRect(player.x-player.w/2,player.y,player.w,player.h,8);x.fill()}
-function move(e){let px=e.clientX??e.touches?.[0]?.clientX;if(px!=null)player.x=Math.max(player.w/2,Math.min(W-player.w/2,px))}
-c.addEventListener('pointermove',move);c.addEventListener('pointerdown',move);addEventListener('keydown',e=>{if(e.key==='ArrowLeft')player.x-=35;if(e.key==='ArrowRight')player.x+=35;player.x=Math.max(player.w/2,Math.min(W-player.w/2,player.x))});reset();
-</script></body></html>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+
+<title>Coin Catcher 2 — GameRush</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#060912;color:#fff;font-family:Arial;overflow:hidden}
+.hud{position:fixed;top:10px;left:10px;right:10px;z-index:3;display:flex;justify-content:space-around;background:#0d1423cc;border:1px solid #2b3955;border-radius:13px;padding:10px}
+.hud span{font-size:11px;color:#8492aa}
+.hud b{display:block;color:#fff;font-size:17px}
+canvas{width:100vw;height:100vh;display:block;background:linear-gradient(#071426,#03050c)}
+.help{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:9px 13px;background:#101a2bcc;border-radius:10px;color:#8e9bb1;font-size:11px}
+</style>
+</head>
+
+<body>
+
+<div class="hud">
+<span>SCORE<b id="s">0</b></span>
+<span>LEVEL<b id="l">1</b></span>
+<span>LIVES<b id="v">3</b></span>
+<span>BEST<b id="b">0</b></span>
+</div>
+
+<canvas id="c"></canvas>
+
+<div class="help">
+Move with finger, mouse or ← → · Catch 🪙 · Avoid 💣
+</div>
+
+<script>
+
+const c=document.querySelector('#c'),
+x=c.getContext('2d');
+
+let W,H,dpr,player,items,score,lives,level,
+best=+localStorage.coinCatcher2Best||0,
+last,spawn,run;
+
+function size(){
+
+dpr=Math.min(devicePixelRatio||1,2);
+
+W=innerWidth;
+H=innerHeight;
+
+c.width=W*dpr;
+c.height=H*dpr;
+
+x.setTransform(dpr,0,0,dpr,0,0);
+
+}
+
+addEventListener('resize',size);
+
+size();
+
+function reset(){
+
+player={
+x:W/2,
+y:H-80,
+w:70,
+h:18
+};
+
+items=[];
+score=0;
+lives=3;
+level=1;
+spawn=0;
+run=true;
+last=performance.now();
+
+requestAnimationFrame(loop);
+
+}
+
+function add(){
+
+items.push({
+x:20+Math.random()*(W-40),
+y:-20,
+r:13,
+bomb:Math.random()<.18,
+v:130+level*18
+});
+
+}
+
+function loop(t){
+
+if(!run)return;
+
+let dt=Math.min(.03,(t-last)/1000);
+
+last=t;
+
+spawn-=dt;
+
+if(spawn<=0){
+
+add();
+
+spawn=Math.max(
+.2,
+.65-level*.035
+);
+
+}
+
+level=1+Math.floor(score/250);
+
+items.forEach(o=>{
+o.y+=o.v*dt;
+});
+
+for(const o of items){
+
+if(
+o.y+o.r>player.y&&
+o.y-o.r<player.y+player.h&&
+Math.abs(o.x-player.x)<player.w/2
+){
+
+o.hit=true;
+
+if(o.bomb)
+lives--;
+else
+score+=25;
+
+}
+
+}
+
+items=items.filter(
+o=>!o.hit&&o.y<H+30
+);
+
+best=Math.max(best,score);
+
+localStorage.coinCatcher2Best=best;
+
+if(lives<=0)
+run=false;
+
+ui();
+draw();
+
+if(run)
+requestAnimationFrame(loop);
+
+}
+
+function ui(){
+
+s.textContent=score;
+l.textContent=level;
+v.textContent=lives;
+b.textContent=best;
+
+}
+
+function draw(){
+
+x.clearRect(0,0,W,H);
+
+for(let i=0;i<70;i++){
+
+x.fillStyle='#ffffff55';
+
+x.fillRect(
+(i*97)%W,
+(i*53)%H,
+1,
+1
+);
+
+}
+
+items.forEach(o=>{
+
+x.font='26px Arial';
+x.textAlign='center';
+
+x.fillText(
+o.bomb?'💣':'🪙',
+o.x,
+o.y
+);
+
+});
+
+x.fillStyle='#4ddfff';
+
+x.beginPath();
+
+x.roundRect(
+player.x-player.w/2,
+player.y,
+player.w,
+player.h,
+8
+);
+
+x.fill();
+
+}
+
+function move(e){
+
+let px=
+e.clientX??
+e.touches?.[0]?.clientX;
+
+if(px!=null)
+player.x=Math.max(
+player.w/2,
+Math.min(
+W-player.w/2,
+px
+)
+);
+
+}
+
+c.addEventListener('pointermove',move);
+c.addEventListener('pointerdown',move);
+
+addEventListener('keydown',e=>{
+
+if(e.key==='ArrowLeft')
+player.x-=35;
+
+if(e.key==='ArrowRight')
+player.x+=35;
+
+player.x=Math.max(
+player.w/2,
+Math.min(
+W-player.w/2,
+player.x
+)
+);
+
+});
+
+reset();
+
+</script>
+
+</body>
+</html>
