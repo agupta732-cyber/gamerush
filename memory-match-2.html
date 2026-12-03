@@ -1,7 +1,176 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory Match 2 — GameRush</title><style>
-*{box-sizing:border-box}body{margin:0;background:#070a13;color:#fff;font-family:Arial;min-height:100vh;display:flex;justify-content:center}.wrap{width:min(520px,96%);padding:20px;text-align:center}h1{margin:5px}.top{display:flex;justify-content:space-between;background:#101726;border:1px solid #283552;border-radius:14px;padding:12px;margin:15px 0}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{aspect-ratio:1;border:0;border-radius:15px;background:linear-gradient(145deg,#1a2540,#0e1527);color:transparent;font-size:34px;cursor:pointer;box-shadow:inset 0 0 0 1px #2b3b5d}.card.open{background:#765aff;color:#fff}.card.done{background:#153f3a;color:#6effc8}.btn{margin-top:16px;border:0;border-radius:11px;padding:11px 18px;font-weight:800}.muted{color:#8997ae;font-size:13px}</style></head><body><div class="wrap"><h1>🧠 Memory Match 2</h1><div class="muted">Match every pair with the fewest moves.</div><div class="top"><span>Moves <b id="moves">0</b></span><span>Pairs <b id="pairs">0/8</b></span><span>Best <b id="best">—</b></span></div><div class="board" id="board"></div><button class="btn" id="new">New Game</button></div><script>
-const icons=['🚀','🪙','👾','⭐','🔥','💎','⚡','🎮'];let deck=[],first=null,lock=false,moves=0,matched=0;
-function newGame(){deck=[...icons,...icons].sort(()=>Math.random()-.5);first=null;lock=false;moves=0;matched=0;document.querySelector('#moves').textContent=0;document.querySelector('#pairs').textContent='0/8';const b=document.querySelector('#board');b.innerHTML='';deck.forEach((x,i)=>{let c=document.createElement('button');c.className='card';c.textContent=x;c.dataset.i=i;c.onclick=()=>flip(c);b.appendChild(c)})}
-function flip(c){if(lock||c.classList.contains('open')||c.classList.contains('done'))return;c.classList.add('open');if(!first){first=c;return}moves++;document.querySelector('#moves').textContent=moves;let second=c;if(first.textContent===second.textContent){first.classList.add('done');second.classList.add('done');matched++;document.querySelector('#pairs').textContent=matched+'/8';first=null;if(matched===8){let best=localStorage.memoryMatch2Best;if(!best||moves<+best)localStorage.memoryMatch2Best=moves;document.querySelector('#best').textContent=localStorage.memoryMatch2Best}}else{lock=true;setTimeout(()=>{first.classList.remove('open');second.classList.remove('open');first=null;lock=false},650)}}
-document.querySelector('#new').onclick=newGame;newGame();
-</script></body></html>
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Memory Match 2 — GameRush</title>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070a13;color:#fff;font-family:Arial;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:min(520px,96%);padding:20px;text-align:center}
+h1{margin:5px}
+.top{display:flex;justify-content:space-between;background:#101726;border:1px solid #283552;border-radius:14px;padding:12px;margin:15px 0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{aspect-ratio:1;border:0;border-radius:15px;background:linear-gradient(145deg,#1a2540,#0e1527);color:transparent;font-size:34px;cursor:pointer;box-shadow:inset 0 0 0 1px #2b3b5d}
+.card.open{background:#765aff;color:#fff}
+.card.done{background:#153f3a;color:#6effc8}
+.btn{margin-top:16px;border:0;border-radius:11px;padding:11px 18px;font-weight:800}
+.muted{color:#8997ae;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>🧠 Memory Match 2</h1>
+
+<div class="muted">
+Match every pair with the fewest moves.
+</div>
+
+<div class="top">
+<span>Moves <b id="moves">0</b></span>
+<span>Pairs <b id="pairs">0/8</b></span>
+<span>Best <b id="best">—</b></span>
+</div>
+
+<div class="board" id="board"></div>
+
+<button class="btn" id="new">New Game</button>
+
+</div>
+
+<script>
+
+const icons=[
+'🚀','🪙','👾','⭐',
+'🔥','💎','⚡','🎮'
+];
+
+let deck=[],
+first=null,
+lock=false,
+moves=0,
+matched=0;
+
+function newGame(){
+
+deck=[
+...icons,
+...icons
+].sort(()=>Math.random()-.5);
+
+first=null;
+lock=false;
+moves=0;
+matched=0;
+
+document.querySelector('#moves').textContent=0;
+document.querySelector('#pairs').textContent='0/8';
+
+const b=document.querySelector('#board');
+
+b.innerHTML='';
+
+deck.forEach((x,i)=>{
+
+let c=document.createElement('button');
+
+c.className='card';
+c.textContent=x;
+c.dataset.i=i;
+
+c.onclick=()=>flip(c);
+
+b.appendChild(c);
+
+});
+
+}
+
+function flip(c){
+
+if(
+lock||
+c.classList.contains('open')||
+c.classList.contains('done')
+)return;
+
+c.classList.add('open');
+
+if(!first){
+
+first=c;
+
+return;
+
+}
+
+moves++;
+
+document.querySelector('#moves').textContent=moves;
+
+let second=c;
+
+if(first.textContent===second.textContent){
+
+first.classList.add('done');
+second.classList.add('done');
+
+matched++;
+
+document.querySelector('#pairs').textContent=matched+'/8';
+
+first=null;
+
+if(matched===8){
+
+let best=localStorage.memoryMatch2Best;
+
+if(!best||moves<+best)
+localStorage.memoryMatch2Best=moves;
+
+document.querySelector('#best').textContent=
+localStorage.memoryMatch2Best;
+
+}
+
+}else{
+
+lock=true;
+
+setTimeout(()=>{
+
+first.classList.remove('open');
+second.classList.remove('open');
+
+first=null;
+lock=false;
+
+},650);
+
+}
+
+}
+
+document.querySelector('#new').onclick=newGame;
+
+newGame();
+
+</script>
+
+</body>
+</html>
