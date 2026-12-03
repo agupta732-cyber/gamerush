@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1ERMJ3Q9"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2L1ERMJ3Q9');
+</script>
+<!-- End Google Analytics -->
+
 <title>Flappy Rush - Free Online Game | GameRush</title>
 <meta name="description" content="Play Flappy Rush free on GameRush. Tap to fly through the gaps, survive longer and beat your best score.">
 
@@ -63,12 +73,7 @@ h1{
   font-size:44px;
   margin:12px 0 5px;
   font-weight:900;
-  background:linear-gradient(
-    90deg,
-    #facc15,
-    #22d3ee,
-    #a78bfa
-  );
+  background:linear-gradient(90deg,#facc15,#22d3ee,#a78bfa);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
@@ -115,13 +120,7 @@ h1{
   margin-top:12px;
   border-radius:22px;
   overflow:hidden;
-  background:
-    linear-gradient(
-      180deg,
-      #082f49 0%,
-      #0e7490 55%,
-      #164e63 100%
-    );
+  background:linear-gradient(180deg,#082f49 0%,#0e7490 55%,#164e63 100%);
   border:1px solid rgba(255,255,255,.12);
   box-shadow:0 20px 60px rgba(0,0,0,.35);
 }
@@ -145,11 +144,7 @@ button{
   padding:14px;
   border-radius:13px;
   color:#fff;
-  background:linear-gradient(
-    135deg,
-    #7c3aed,
-    #4f46e5
-  );
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
   font-weight:900;
   font-size:15px;
   cursor:pointer;
@@ -213,7 +208,6 @@ button.secondary{
 }
 
 @media(max-width:430px){
-
   .wrap{
     padding:10px;
   }
@@ -225,15 +219,12 @@ button.secondary{
   .game{
     height:560px;
   }
-
 }
 
 @media(max-height:700px){
-
   .game{
     height:500px;
   }
-
 }
 </style>
 </head>
@@ -363,9 +354,7 @@ let audioCtx = null;
 document.getElementById("best").textContent = best;
 
 
-/* =========================
-   CANVAS
-========================= */
+/* CANVAS */
 
 function resizeCanvas(){
 
@@ -399,9 +388,7 @@ window.addEventListener(
 resizeCanvas();
 
 
-/* =========================
-   SOUND
-========================= */
+/* SOUND */
 
 function sound(freq,duration,type="sine"){
 
@@ -446,9 +433,7 @@ function sound(freq,duration,type="sine"){
 }
 
 
-/* =========================
-   START
-========================= */
+/* START */
 
 function startGame(){
 
@@ -494,9 +479,7 @@ function startGame(){
 }
 
 
-/* =========================
-   FLAP
-========================= */
+/* FLAP */
 
 function flap(){
 
@@ -515,9 +498,7 @@ function flap(){
 }
 
 
-/* =========================
-   INPUT
-========================= */
+/* INPUT */
 
 window.addEventListener(
   "keydown",
@@ -549,9 +530,7 @@ canvas.addEventListener(
 );
 
 
-/* =========================
-   CREATE PIPE
-========================= */
+/* CREATE PIPE */
 
 function createPipe(){
 
@@ -588,9 +567,7 @@ function createPipe(){
 }
 
 
-/* =========================
-   GAME LOOP
-========================= */
+/* GAME LOOP */
 
 function gameLoop(time){
 
@@ -615,13 +592,9 @@ function gameLoop(time){
 }
 
 
-/* =========================
-   UPDATE
-========================= */
+/* UPDATE */
 
 function update(dt){
-
-  /* Bird */
 
   bird.velocity +=
     1050 * dt;
@@ -639,16 +612,12 @@ function update(dt){
     );
 
 
-  /* Difficulty */
-
   speed =
     Math.min(
       270,
       175 + score * 3
     );
 
-
-  /* Pipes */
 
   pipeTimer += dt;
 
@@ -680,8 +649,6 @@ function update(dt){
     p.x -= speed * dt;
 
 
-    /* Score */
-
     if(
       !p.passed &&
       p.x + p.width < bird.x
@@ -699,8 +666,6 @@ function update(dt){
 
     }
 
-
-    /* Collision */
 
     if(
       bird.x + bird.radius > p.x &&
@@ -736,8 +701,6 @@ function update(dt){
   }
 
 
-  /* Ceiling */
-
   if(
     bird.y - bird.radius <= 0
   ){
@@ -748,8 +711,6 @@ function update(dt){
 
   }
 
-
-  /* Ground */
 
   if(
     bird.y + bird.radius >= H
@@ -764,9 +725,7 @@ function update(dt){
 }
 
 
-/* =========================
-   DRAW
-========================= */
+/* DRAW */
 
 function draw(){
 
@@ -777,8 +736,6 @@ function draw(){
     H
   );
 
-
-  /* Sky */
 
   const gradient =
     ctx.createLinearGradient(
@@ -814,8 +771,6 @@ function draw(){
   );
 
 
-  /* Clouds */
-
   drawCloud(
     W*.18,
     95,
@@ -829,14 +784,10 @@ function draw(){
   );
 
 
-  /* Pipes */
-
   pipes.forEach(
     drawPipe
   );
 
-
-  /* Ground */
 
   ctx.fillStyle =
     "#14532d";
@@ -859,16 +810,12 @@ function draw(){
   );
 
 
-  /* Bird */
-
   drawBird();
 
 }
 
 
-/* =========================
-   CLOUD
-========================= */
+/* CLOUD */
 
 function drawCloud(
   x,
@@ -917,9 +864,7 @@ function drawCloud(
 }
 
 
-/* =========================
-   PIPE
-========================= */
+/* PIPE */
 
 function drawPipe(p){
 
@@ -950,8 +895,6 @@ function drawPipe(p){
     pipeGradient;
 
 
-  /* Top */
-
   ctx.fillRect(
     p.x,
     0,
@@ -966,8 +909,6 @@ function drawPipe(p){
     18
   );
 
-
-  /* Bottom */
 
   const bottomY =
     p.top+p.gap;
@@ -989,9 +930,7 @@ function drawPipe(p){
 }
 
 
-/* =========================
-   BIRD
-========================= */
+/* BIRD */
 
 function drawBird(){
 
@@ -1006,8 +945,6 @@ function drawBird(){
     bird.rotation
   );
 
-
-  /* Body */
 
   const bodyGradient =
     ctx.createRadialGradient(
@@ -1050,8 +987,6 @@ function drawBird(){
   ctx.fill();
 
 
-  /* Wing */
-
   ctx.fillStyle =
     "#f59e0b";
 
@@ -1069,8 +1004,6 @@ function drawBird(){
 
   ctx.fill();
 
-
-  /* Eye */
 
   ctx.fillStyle =
     "#fff";
@@ -1103,8 +1036,6 @@ function drawBird(){
   ctx.fill();
 
 
-  /* Beak */
-
   ctx.fillStyle =
     "#f97316";
 
@@ -1134,9 +1065,7 @@ function drawBird(){
 }
 
 
-/* =========================
-   GAME OVER
-========================= */
+/* GAME OVER */
 
 function gameOver(){
 
