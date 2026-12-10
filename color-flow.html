@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Color Flow: Sort & Match – Free Puzzle Game | GameRush</title>
+
+<meta name="description"
+      content="Play Color Flow: Sort & Match, a free color sorting puzzle game. Sort the colors, complete levels, earn coins and use hints.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical"
+      href="https://agupta732-cyber.github.io/gamerush/color-flow.html">
+
+<meta name="theme-color" content="#0f172a">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #1e293b 0%,
+            #0f172a 45%,
+            #020617 100%
+        );
+
+    color: #f8fafc;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    background: rgba(2,6,23,.9);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav {
+    max-width: 1000px;
+    margin: auto;
+
+    padding: 14px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.back {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: white;
+}
+
+/* MAIN */
+
+.game-wrap {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: auto;
+
+    padding:
+        25px 15px
+        calc(40px + env(safe-area-inset-bottom));
+}
+
+/* TOP */
+
+.game-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.game-title h1 {
+    font-size: clamp(25px, 5vw, 36px);
+    line-height: 1.1;
+}
+
+.game-title p {
+    margin-top: 5px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+.coins {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    background: rgba(250,204,21,.1);
+
+    border: 1px solid rgba(250,204,21,.2);
+
+    padding: 9px 14px;
+
+    border-radius: 999px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+/* LEVEL BAR */
+
+.level-bar {
+    display: grid;
+
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.level-info {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.level-number {
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.progress {
+    height: 8px;
+
+    background: #1e293b;
+
+    border-radius: 99px;
+
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #3b82f6,
+            #8b5cf6
+        );
+
+    border-radius: inherit;
+
+    transition: width .3s ease;
+}
+
+/* GAME CARD */
+
+.game-card {
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,41,59,.95),
+            rgba(15,23,42,.95)
+        );
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 26px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.35);
+}
+
+/* BOARD */
+
+.board {
+    min-height: 410px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    padding: 25px 10px;
+}
+
+/* TUBES */
+
+.tube {
+    position: relative;
+
+    width: 70px;
+    height: 230px;
+
+    border: 3px solid rgba(255,255,255,.22);
+
+    border-top: 0;
+
+    border-radius:
+        0 0 34px 34px;
+
+    padding: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.015)
+        );
+
+    display: flex;
+
+    flex-direction: column-reverse;
+
+    gap: 5px;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        border-color .18s ease,
+        box-shadow .18s ease;
+}
+
+.tube::before {
+    content: "";
+
+    position: absolute;
+
+    top: -3px;
+    left: -3px;
+    right: -3px;
+
+    height: 8px;
+
+    border-radius: 10px;
+
+    border: 3px solid rgba(255,255,255,.22);
+
+    border-bottom: 0;
+}
+
+.tube:hover {
+    transform: translateY(-3px);
+}
+
+.tube.selected {
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 0 0 4px rgba(96,165,250,.12),
+        0 10px 30px rgba(59,130,246,.2);
+
+    transform: translateY(-8px);
+}
+
+.tube.valid-target {
+    border-color: rgba(74,222,128,.65);
+}
+
+.tube.shake {
+    animation: shake .3s ease;
+}
+
+@keyframes shake {
+
+    0%,100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+/* BALLS */
+
+.ball {
+    width: 100%;
+
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 5px 9px rgba(255,255,255,.35),
+        inset 0 -5px 8px rgba(0,0,0,.16),
+        0 4px 10px rgba(0,0,0,.25);
+
+    animation:
+        ballIn .18s ease;
+}
+
+@keyframes ballIn {
+
+    from {
+        transform: scale(.8);
+        opacity: .4;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.color-0 {
+    background:
+        linear-gradient(145deg,#60a5fa,#2563eb);
+}
+
+.color-1 {
+    background:
+        linear-gradient(145deg,#c084fc,#7c3aed);
+}
+
+.color-2 {
+    background:
+        linear-gradient(145deg,#fb7185,#db2777);
+}
+
+.color-3 {
+    background:
+        linear-gradient(145deg,#fb923c,#ea580c);
+}
+
+.color-4 {
+    background:
+        linear-gradient(145deg,#4ade80,#16a34a);
+}
+
+.color-5 {
+    background:
+        linear-gradient(145deg,#facc15,#ca8a04);
+}
+
+.color-6 {
+    background:
+        linear-gradient(145deg,#22d3ee,#0891b2);
+}
+
+.color-7 {
+    background:
+        linear-gradient(145deg,#f472b6,#c026d3);
+}
+
+/* CONTROLS */
+
+.controls {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.control-btn {
+    border: 1px solid rgba(255,255,255,.09);
+
+    background: #1e293b;
+
+    color: white;
+
+    border-radius: 13px;
+
+    min-height: 48px;
+
+    padding: 8px 10px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s,
+        background .15s;
+}
+
+.control-btn:hover {
+    background: #334155;
+
+    transform: translateY(-2px);
+}
+
+.control-btn:active {
+    transform: scale(.97);
+}
+
+.control-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MESSAGE */
+
+.message {
+    min-height: 25px;
+
+    text-align: center;
+
+    margin-top: 16px;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0,0,0,.7);
+
+    backdrop-filter: blur(8px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(430px,100%);
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1e293b,
+            #0f172a
+        );
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    text-align: center;
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.6);
+}
+
+.modal-icon {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+.modal-box h2 {
+    font-size: 30px;
+}
+
+.modal-box p {
+    color: #94a3b8;
+
+    margin-top: 8px;
+}
+
+.modal-stats {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 22px 0;
+}
+
+.stat {
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.05);
+
+    font-size: 13px;
+}
+
+.modal-buttons {
+    display: flex;
+
+    gap: 10px;
+}
+
+.modal-btn {
+    flex: 1;
+
+    border: 0;
+
+    min-height: 48px;
+
+    border-radius: 13px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    color: white;
+
+    background: #334155;
+}
+
+.modal-btn.primary {
+    background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #8b5cf6
+        );
+}
+
+/* FOOTER */
+
+.game-footer {
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.game-footer a {
+    color: #94a3b8;
+
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .game-wrap {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .game-top {
+        align-items: flex-start;
+    }
+
+    .game-title h1 {
+        font-size: 25px;
+    }
+
+    .coins {
+        font-size: 13px;
+        padding: 8px 11px;
+    }
+
+    .game-card {
+        padding: 10px;
+        border-radius: 20px;
+    }
+
+    .board {
+        gap: 10px;
+
+        min-height: 360px;
+
+        padding:
+            20px 3px;
+    }
+
+    .tube {
+        width: 58px;
+        height: 200px;
+
+        padding: 5px;
+    }
+
+    .ball {
+        height: 37px;
+    }
+
+    .controls {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media (max-width: 390px) {
+
+    .tube {
+        width: 52px;
+        height: 185px;
+    }
+
+    .ball {
+        height: 34px;
+    }
+
+    .board {
+        gap: 7px;
+    }
+
+    .level-bar {
+        grid-template-columns:
+            1fr auto;
+    }
+
+    .level-bar .progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<a class="logo"
+   href="index.html">
+Game<span>Rush</span>
+</a>
+
+<a class="back"
+   href="index.html">
+← GameRush
+</a>
+
+</div>
+
+</header>
+
+
+<main class="game-wrap">
+
+<div class="game-top">
+
+<div class="game-title">
+
+<h1>Color Flow</h1>
+
+<p>Sort & Match</p>
+
+</div>
+
+<div class="coins">
+🪙 <span id="coinCount">0</span>
+</div>
+
+</div>
+
+
+<div class="level-bar">
+
+<div class="level-info">
+Level Progress
+</div>
+
+<div class="level-number">
+Level <span id="levelNumber">1</span>
+</div>
+
+<div class="progress">
+<div class="progress-fill"
+     id="progressFill"></div>
+</div>
+
+</div>
+
+
+<div class="game-card">
+
+<div class="board"
+     id="board">
+</div>
+
+
+<div class="controls">
+
+<button class="control-btn"
+        id="undoBtn">
+↩️ Undo
+</button>
+
+<button class="control-btn"
+        id="hintBtn">
+💡 Hint
+</button>
+
+<button class="control-btn"
+        id="restartBtn">
+🔄 Restart
+</button>
+
+<button class="control-btn"
+        id="soundBtn">
+🔊 Sound
+</button>
+
+</div>
+
+
+<div class="message"
+     id="message">
+Tap a tube to select it.
+</div>
+
+</div>
+
+
+<div class="game-footer">
+
+GameRush • Color Flow: Sort & Match
+
+<br><br>
+
+<a href="index.html">Home</a>
+&nbsp; • &nbsp;
+<a href="privacy.html">Privacy</a>
+&nbsp; • &nbsp;
+<a href="terms.html">Terms</a>
+
+</div>
+
+</main>
+
+
+<!-- WIN MODAL -->
+
+<div class="modal"
+     id="winModal">
+
+<div class="modal-box">
+
+<div class="modal-icon">
+🎉
+</div>
+
+<h2>Level Complete!</h2>
+
+<p>
+Great job! The colors are perfectly sorted.
+</p>
+
+<div class="modal-stats">
+
+<div class="stat">
+🪙 +<span id="earnedCoins">0</span>
+</div>
+
+<div class="stat">
+⭐ <span id="stars">3</span>
+</div>
+
+</div>
+
+<div class="modal-buttons">
+
+<button class="modal-btn"
+        id="replayBtn">
+Replay
+</button>
+
+<button class="modal-btn primary"
+        id="nextBtn">
+Next Level →
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   COLOR FLOW
+   GameRush
+   ===================================================== */
+
+const CAPACITY = 4;
+
+const MAX_LEVELS = 50;
+
+
+/* COLORS */
+
+const COLORS = 8;
+
+
+/* LEVEL GENERATOR
+
+   We create every level from a solved arrangement
+   and then perform controlled shuffle operations.
+
+   This keeps the puzzle reachable from a solved state.
+*/
+
+function createSolvedLevel(colorCount) {
+
+    const tubes = [];
+
+    for (let c = 0; c < colorCount; c++) {
+
+        const tube = [];
+
+        for (let i = 0; i < CAPACITY; i++) {
+            tube.push(c);
+        }
+
+        tubes.push(tube);
+    }
+
+    // Empty tubes used for sorting.
+    tubes.push([]);
+    tubes.push([]);
+
+    return tubes;
+}
+
+
+/*
+   Shuffle using reversible ball moves.
+
+   We intentionally avoid completely random states.
+   The resulting board always begins from a valid
+   solved puzzle configuration.
+*/
+
+function shuffleLevel(tubes, moves) {
+
+    for (let i = 0; i < moves; i++) {
+
+        const possible = [];
+
+        for (let from = 0; from < tubes.length; from++) {
+
+            if (tubes[from].length === 0) {
+                continue;
+            }
+
+            const color =
+                tubes[from][tubes[from].length - 1];
+
+            for (let to = 0; to < tubes.length; to++) {
+
+                if (from === to) {
+                    continue;
+                }
+
+                if (tubes[to].length >= CAPACITY) {
+                    continue;
+                }
+
+                const top =
+                    tubes[to].length
+                    ? tubes[to][tubes[to].length - 1]
+                    : null;
+
+                /*
+                   Prefer moves that create mixed colors.
+                */
+
+                if (top !== null && top === color) {
+                    continue;
+                }
+
+                possible.push({
+                    from,
+                    to
+                });
+            }
+        }
+
+        if (!possible.length) {
+            break;
+        }
+
+        const move =
+            possible[
+                Math.floor(
+                    Math.random() * possible.length
+                )
+            ];
+
+        tubes[move.to].push(
+            tubes[move.from].pop()
+        );
+    }
+
+    return tubes;
+}
+
+
+/*
+   Generate a level.
+
+   More colors and more shuffle moves are added
+   as the player progresses.
+*/
+
+function generateLevel(level) {
+
+    const colorCount =
+        Math.min(
+            3 + Math.floor((level - 1) / 5),
+            COLORS
+        );
+
+    const tubes =
+        createSolvedLevel(colorCount);
+
+    const moves =
+        Math.min(
+            12 + level * 3,
+            100
+        );
+
+    return shuffleLevel(tubes, moves);
+}
+
+
+/* GAME STATE */
+
+let level =
+    parseInt(
+        localStorage.getItem("cf_level") || "1",
+        10
+    );
+
+let coins =
+    parseInt(
+        localStorage.getItem("cf_coins") || "50",
+        10
+    );
+
+let sound =
+    localStorage.getItem("cf_sound") !== "off";
+
+let tubes = [];
+
+let selectedTube = null;
+
+let history = [];
+
+let moveCount = 0;
+
+let hintTimeout = null;
+
+
+/* DOM */
+
+const board =
+    document.getElementById("board");
+
+const coinCount =
+    document.getElementById("coinCount");
+
+const levelNumber =
+    document.getElementById("levelNumber");
+
+const progressFill =
+    document.getElementById("progressFill");
+
+const message =
+    document.getElementById("message");
+
+const undoBtn =
+    document.getElementById("undoBtn");
+
+const hintBtn =
+    document.getElementById("hintBtn");
+
+const restartBtn =
+    document.getElementById("restartBtn");
+
+const soundBtn =
+    document.getElementById("soundBtn");
+
+const winModal =
+    document.getElementById("winModal");
+
+const earnedCoins =
+    document.getElementById("earnedCoins");
+
+const stars =
+    document.getElementById("stars");
+
+const replayBtn =
+    document.getElementById("replayBtn");
+
+const nextBtn =
+    document.getElementById("nextBtn");
+
+
+/* AUDIO */
+
+let audioContext = null;
+
+function beep(
+    frequency = 500,
+    duration = .08
+) {
+
+    if (!sound) {
+        return;
+    }
+
+    try {
+
+        if (!audioContext) {
+
+            audioContext =
+                new (
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+        }
+
+        const oscillator =
+            audioContext.createOscillator();
+
+        const gain =
+            audioContext.createGain();
+
+        oscillator.frequency.value =
+            frequency;
+
+        oscillator.type =
+            "sine";
+
+        gain.gain.setValueAtTime(
+            .04,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            audioContext.destination
+        );
+
+        oscillator.start();
+
+        oscillator.stop(
+            audioContext.currentTime + duration
+        );
+
+    } catch (error) {
+        // Audio is optional.
+    }
+}
+
+
+/* SAVE */
+
+function saveGame() {
+
+    localStorage.setItem(
+        "cf_level",
+        level
+    );
+
+    localStorage.setItem(
+        "cf_coins",
+        coins
+    );
+
+    localStorage.setItem(
+        "cf_sound",
+        sound ? "on" : "off"
+    );
+}
+
+
+/* UPDATE UI */
+
+function updateTopBar() {
+
+    coinCount.textContent =
+        coins;
+
+    levelNumber.textContent =
+        level;
+
+    const progress =
+        ((level - 1) / MAX_LEVELS) * 100;
+
+    progressFill.style.width =
+        Math.min(progress,100) + "%";
+
+    soundBtn.textContent =
+        sound
+        ? "🔊 Sound"
+        : "🔇 Sound";
+
+    undoBtn.disabled =
+        history.length === 0;
+}
+
+
+/* RENDER BOARD */
+
+function renderBoard() {
+
+    board.innerHTML = "";
+
+    tubes.forEach(
+        (tube, index) => {
+
+            const tubeEl =
+                document.createElement("div");
+
+            tubeEl.className =
+                "tube";
+
+            tubeEl.dataset.index =
+                index;
+
+            if (
+                selectedTube === index
+            ) {
+
+                tubeEl.classList.add(
+                    "selected"
+                );
+            }
+
+
+            if (
+                selectedTube !== null &&
+                selectedTube !== index &&
+                canMove(
+                    selectedTube,
+                    index
+                )
+            ) {
+
+                tubeEl.classList.add(
+                    "valid-target"
+                );
+            }
+
+
+            tubeEl.addEventListener(
+                "click",
+                () => handleTubeClick(index)
+            );
+
+
+            tube.forEach(
+                color => {
+
+                    const ball =
+                        document.createElement("div");
+
+                    ball.className =
+                        "ball color-" + color;
+
+                    tubeEl.appendChild(ball);
+
+                }
+            );
+
+
+            board.appendChild(tubeEl);
+
+        }
+    );
+
+    updateTopBar();
+}
+
+
+/* MOVE RULE */
+
+function canMove(
+    from,
+    to
+) {
+
+    if (from === to) {
+        return false;
+    }
+
+    if (!tubes[from] ||
+        !tubes[from].length) {
+        return false;
+    }
+
+    if (
+        tubes[to].length >= CAPACITY
+    ) {
+        return false;
+    }
+
+    const movingColor =
+        tubes[from][
+            tubes[from].length - 1
+        ];
+
+    if (!tubes[to].length) {
+        return true;
+    }
+
+    const targetColor =
+        tubes[to][
+            tubes[to].length - 1
+        ];
+
+    return movingColor === targetColor;
+}
+
+
+/* MOVE */
+
+function moveBall(
+    from,
+    to
+) {
+
+    if (!canMove(from,to)) {
+
+        const target =
+            document.querySelector(
+                '.tube[data-index="' + to + '"]'
+            );
+
+        if (target) {
+
+            target.classList.remove(
+                "shake"
+            );
+
+            void target.offsetWidth;
+
+            target.classList.add(
+                "shake"
+            );
+        }
+
+        beep(150,.08);
+
+        message.textContent =
+            "That color cannot go there.";
+
+        return false;
+    }
+
+
+    history.push(
+        JSON.parse(
+            JSON.stringify(tubes)
+        )
+    );
+
+
+    const ball =
+        tubes[from].pop();
+
+    tubes[to].push(ball);
+
+    moveCount++;
+
+    selectedTube = null;
+
+    beep(520,.06);
+
+    message.textContent =
+        "Good move!";
+
+    renderBoard();
+
+    checkWin();
+
+    return true;
+}
+
+
+/* CLICK */
+
+function handleTubeClick(index) {
+
+    clearHint();
+
+    if (
+        selectedTube === null
+    ) {
+
+        if (
+            tubes[index].length === 0
+        ) {
+
+            message.textContent =
+                "Choose a tube containing a color.";
+
+            beep(150,.06);
+
+            return;
+        }
+
+        selectedTube = index;
+
+        message.textContent =
+            "Now choose a matching tube.";
+
+        beep(420,.06);
+
+        renderBoard();
+
+        return;
+    }
+
+
+    if (
+        selectedTube === index
+    ) {
+
+        selectedTube = null;
+
+        message.textContent =
+            "Selection cancelled.";
+
+        renderBoard();
+
+        return;
+    }
+
+
+    moveBall(
+        selectedTube,
+        index
+    );
+}
+
+
+/* WIN CHECK */
+
+function checkWin() {
+
+    const solved =
+        tubes.every(
+            tube => {
+
+                if (
+                    tube.length === 0
+                ) {
+                    return true;
+                }
+
+                if (
+                    tube.length !== CAPACITY
+                ) {
+                    return false;
+                }
+
+                return tube.every(
+                    color =>
+                        color === tube[0]
+                );
+            }
+        );
+
+
+    if (!solved) {
+        return;
+    }
+
+    setTimeout(
+        completeLevel,
+        350
+    );
+}
+
+
+/* LEVEL COMPLETE */
+
+function completeLevel() {
+
+    beep(700,.12);
+
+    setTimeout(
+        () => beep(900,.16),
+        120
+    );
+
+    let earned =
+        10 + Math.max(
+            0,
+            20 - moveCount
+        );
+
+    earned =
+        Math.min(
+            earned,
+            30
+        );
+
+
+    coins += earned;
+
+    earnedCoins.textContent =
+        earned;
+
+
+    let starCount = 3;
+
+    if (moveCount > 25) {
+        starCount = 2;
+    }
+
+    if (moveCount > 40) {
+        starCount = 1;
+    }
+
+    stars.textContent =
+        "⭐".repeat(starCount);
+
+
+    if (level < MAX_LEVELS) {
+
+        level++;
+
+    } else {
+
+        level = 1;
+    }
+
+
+    saveGame();
+
+    winModal.classList.add(
+        "show"
+    );
+}
+
+
+/* CLOSE / NEXT */
+
+function startNextLevel() {
+
+    winModal.classList.remove(
+        "show"
+    );
+
+    loadLevel();
+
+}
+
+
+/* REPLAY */
+
+function replayLevel() {
+
+    winModal.classList.remove(
+        "show"
+    );
+
+    loadLevel();
+
+}
+
+
+/* LOAD LEVEL */
+
+function loadLevel() {
+
+    selectedTube = null;
+
+    history = [];
+
+    moveCount = 0;
+
+    clearHint();
+
+    tubes =
+        generateLevel(level);
+
+    message.textContent =
+        "Tap a tube to select it.";
+
+    renderBoard();
+
+    saveGame();
+}
+
+
+/* RESTART */
+
+function restartLevel() {
+
+    if (
+        !confirm(
+            "Restart this level?"
+        )
+    ) {
+        return;
+    }
+
+    loadLevel();
+
+    message.textContent =
+        "Level restarted.";
+
+    beep(300,.06);
+}
+
+
+/* UNDO */
+
+function undoMove() {
+
+    if (!history.length) {
+
+        message.textContent =
+            "Nothing to undo.";
+
+        return;
+    }
+
+    tubes =
+        history.pop();
+
+    selectedTube = null;
+
+    moveCount =
+        Math.max(
+            0,
+            moveCount - 1
+        );
+
+    message.textContent =
+        "Move undone.";
+
+    beep(350,.06);
+
+    renderBoard();
+}
+
+
+/* HINT */
+
+function getHint() {
+
+    clearHint();
+
+    let hint = null;
+
+
+    /*
+       Look for a legal move.
+       Prefer moves that place a color
+       on the same color.
+    */
+
+    for (
+        let from = 0;
+        from < tubes.length;
+        from++
+    ) {
+
+        if (!tubes[from].length) {
+            continue;
+        }
+
+        for (
+            let to = 0;
+            to < tubes.length;
+            to++
+        ) {
+
+            if (
+                canMove(from,to)
+            ) {
+
+                const target =
+                    tubes[to];
+
+                if (
+                    target.length &&
+                    target[target.length - 1] ===
+                    tubes[from][
+                        tubes[from].length - 1
+                    ]
+                ) {
+
+                    hint = {
+                        from,
+                        to
+                    };
+
+                    break;
+                }
+            }
+        }
+
+        if (hint) {
+            break;
+        }
+    }
+
+
+    if (!hint) {
+
+        for (
+            let from = 0;
+            from < tubes.length;
+            from++
+        ) {
+
+            for (
+                let to = 0;
+                to < tubes.length;
+                to++
+            ) {
+
+                if (
+                    canMove(from,to)
+                ) {
+
+                    hint = {
+                        from,
+                        to
+                    };
+
+                    break;
+                }
+            }
+
+            if (hint) {
+                break;
+            }
+        }
+    }
+
+
+    if (!hint) {
+
+        message.textContent =
+            "Try undoing your last move.";
+
+        return;
+    }
+
+
+    /*
+       Hints cost 3 coins.
+    */
+
+    if (coins < 3) {
+
+        message.textContent =
+            "You need 3 coins for a hint.";
+
+        return;
+    }
+
+
+    coins -= 3;
+
+    saveGame();
+
+    updateTopBar();
+
+
+    const fromEl =
+        document.querySelector(
+            '.tube[data-index="' +
+            hint.from +
+            '"]'
+        );
+
+    const toEl =
+        document.querySelector(
+            '.tube[data-index="' +
+            hint.to +
+            '"]'
+        );
+
+
+    if (fromEl) {
+        fromEl.classList.add(
+            "selected"
+        );
+    }
+
+    if (toEl) {
+        toEl.classList.add(
+            "valid-target"
+        );
+    }
+
+
+    message.textContent =
+        "Hint: move the highlighted color.";
+
+
+    hintTimeout =
+        setTimeout(
+            clearHint,
+            2500
+        );
+}
+
+
+/* CLEAR HINT */
+
+function clearHint() {
+
+    if (hintTimeout) {
+
+        clearTimeout(
+            hintTimeout
+        );
+
+        hintTimeout = null;
+    }
+
+    document
+        .querySelectorAll(".tube")
+        .forEach(
+            tube => {
+
+                tube.classList.remove(
+                    "selected"
+                );
+
+                tube.classList.remove(
+                    "valid-target"
+                );
+            }
+        );
+}
+
+
+/* SOUND */
+
+function toggleSound() {
+
+    sound = !sound;
+
+    saveGame();
+
+    updateTopBar();
+
+    if (sound) {
+        beep(600,.08);
+    }
+}
+
+
+/* BUTTONS */
+
+undoBtn.addEventListener(
+    "click",
+    undoMove
+);
+
+hintBtn.addEventListener(
+    "click",
+    getHint
+);
+
+restartBtn.addEventListener(
+    "click",
+    restartLevel
+);
+
+soundBtn.addEventListener(
+    "click",
+    toggleSound
+);
+
+replayBtn.addEventListener(
+    "click",
+    replayLevel
+);
+
+nextBtn.addEventListener(
+    "click",
+    startNextLevel
+);
+
+
+/* START */
+
+loadLevel();
+
+</script>
+
+</body>
+</html>
