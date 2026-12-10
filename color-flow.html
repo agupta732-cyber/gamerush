@@ -1141,7 +1141,7 @@ Achievement unlocked!
 <script>
 
 /* =====================================================
-   COLOR FLOW 3.0
+   COLOR FLOW 4.0
    GameRush
    ===================================================== */
 
@@ -1300,20 +1300,24 @@ localStorage.setItem("cf_theme",theme);
 localStorage.setItem("cf_daily_streak",dailyStreak);
 localStorage.setItem("cf_daily",lastDaily);
 localStorage.setItem("cf_perfect",perfectWins);
+
 localStorage.setItem(
 "cf_themes",
 JSON.stringify(unlockedThemes)
 );
+
 localStorage.setItem(
 "cf_achievements",
 JSON.stringify(achievements)
 );
 
 if(bestMoves){
+
 localStorage.setItem(
 "cf_best_"+level,
 bestMoves
 );
+
 }
 
 }
@@ -1357,7 +1361,9 @@ for(let c=0;c<colorCount;c++){
 const tube=[];
 
 for(let i=0;i<CAPACITY;i++){
+
 tube.push(c);
+
 }
 
 result.push(tube);
@@ -1371,70 +1377,442 @@ return result;
 
 }
 
-/* SHUFFLE */
+/* =====================================================
+   IMPROVED LEVEL GENERATOR
+   ===================================================== */
 
-function shuffle(tubes,moves){
+/*
+   Deterministic random generator.
 
-for(let i=0;i<moves;i++){
+   Each level has a stable layout instead of changing
+   every time the page is refreshed.
+*/
 
-const choices=[];
+let levelSeed=0;
 
-for(let from=0;from<tubes.length;from++){
+function seededRandom(){
 
-if(!tubes[from].length)continue;
+levelSeed=
+(
+levelSeed*1664525+
+1013904223
+)>>>0;
 
-const color=tubes[from][
-tubes[from].length-1
-];
-
-for(let to=0;to<tubes.length;to++){
-
-if(from===to)continue;
-if(tubes[to].length>=CAPACITY)continue;
-
-const top=tubes[to].length?
-tubes[to][tubes[to].length-1]:null;
-
-if(top!==null&&top===color)continue;
-
-choices.push({from,to});
+return levelSeed/4294967296;
 
 }
 
+/* LEGAL SCRAMBLE MOVE */
+
+function scrambleMove(board,from,to){
+
+if(from===to)return false;
+
+if(!board[from]||!board[from].length)return false;
+
+if(board[to].length>=CAPACITY)return false;
+
+const color=
+board[from][board[from].length-1];
+
+if(
+board[to].length>0 &&
+board[to][board[to].length-1]===color
+){
+
+return false;
+
 }
 
-if(!choices.length)break;
-
-const pick=choices[
-Math.floor(Math.random()*choices.length)
-];
-
-tubes[pick.to].push(
-tubes[pick.from].pop()
+board[to].push(
+board[from].pop()
 );
 
-}
-
-return tubes;
+return true;
 
 }
 
-/* GENERATE */
+/* MIXED SCORE */
 
-function generateLevel(){
+function getMixedScore(board){
+
+let score=0;
+
+board.forEach(tube=>{
+
+if(tube.length<=1)return;
+
+for(let i=1;i<tube.length;i++){
+
+if(tube[i]!==tube[i-1]){
+
+score++;
+
+}
+
+}
+
+});
+
+return score;
+
+}
+
+/* TOO EASY CHECK */
+
+function isTooEasy(board){
+
+const mixed=getMixedScore(board);
+
+if(level<=5)
+return mixed<2;
+
+if(level<=10)
+return mixed<5;
+
+if(level<=20)
+return mixed<8;
+
+if(level<=35)
+return mixed<11;
+
+if(level<=45)
+return mixed<14;
+
+return mixed<17;
+
+}
+
+/* ALMOST SOLVED CHECK */
+
+function isAlmostSolved(board){
+
+let completed=0;
+
+board.forEach(tube=>{
+
+if(
+tube.length===CAPACITY &&
+tube.every(
+color=>color===tube[0]
+)
+){
+
+completed++;
+
+}
+
+});
+
+return completed>=getColorCount()-1;
+
+}
+
+/* CREATE CANDIDATE */
+
+function createCandidate(){
 
 const board=createSolved();
 
-let shuffleMoves=Math.min(
-14+level*4,
-130
-);
+let shuffleMoves;
 
-if(isBonusLevel()){
-shuffleMoves+=10;
+if(level<=5){
+
+shuffleMoves=
+8+
+level*2;
+
+}else if(level<=10){
+
+shuffleMoves=
+20+
+(level-5)*4;
+
+}else if(level<=20){
+
+shuffleMoves=
+42+
+(level-10)*4;
+
+}else if(level<=35){
+
+shuffleMoves=
+82+
+(level-20)*4;
+
+}else if(level<=45){
+
+shuffleMoves=
+125+
+(level-35)*4;
+
+}else{
+
+shuffleMoves=180;
+
 }
 
-return shuffle(board,shuffleMoves);
+/* BONUS LEVELS */
+
+if(isBonusLevel()){
+
+shuffleMoves+=15;
+
+}
+
+/*
+   Perform legal moves from the solved board.
+
+   We never create invalid tubes or extra balls.
+*/
+
+for(
+let i=0;
+i<shuffleMoves;
+i++
+){
+
+const choices=[];
+
+for(
+let from=0;
+from<board.length;
+from++
+){
+
+if(!board[from].length)
+continue;
+
+const color=
+board[from][
+board[from].length-1
+];
+
+for(
+let to=0;
+to<board.length;
+to++
+){
+
+if(from===to)
+continue;
+
+if(board[to].length>=CAPACITY)
+continue;
+
+const target=
+board[to].length
+?
+board[to][
+board[to].length-1
+]
+:null;
+
+/*
+   Avoid stacking the same color during
+   the scramble. This produces more mixed
+   starting positions.
+*/
+
+if(
+target!==null &&
+target===color
+){
+
+continue;
+
+}
+
+choices.push({
+from:from,
+to:to
+});
+
+}
+
+}
+
+if(!choices.length)
+break;
+
+/*
+   At higher levels prefer moves into
+   partially filled tubes.
+*/
+
+let filtered=choices;
+
+if(level>=11){
+
+const interesting=
+choices.filter(move=>
+board[move.to].length>0
+);
+
+if(interesting.length){
+
+filtered=interesting;
+
+}
+
+}
+
+const choice=
+filtered[
+Math.floor(
+seededRandom()*filtered.length
+)
+];
+
+scrambleMove(
+board,
+choice.from,
+choice.to
+);
+
+}
+
+return board;
+
+}
+
+/* GENERATE LEVEL */
+
+function generateLevel(){
+
+/*
+   Seed is based on level.
+
+   Therefore Level 1 always has the same
+   starting puzzle, Level 2 another puzzle,
+   and so on.
+*/
+
+levelSeed=
+(
+level*1000003+
+level*7919+
+12345
+)>>>0;
+
+let best=null;
+let bestScore=-1;
+
+/*
+   Try multiple candidates and choose a
+   sufficiently mixed one.
+*/
+
+for(
+let attempt=0;
+attempt<20;
+attempt++
+){
+
+const candidate=
+createCandidate();
+
+const score=
+getMixedScore(candidate);
+
+if(
+!isAlmostSolved(candidate) &&
+score>bestScore
+){
+
+best=candidate;
+bestScore=score;
+
+}
+
+if(
+!isTooEasy(candidate) &&
+!isAlmostSolved(candidate)
+){
+
+best=candidate;
+break;
+
+}
+
+}
+
+/*
+   Safety fallback.
+*/
+
+if(!best){
+
+best=createCandidate();
+
+}
+
+/*
+   Final tube-count safety check.
+*/
+
+const expected=
+getColorCount()+2;
+
+if(
+!Array.isArray(best) ||
+best.length!==expected
+){
+
+best=createSolved();
+
+}
+
+/*
+   Make sure every tube is valid.
+*/
+
+best=best.map(tube=>
+Array.isArray(tube)
+?
+tube.slice(0,CAPACITY)
+:
+[]
+);
+
+/*
+   Make sure total number of balls is correct.
+*/
+
+let totalBalls=0;
+
+best.forEach(tube=>{
+
+totalBalls+=tube.length;
+
+});
+
+const expectedBalls=
+getColorCount()*CAPACITY;
+
+if(totalBalls!==expectedBalls){
+
+best=createCandidate();
+
+}
+
+/*
+   Final emergency fallback.
+
+   This guarantees the game never starts
+   with a blank or corrupted board.
+*/
+
+if(
+!Array.isArray(best) ||
+best.length!==getColorCount()+2
+){
+
+best=createSolved();
+
+}
+
+return best;
 
 }
 
@@ -1481,7 +1859,9 @@ selectedTube!==null &&
 selectedTube!==index &&
 canMove(selectedTube,index)
 ){
+
 el.classList.add("target");
+
 }
 
 tube.forEach(color=>{
@@ -1677,22 +2057,32 @@ let earned=15;
 let rating=3;
 
 if(moveCount<=12){
+
 earned+=15;
 rating=3;
+
 }else if(moveCount<=22){
+
 earned+=10;
 rating=3;
+
 }else if(moveCount<=32){
+
 earned+=5;
 rating=2;
+
 }else{
+
 rating=1;
+
 }
 
 /* BONUS */
 
 if(isBonusLevel()){
+
 earned+=25;
+
 }
 
 /* STREAK */
@@ -1734,11 +2124,14 @@ isBonusLevel()?
 /* PERFECT */
 
 if(rating===3){
+
 perfectWins++;
+
 localStorage.setItem(
 "cf_perfect",
 perfectWins
 );
+
 }
 
 /* STARS */
@@ -2090,11 +2483,15 @@ el.classList.remove(
 );
 
 if(i<=dailyStreak){
+
 el.classList.add("done");
+
 }
 
 if(i===Math.min(dailyStreak+1,4)){
+
 el.classList.add("current");
+
 }
 
 }
@@ -2291,9 +2688,11 @@ const classes=[
 document.body.classList.remove(...classes);
 
 if(theme!=="default"){
+
 document.body.classList.add(
 "theme-"+theme
 );
+
 }
 
 document.querySelectorAll(
@@ -2374,18 +2773,6 @@ render();
 
 }
 
-function themeName(name){
-
-return{
-default:"Classic",
-sunset:"Sunset",
-ocean:"Ocean",
-forest:"Forest",
-candy:"Candy"
-}[name]||name;
-
-}
-
 /* THEME CLICK */
 
 document.querySelectorAll(
@@ -2421,6 +2808,7 @@ themeBtn.addEventListener(
 ()=>{
 
 applyTheme();
+
 themeModal.classList.add("show");
 
 }
