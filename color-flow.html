@@ -45,9 +45,7 @@ body{
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
-button{
-  font:inherit;
-}
+button{font:inherit}
 
 a{
   color:inherit;
@@ -73,9 +71,7 @@ a{
   font-weight:900;
 }
 
-.brand span{
-  color:var(--accent);
-}
+.brand span{color:var(--accent)}
 
 .back{
   color:#cbd5e1;
@@ -242,7 +238,6 @@ a{
     inset -7px -8px 12px #00035,
     0 4px 8px #0005;
   flex-shrink:0;
-  transition:.2s;
 }
 
 .ball::after{
@@ -254,10 +249,6 @@ a{
   border-radius:50%;
   background:#ffffff55;
   transform:rotate(-25deg);
-}
-
-.ball.moving{
-  transform:translateY(-8px) scale(1.06);
 }
 
 .message{
@@ -304,7 +295,6 @@ a{
 .btn:disabled{
   opacity:.4;
   cursor:not-allowed;
-  transform:none;
 }
 
 .footer{
@@ -370,9 +360,7 @@ a{
   backdrop-filter:blur(8px);
 }
 
-.modal-bg.show{
-  display:flex;
-}
+.modal-bg.show{display:flex}
 
 .modal{
   width:min(460px,100%);
@@ -433,9 +421,7 @@ a{
   margin:12px 0;
 }
 
-.star{
-  opacity:.2;
-}
+.star{opacity:.2}
 
 .star.active{
   opacity:1;
@@ -449,9 +435,7 @@ a{
   margin-top:15px;
 }
 
-.wide{
-  width:100%;
-}
+.wide{width:100%}
 
 .start-info{
   display:grid;
@@ -543,12 +527,6 @@ a{
   cursor:pointer;
   padding:5px 2px;
   font-weight:900;
-  transition:.16s;
-}
-
-.level-cell:hover{
-  transform:translateY(-2px);
-  background:#ffffff12;
 }
 
 .level-cell.current{
@@ -642,30 +620,20 @@ body.candy{
 
 @media(max-width:650px){
 
-  .topbar{
-    height:55px;
-  }
+  .topbar{height:55px}
 
-  .hero{
-    padding-top:22px;
-  }
+  .hero{padding-top:22px}
 
   .game-card{
     border-radius:20px;
     padding:11px;
   }
 
-  .stats{
-    gap:5px;
-  }
+  .stats{gap:5px}
 
-  .stat{
-    padding:8px 3px;
-  }
+  .stat{padding:8px 3px}
 
-  .stat-value{
-    font-size:15px;
-  }
+  .stat-value{font-size:15px}
 
   .board{
     min-height:300px;
@@ -688,17 +656,11 @@ body.candy{
     grid-template-columns:repeat(2,1fr);
   }
 
-  .modal{
-    padding:20px;
-  }
+  .modal{padding:20px}
 
-  .level-grid{
-    gap:6px;
-  }
+  .level-grid{gap:6px}
 
-  .level-cell{
-    min-height:57px;
-  }
+  .level-cell{min-height:57px}
 
 }
 
@@ -714,9 +676,7 @@ body.candy{
     height:38px;
   }
 
-  .board{
-    gap:7px;
-  }
+  .board{gap:7px}
 
 }
 
@@ -727,24 +687,24 @@ body.candy{
 
 <header class="topbar">
 
-  <a class="brand" href="index.html">
-    Game<span>Rush</span>
-  </a>
+<a class="brand" href="index.html">
+Game<span>Rush</span>
+</a>
 
-  <a class="back" href="index.html">
-    ← Games
-  </a>
+<a class="back" href="index.html">
+← Games
+</a>
 
 </header>
 
 <section class="hero">
 
-  <h1>Color Flow</h1>
+<h1>Color Flow</h1>
 
-  <p>
-    Sort & Match colorful balls, solve unique puzzles,
-    earn coins and build your streak.
-  </p>
+<p>
+Sort & Match colorful balls, solve unique puzzles,
+earn coins and build your streak.
+</p>
 
 </section>
 
@@ -752,321 +712,293 @@ body.candy{
 
 <div class="game-card">
 
-  <div class="stats">
+<div class="stats">
 
-    <div class="stat">
-      <div class="stat-value" id="coins">0</div>
-      <div class="stat-label">Coins</div>
-    </div>
+<div class="stat">
+<div class="stat-value" id="coins">0</div>
+<div class="stat-label">Coins</div>
+</div>
 
-    <div class="stat">
-      <div class="stat-value" id="streak">0</div>
-      <div class="stat-label">Streak</div>
-    </div>
+<div class="stat">
+<div class="stat-value" id="streak">0</div>
+<div class="stat-label">Streak</div>
+</div>
 
-    <div class="stat">
-      <div class="stat-value" id="moves">0</div>
-      <div class="stat-label">Moves</div>
-    </div>
+<div class="stat">
+<div class="stat-value" id="moves">0</div>
+<div class="stat-label">Moves</div>
+</div>
 
-    <div class="stat">
-      <div class="stat-value" id="wins">0</div>
-      <div class="stat-label">Wins</div>
-    </div>
+<div class="stat">
+<div class="stat-value" id="wins">0</div>
+<div class="stat-label">Wins</div>
+</div>
 
-  </div>
+</div>
 
-  <div class="level-head">
+<div class="level-head">
 
-    <div class="level-title">
-      Level <span id="level">1</span>
-    </div>
+<div class="level-title">
+Level <span id="level">1</span>
+</div>
 
-    <div class="difficulty" id="difficulty">
-      Easy
-    </div>
+<div class="difficulty" id="difficulty">
+Easy
+</div>
 
-  </div>
+</div>
 
-  <div class="progress">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
 
-  <div class="board" id="board"></div>
+<div class="board" id="board"></div>
 
-  <div class="message" id="message">
-    Tap a tube to select it.
-  </div>
+<div class="message" id="message">
+Tap a tube to select it.
+</div>
 
-  <div class="controls">
+<div class="controls">
 
-    <button class="btn" id="undoBtn">
-      ↩ Undo
-    </button>
+<button class="btn" id="undoBtn">↩ Undo</button>
 
-    <button class="btn" id="hintBtn">
-      💡 Hint <span id="hintCount">3</span>
-    </button>
+<button class="btn" id="hintBtn">
+💡 Hint <span id="hintCount">3</span>
+</button>
 
-    <button class="btn" id="restartBtn">
-      ↻ Restart
-    </button>
+<button class="btn" id="restartBtn">↻ Restart</button>
 
-    <button class="btn" id="soundBtn">
-      🔊 Sound
-    </button>
+<button class="btn" id="soundBtn">🔊 Sound</button>
 
-    <button class="btn" id="themeBtn">
-      🎨 Themes
-    </button>
+<button class="btn" id="themeBtn">🎨 Themes</button>
 
-    <button class="btn" id="dailyBtn">
-      🎁 Daily
-    </button>
+<button class="btn" id="dailyBtn">🎁 Daily</button>
 
-    <button class="btn primary" id="levelsBtn">
-      🗺️ Levels
-    </button>
+<button class="btn primary" id="levelsBtn">
+🗺️ Levels
+</button>
 
-  </div>
+</div>
 
 </div>
 
 </main>
 
 <footer class="footer">
-  © 2026 GameRush · Color Flow: Sort & Match
+© 2026 GameRush · Color Flow: Sort & Match
 </footer>
 
 <div class="combo" id="combo"></div>
 
 <div class="toast" id="toast"></div>
 
-<!-- START -->
-
 <div class="modal-bg" id="startModal">
 
-  <div class="modal">
+<div class="modal">
 
-    <div class="modal-icon">🎯</div>
+<div class="modal-icon">🎯</div>
 
-    <h2>
-      Level <span id="startLevel">1</span>
-    </h2>
+<h2>
+Level <span id="startLevel">1</span>
+</h2>
 
-    <div class="modal-sub" id="startDescription">
-      Sort all colors into matching tubes.
-    </div>
+<div class="modal-sub" id="startDescription">
+Sort all colors into matching tubes.
+</div>
 
-    <div class="start-info">
+<div class="start-info">
 
-      <div class="info-box">
-        <b id="startDifficulty">Easy</b>
-        <span>Difficulty</span>
-      </div>
+<div class="info-box">
+<b id="startDifficulty">Easy</b>
+<span>Difficulty</span>
+</div>
 
-      <div class="info-box">
-        <b id="startColors">3</b>
-        <span>Colors</span>
-      </div>
-
-    </div>
-
-    <button class="btn primary wide" id="playBtn">
-      ▶ PLAY LEVEL
-    </button>
-
-  </div>
+<div class="info-box">
+<b id="startColors">3</b>
+<span>Colors</span>
+</div>
 
 </div>
 
-<!-- WIN -->
+<button class="btn primary wide" id="playBtn">
+▶ PLAY LEVEL
+</button>
+
+</div>
+
+</div>
 
 <div class="modal-bg" id="winModal">
 
-  <div class="modal">
+<div class="modal">
 
-    <div class="modal-icon">🎉</div>
+<div class="modal-icon">🎉</div>
 
-    <h2>Level Complete!</h2>
+<h2>Level Complete!</h2>
 
-    <div class="modal-sub">
-      Great job! The colors are perfectly sorted.
-    </div>
+<div class="modal-sub">
+Great job! The colors are perfectly sorted.
+</div>
 
-    <div class="stars" id="winStars">
-      <span class="star">★</span>
-      <span class="star">★</span>
-      <span class="star">★</span>
-    </div>
+<div class="stars" id="winStars">
+<span class="star">★</span>
+<span class="star">★</span>
+<span class="star">★</span>
+</div>
 
-    <div class="modal-stats">
+<div class="modal-stats">
 
-      <div class="modal-stat">
-        <b id="winMoves">0</b>
-        <span>Moves</span>
-      </div>
+<div class="modal-stat">
+<b id="winMoves">0</b>
+<span>Moves</span>
+</div>
 
-      <div class="modal-stat">
-        <b id="winBest">-</b>
-        <span>Best</span>
-      </div>
+<div class="modal-stat">
+<b id="winBest">-</b>
+<span>Best</span>
+</div>
 
-      <div class="modal-stat">
-        <b id="winReward">+0</b>
-        <span>Coins</span>
-      </div>
-
-    </div>
-
-    <div class="modal-buttons">
-
-      <button class="btn" id="replayBtn">
-        ↻ Replay
-      </button>
-
-      <button class="btn primary" id="nextBtn">
-        Next Level →
-      </button>
-
-    </div>
-
-  </div>
+<div class="modal-stat">
+<b id="winReward">+0</b>
+<span>Coins</span>
+</div>
 
 </div>
 
-<!-- DAILY -->
+<div class="modal-buttons">
+
+<button class="btn" id="replayBtn">
+↻ Replay
+</button>
+
+<button class="btn primary" id="nextBtn">
+Next Level →
+</button>
+
+</div>
+
+</div>
+
+</div>
 
 <div class="modal-bg" id="dailyModal">
 
-  <div class="modal">
+<div class="modal">
 
-    <div class="modal-icon">🎁</div>
+<div class="modal-icon">🎁</div>
 
-    <h2>Daily Reward</h2>
+<h2>Daily Reward</h2>
 
-    <div class="daily-reward">🪙</div>
+<div class="daily-reward">🪙</div>
 
-    <div class="modal-sub" id="dailyText">
-      Come back every day for bigger rewards.
-    </div>
+<div class="modal-sub" id="dailyText">
+Come back every day for bigger rewards.
+</div>
 
-    <button class="btn primary wide" id="claimDailyBtn">
-      Claim Reward
-    </button>
+<button class="btn primary wide" id="claimDailyBtn">
+Claim Reward
+</button>
 
-    <br><br>
+<br><br>
 
-    <button class="btn wide" id="closeDailyBtn">
-      Close
-    </button>
-
-  </div>
+<button class="btn wide" id="closeDailyBtn">
+Close
+</button>
 
 </div>
 
-<!-- THEMES -->
+</div>
 
 <div class="modal-bg" id="themeModal">
 
-  <div class="modal">
+<div class="modal">
 
-    <div class="modal-icon">🎨</div>
+<div class="modal-icon">🎨</div>
 
-    <h2>Themes</h2>
+<h2>Themes</h2>
 
-    <div class="modal-sub">
-      Unlock colorful themes with your coins.
-    </div>
+<div class="modal-sub">
+Unlock colorful themes with your coins.
+</div>
 
-    <div class="theme-grid">
+<div class="theme-grid">
 
-      <button class="theme-btn"
-        data-theme="default"
-        data-cost="0">
-        🌌 Default
-        <small>Free</small>
-      </button>
+<button class="theme-btn" data-theme="default" data-cost="0">
+🌌 Default
+<small>Free</small>
+</button>
 
-      <button class="theme-btn"
-        data-theme="sunset"
-        data-cost="100">
-        🌅 Sunset
-        <small>100 coins</small>
-      </button>
+<button class="theme-btn" data-theme="sunset" data-cost="100">
+🌅 Sunset
+<small>100 coins</small>
+</button>
 
-      <button class="theme-btn"
-        data-theme="ocean"
-        data-cost="150">
-        🌊 Ocean
-        <small>150 coins</small>
-      </button>
+<button class="theme-btn" data-theme="ocean" data-cost="150">
+🌊 Ocean
+<small>150 coins</small>
+</button>
 
-      <button class="theme-btn"
-        data-theme="forest"
-        data-cost="200">
-        🌲 Forest
-        <small>200 coins</small>
-      </button>
+<button class="theme-btn" data-theme="forest" data-cost="200">
+🌲 Forest
+<small>200 coins</small>
+</button>
 
-      <button class="theme-btn"
-        data-theme="candy"
-        data-cost="250">
-        🍭 Candy
-        <small>250 coins</small>
-      </button>
-
-    </div>
-
-    <button class="btn wide" id="closeThemeBtn">
-      Close
-    </button>
-
-  </div>
+<button class="theme-btn" data-theme="candy" data-cost="250">
+🍭 Candy
+<small>250 coins</small>
+</button>
 
 </div>
 
-<!-- LEVEL MAP -->
+<button class="btn wide" id="closeThemeBtn">
+Close
+</button>
+
+</div>
+
+</div>
 
 <div class="modal-bg" id="levelsModal">
 
-  <div class="modal level-map-modal">
+<div class="modal level-map-modal">
 
-    <div class="modal-icon">🗺️</div>
+<div class="modal-icon">🗺️</div>
 
-    <h2>Level Map</h2>
+<h2>Level Map</h2>
 
-    <div class="modal-sub">
-      Complete levels to unlock harder challenges.
-    </div>
+<div class="modal-sub">
+Complete levels to unlock harder challenges.
+</div>
 
-    <div class="level-map-summary">
+<div class="level-map-summary">
 
-      <div class="map-summary">
-        ⭐ <span id="mapStars">0</span> Stars
-      </div>
+<div class="map-summary">
+⭐ <span id="mapStars">0</span> Stars
+</div>
 
-      <div class="map-summary">
-        🔓 <span id="mapUnlocked">1</span>/50
-      </div>
+<div class="map-summary">
+🔓 <span id="mapUnlocked">1</span>/50
+</div>
 
-    </div>
+</div>
 
-    <div class="level-grid" id="levelGrid"></div>
+<div class="level-grid" id="levelGrid"></div>
 
-    <button class="btn wide" id="closeLevelsBtn">
-      Close
-    </button>
+<button class="btn wide" id="closeLevelsBtn">
+Close
+</button>
 
-  </div>
+</div>
 
 </div>
 
 <script>
 
 /* =========================================================
-   COLOR FLOW 2.0
-   REAL MULTI-BALL SORTING + UNIQUE LEVEL GENERATOR
+   COLOR FLOW 3.0
+   REAL WATER-SORT ENGINE
+   STABLE LEVELS
+   PROGRESSIVE DIFFICULTY
 ========================================================= */
 
 const CAPACITY = 4;
@@ -1089,26 +1021,18 @@ const $ = id => document.getElementById(id);
    STORAGE
 ========================================================= */
 
-let level =
-  Math.max(
-    1,
-    Math.min(
-      MAX_LEVELS,
-      Number(localStorage.getItem("cf_level") || 1)
-    )
-  );
+let level = Math.max(
+  1,
+  Math.min(
+    MAX_LEVELS,
+    Number(localStorage.getItem("cf_level") || 1)
+  )
+);
 
-let coins =
-  Number(localStorage.getItem("cf_coins") || 0);
-
-let streak =
-  Number(localStorage.getItem("cf_streak") || 0);
-
-let totalWins =
-  Number(localStorage.getItem("cf_wins") || 0);
-
-let totalStars =
-  Number(localStorage.getItem("cf_stars") || 0);
+let coins = Number(localStorage.getItem("cf_coins") || 0);
+let streak = Number(localStorage.getItem("cf_streak") || 0);
+let totalWins = Number(localStorage.getItem("cf_wins") || 0);
+let totalStars = Number(localStorage.getItem("cf_stars") || 0);
 
 let soundOn =
   localStorage.getItem("cf_sound") !== "off";
@@ -1122,34 +1046,30 @@ let dailyStreak =
 let lastDaily =
   localStorage.getItem("cf_daily") || "";
 
-let unlockedLevel =
-  Math.max(
-    1,
-    Math.min(
-      MAX_LEVELS,
-      Number(
-        localStorage.getItem("cf_unlocked") ||
-        Math.max(1,level)
-      )
+let unlockedLevel = Math.max(
+  1,
+  Math.min(
+    MAX_LEVELS,
+    Number(
+      localStorage.getItem("cf_unlocked") ||
+      Math.max(1, level)
     )
-  );
+  )
+);
 
 let levelStars = {};
 
 try{
-
   levelStars =
     JSON.parse(
       localStorage.getItem("cf_level_stars") || "{}"
     ) || {};
-
 }catch(e){
-
   levelStars = {};
-
 }
 
 let board = [];
+let originalBoard = [];
 let history = [];
 let selected = -1;
 let moveCount = 0;
@@ -1169,21 +1089,28 @@ function save(){
   localStorage.setItem("cf_streak",streak);
   localStorage.setItem("cf_wins",totalWins);
   localStorage.setItem("cf_stars",totalStars);
-  localStorage.setItem("cf_sound",soundOn ? "on" : "off");
+  localStorage.setItem(
+    "cf_sound",
+    soundOn ? "on" : "off"
+  );
   localStorage.setItem("cf_theme",theme);
-  localStorage.setItem("cf_daily_streak",dailyStreak);
+  localStorage.setItem(
+    "cf_daily_streak",
+    dailyStreak
+  );
   localStorage.setItem("cf_daily",lastDaily);
-  localStorage.setItem("cf_unlocked",unlockedLevel);
-
+  localStorage.setItem(
+    "cf_unlocked",
+    unlockedLevel
+  );
   localStorage.setItem(
     "cf_level_stars",
     JSON.stringify(levelStars)
   );
-
 }
 
 /* =========================================================
-   DIFFICULTY
+   LEVEL SETTINGS
 ========================================================= */
 
 function getColorCount(){
@@ -1195,7 +1122,6 @@ function getColorCount(){
   if(level <= 35) return 7;
 
   return 8;
-
 }
 
 function getDifficulty(){
@@ -1207,33 +1133,26 @@ function getDifficulty(){
   if(level <= 35) return "Very Hard";
 
   return "Expert";
-
 }
 
 function getScrambleSteps(){
 
-  if(level <= 5){
-    return 12 + level * 2;
-  }
+  if(level <= 5)
+    return 18 + level * 2;
 
-  if(level <= 10){
-    return 25 + level * 2;
-  }
+  if(level <= 10)
+    return 30 + level * 2;
 
-  if(level <= 15){
-    return 38 + level * 2;
-  }
+  if(level <= 15)
+    return 45 + level * 2;
 
-  if(level <= 25){
-    return 55 + level * 2;
-  }
+  if(level <= 25)
+    return 60 + level * 2;
 
-  if(level <= 35){
-    return 75 + level * 2;
-  }
+  if(level <= 35)
+    return 78 + level * 2;
 
-  return 100 + level * 2;
-
+  return 95 + level * 2;
 }
 
 function getLevelDescription(){
@@ -1243,26 +1162,76 @@ function getLevelDescription(){
   }
 
   if(level <= 5){
-    return "Learn the basics. Group colors and use the empty tubes wisely.";
+    return "Learn the basics, but start planning your pours.";
   }
 
   if(level <= 10){
-    return "More colors and more combinations. Think ahead.";
+    return "More colors and mixed stacks. Think ahead.";
   }
 
   if(level <= 15){
-    return "Mixed stacks are waiting. One wrong move can cost you.";
+    return "Several colors are buried together. Plan carefully.";
   }
 
   if(level <= 25){
-    return "Harder layouts. Plan several moves before pouring.";
+    return "Hard layouts with limited empty space.";
   }
 
   if(level <= 35){
-    return "Very hard puzzles. Empty tubes are extremely valuable.";
+    return "Very hard puzzles. One bad pour can trap a color.";
   }
 
-  return "Expert challenge. Think carefully before every move.";
+  return "Expert challenge. Plan several moves ahead.";
+}
+
+/* =========================================================
+   SEEDED RANDOM NUMBER GENERATOR
+   Each level gets its own permanent puzzle.
+========================================================= */
+
+function createRNG(seed){
+
+  let s =
+    seed >>> 0;
+
+  return function(){
+
+    s += 0x6D2B79F5;
+
+    let t = s;
+
+    t =
+      Math.imul(
+        t ^ t >>> 15,
+        t | 1
+      );
+
+    t ^=
+      t +
+      Math.imul(
+        t ^ t >>> 7,
+        t | 61
+      );
+
+    return (
+      ((t ^ t >>> 14) >>> 0) /
+      4294967296
+    );
+
+  };
+}
+
+function levelSeed(){
+
+  /*
+    Stable but different for every level.
+  */
+
+  return (
+    928371 +
+    level * 7919 +
+    level * level * 37
+  ) >>> 0;
 }
 
 /* =========================================================
@@ -1274,16 +1243,20 @@ function cloneBoard(b){
   return b.map(
     tube => [...tube]
   );
-
 }
 
 function createSolved(){
 
-  const colors = getColorCount();
+  const colors =
+    getColorCount();
 
   const tubes = [];
 
-  for(let c=0;c<colors;c++){
+  for(
+    let c=0;
+    c<colors;
+    c++
+  ){
 
     tubes.push(
       Array(CAPACITY).fill(c)
@@ -1292,34 +1265,30 @@ function createSolved(){
   }
 
   /*
-    Always two empty tubes.
+    Two empty working tubes.
   */
 
   tubes.push([]);
   tubes.push([]);
 
   return tubes;
-
 }
 
 function topColor(tube){
 
-  if(!tube.length){
+  if(!tube.length)
     return null;
-  }
 
   return tube[tube.length - 1];
-
 }
 
 function topGroupSize(tube){
 
-  if(!tube.length){
+  if(!tube.length)
     return 0;
-  }
 
   const color =
-    tube[tube.length - 1];
+    topColor(tube);
 
   let count = 0;
 
@@ -1329,42 +1298,42 @@ function topGroupSize(tube){
     i--
   ){
 
-    if(tube[i] !== color){
+    if(tube[i] !== color)
       break;
-    }
 
     count++;
-
   }
 
   return count;
-
 }
 
 /* =========================================================
-   REAL GAME MOVE
+   REAL MOVE RULE
 ========================================================= */
 
-function getMoveAmount(from,to){
+function getMoveAmountFromState(
+  state,
+  from,
+  to
+){
 
-  if(from === to){
+  if(from === to)
     return 0;
-  }
 
-  const source = board[from];
-  const target = board[to];
+  const source =
+    state[from];
 
-  if(!source || !target){
+  const target =
+    state[to];
+
+  if(!source || !target)
     return 0;
-  }
 
-  if(!source.length){
+  if(!source.length)
     return 0;
-  }
 
-  if(target.length >= CAPACITY){
+  if(target.length >= CAPACITY)
     return 0;
-  }
 
   const color =
     topColor(source);
@@ -1375,7 +1344,6 @@ function getMoveAmount(from,to){
   ){
 
     return 0;
-
   }
 
   const group =
@@ -1384,45 +1352,61 @@ function getMoveAmount(from,to){
   const free =
     CAPACITY - target.length;
 
-  return Math.min(
-    group,
-    free
-  );
+  if(free < group)
+    return 0;
 
+  return group;
+}
+
+function getMoveAmount(from,to){
+
+  return getMoveAmountFromState(
+    board,
+    from,
+    to
+  );
 }
 
 function legalMove(from,to){
 
   return getMoveAmount(from,to) > 0;
-
 }
 
 /* =========================================================
-   NEW LEVEL GENERATOR
+   REVERSE SCRAMBLE
 =========================================================
 
-   This is the important fix.
+   We start from the solved position.
 
-   Levels are generated by taking a solved puzzle and
-   reversing valid sorting moves. This creates mixed stacks
-   while keeping the puzzle solvable.
+   A reverse move takes a contiguous group from a pure
+   source tube and places it on another tube.
 
+   That operation can always be undone by a legal
+   forward water-sort move.
+
+   Therefore every generated puzzle remains solvable.
 ========================================================= */
 
-function scrambleBoard(base,steps){
+function reverseScramble(
+  base,
+  steps,
+  rng
+){
 
   const b =
     cloneBoard(base);
 
-  for(let step=0;step<steps;step++){
+  for(
+    let step=0;
+    step<steps;
+    step++
+  ){
+
+    const sources = [];
 
     /*
-      Only pure tubes can be selected as the source
-      during reverse scrambling.
+      Only pure tubes are used as reverse sources.
     */
-
-    const sources =
-      [];
 
     for(
       let i=0;
@@ -1436,22 +1420,40 @@ function scrambleBoard(base,steps){
       ){
 
         sources.push(i);
-
       }
-
     }
 
-    if(!sources.length){
-      break;
-    }
+    /*
+      Randomize source order.
+    */
 
-    sources.sort(
-      () => Math.random() - .5
-    );
+    for(
+      let i=sources.length-1;
+      i>0;
+      i--
+    ){
+
+      const j =
+        Math.floor(
+          rng() * (i+1)
+        );
+
+      [
+        sources[i],
+        sources[j]
+      ] =
+      [
+        sources[j],
+        sources[i]
+      ];
+    }
 
     let moved = false;
 
     for(const source of sources){
+
+      const sourceColor =
+        topColor(b[source]);
 
       const targets = [];
 
@@ -1467,35 +1469,49 @@ function scrambleBoard(base,steps){
         ){
 
           targets.push(t);
-
         }
-
       }
 
       /*
-        Prefer non-empty tubes of another color.
-        This creates mixed stacks.
+        Prefer targets that already contain a
+        different color.
+
+        This is the key to producing mixed tubes.
       */
 
       targets.sort(
         (a,b2) => {
 
-          const aGood =
+          const aMixed =
             b[a].length > 0 &&
-            topColor(b[a]) !== topColor(b[source]);
+            topColor(b[a]) !== sourceColor;
 
-          const bGood =
+          const bMixed =
             b[b2].length > 0 &&
-            topColor(b[b2]) !== topColor(b[source]);
+            topColor(b[b2]) !== sourceColor;
 
-          if(aGood && !bGood) return -1;
-          if(!aGood && bGood) return 1;
+          if(aMixed && !bMixed)
+            return -1;
 
-          return (
-            b[b2].length -
-            b[a].length
-          );
+          if(!aMixed && bMixed)
+            return 1;
 
+          /*
+            Prefer partially filled tubes.
+          */
+
+          if(
+            b[a].length !==
+            b[b2].length
+          ){
+
+            return (
+              b[b2].length -
+              b[a].length
+            );
+          }
+
+          return rng() < .5 ? -1 : 1;
         }
       );
 
@@ -1505,112 +1521,143 @@ function scrambleBoard(base,steps){
           CAPACITY -
           b[target].length;
 
+        const available =
+          b[source].length;
+
         let maxAmount =
           Math.min(
-            b[source].length,
-            free
+            free,
+            available
           );
 
         /*
-          If target is empty, don't empty the
-          source completely. This keeps the two
-          empty tubes useful.
+          Never completely empty a source into an
+          empty tube. This preserves the two empty
+          tubes as useful working space.
         */
 
-        if(b[target].length === 0){
+        if(
+          b[target].length === 0
+        ){
 
           maxAmount =
             Math.min(
               maxAmount,
-              b[source].length - 1
+              available - 1
+            );
+        }
+
+        if(maxAmount <= 0)
+          continue;
+
+        /*
+          Group sizes are intentionally varied.
+        */
+
+        let amount;
+
+        const roll = rng();
+
+        if(roll < .18){
+
+          amount = 1;
+
+        }else if(roll < .52){
+
+          amount =
+            Math.min(
+              2,
+              maxAmount
             );
 
+        }else if(roll < .82){
+
+          amount =
+            Math.min(
+              3,
+              maxAmount
+            );
+
+        }else{
+
+          amount =
+            maxAmount;
         }
 
-        if(maxAmount <= 0){
+        if(amount <= 0)
           continue;
-        }
 
-        /*
-          Higher levels get more varied group sizes.
-        */
-
-        let amount =
-          1 +
-          Math.floor(
-            Math.random() * maxAmount
-          );
-
-        /*
-          Occasionally move the entire remaining
-          pure stack onto another color.
-        */
-
-        if(
-          b[target].length > 0 &&
-          Math.random() < 0.25
+        for(
+          let k=0;
+          k<amount;
+          k++
         ){
-
-          amount = maxAmount;
-
-        }
-
-        for(let k=0;k<amount;k++){
 
           b[target].push(
             b[source].pop()
           );
-
         }
 
         moved = true;
         break;
-
       }
 
-      if(moved){
+      if(moved)
         break;
-      }
-
     }
 
-    if(!moved){
+    /*
+      If this particular scramble becomes stuck,
+      stop. The candidate will be scored and another
+      candidate can be generated.
+    */
+
+    if(!moved)
       break;
-    }
-
   }
 
   return b;
-
 }
 
 /* =========================================================
    PUZZLE QUALITY
 ========================================================= */
 
-function puzzleScore(b){
+function analyzePuzzle(b){
 
-  let score = 0;
-
-  let mixedTubes = 0;
+  let mixed = 0;
   let transitions = 0;
-  let usefulStacks = 0;
+  let fullMixed = 0;
+  let twoColorTubes = 0;
+  let threeColorTubes = 0;
+  let empty = 0;
 
   b.forEach(tube => {
 
     if(!tube.length){
+
+      empty++;
       return;
     }
 
     const unique =
       new Set(tube).size;
 
-    if(unique > 1){
-      mixedTubes++;
-    }
+    if(unique > 1)
+      mixed++;
 
-    if(unique > 1){
-      score += unique * 18;
+    if(unique === 2)
+      twoColorTubes++;
+
+    if(unique >= 3)
+      threeColorTubes++;
+
+    if(
+      tube.length === CAPACITY &&
+      unique > 1
+    ){
+
+      fullMixed++;
     }
 
     for(
@@ -1624,51 +1671,138 @@ function puzzleScore(b){
       ){
 
         transitions++;
-        score += 12;
-
       }
-
     }
+  });
+
+  return {
+    mixed,
+    transitions,
+    fullMixed,
+    twoColorTubes,
+    threeColorTubes,
+    empty
+  };
+}
+
+function puzzleScore(b){
+
+  const a =
+    analyzePuzzle(b);
+
+  let score = 0;
+
+  /*
+    Mixed tubes are important.
+  */
+
+  score +=
+    a.mixed * 35;
+
+  score +=
+    a.transitions * 24;
+
+  score +=
+    a.fullMixed * 45;
+
+  score +=
+    a.twoColorTubes * 18;
+
+  score +=
+    a.threeColorTubes * 55;
+
+  /*
+    Two empty tubes are ideal.
+  */
+
+  if(a.empty === 2)
+    score += 50;
+
+  /*
+    Reward difficult full mixed tubes.
+  */
+
+  b.forEach(tube => {
 
     if(
       tube.length === CAPACITY &&
-      unique > 1
+      new Set(tube).size > 1
     ){
 
-      score += 12;
-
+      score += 35;
     }
+
+    /*
+      A tube with all four colors is especially
+      valuable on later levels.
+    */
 
     if(
-      tube.length >= 2 &&
-      unique === 1
+      new Set(tube).size === 4
     ){
 
-      usefulStacks++;
-
+      score += 100;
     }
-
   });
 
-  score += mixedTubes * 20;
-  score += transitions * 10;
+  return score;
+}
 
-  /*
-    Prefer two empty tubes.
-  */
+/* =========================================================
+   REQUIRED PUZZLE COMPLEXITY
+========================================================= */
 
-  const empties =
-    b.filter(
-      tube => tube.length === 0
-    ).length;
+function requiredComplexity(){
 
-  if(empties === 2){
-    score += 30;
+  if(level <= 5){
+
+    return {
+      mixed:2,
+      transitions:3
+    };
   }
 
-  return score;
+  if(level <= 10){
 
+    return {
+      mixed:3,
+      transitions:6
+    };
+  }
+
+  if(level <= 15){
+
+    return {
+      mixed:4,
+      transitions:9
+    };
+  }
+
+  if(level <= 25){
+
+    return {
+      mixed:5,
+      transitions:13
+    };
+  }
+
+  if(level <= 35){
+
+    return {
+      mixed:6,
+      transitions:17
+    };
+  }
+
+  return {
+    mixed:7,
+    transitions:22
+  };
 }
+
+/* =========================================================
+   GENERATE LEVEL
+========================================================= */
 
 function generateLevel(){
 
@@ -1678,17 +1812,29 @@ function generateLevel(){
   const steps =
     getScrambleSteps();
 
-  let best = null;
-  let bestScore = -Infinity;
-
   /*
-    Generate many candidates and keep the most
-    mixed one. This makes levels substantially
-    more different from each other.
+    More candidates on higher levels.
   */
 
   const attempts =
-    level <= 5 ? 35 : 80;
+    level <= 5 ? 100 :
+    level <= 15 ? 140 :
+    level <= 30 ? 180 :
+    220;
+
+  let best = null;
+  let bestScore = -Infinity;
+
+  const required =
+    requiredComplexity();
+
+  /*
+    Every level has a deterministic base seed.
+    Candidate seeds are still different.
+  */
+
+  const baseSeed =
+    levelSeed();
 
   for(
     let attempt=0;
@@ -1696,50 +1842,60 @@ function generateLevel(){
     attempt++
   ){
 
+    const rng =
+      createRNG(
+        baseSeed +
+        attempt * 104729
+      );
+
     const candidate =
-      scrambleBoard(
+      reverseScramble(
         solved,
         steps +
         Math.floor(
-          Math.random() * 12
-        )
+          rng() * 18
+        ),
+        rng
       );
+
+    const stats =
+      analyzePuzzle(candidate);
 
     const score =
       puzzleScore(candidate);
 
-    /*
-      Don't accept an almost-solved puzzle.
-    */
-
-    const mixedCount =
-      candidate.filter(
-        tube =>
-          new Set(tube).size > 1
-      ).length;
-
-    const requiredMixed =
-      level <= 5 ? 2 :
-      level <= 15 ? 3 :
-      level <= 30 ? 4 : 5;
+    const acceptable =
+      stats.empty === 2 &&
+      stats.mixed >= required.mixed &&
+      stats.transitions >= required.transitions;
 
     if(
-      mixedCount >= requiredMixed &&
+      acceptable &&
       score > bestScore
     ){
 
       bestScore = score;
-      best = cloneBoard(candidate);
 
+      best =
+        cloneBoard(candidate);
     }
-
   }
 
-  return best || scrambleBoard(
-    solved,
-    steps
-  );
+  /*
+    Safety fallback.
+  */
 
+  if(best)
+    return best;
+
+  const fallbackRng =
+    createRNG(baseSeed);
+
+  return reverseScramble(
+    solved,
+    steps,
+    fallbackRng
+  );
 }
 
 /* =========================================================
@@ -1761,9 +1917,8 @@ function render(){
 
       el.className = "tube";
 
-      if(index === selected){
+      if(index === selected)
         el.classList.add("selected");
-      }
 
       if(
         selected >= 0 &&
@@ -1772,7 +1927,6 @@ function render(){
       ){
 
         el.classList.add("target");
-
       }
 
       if(
@@ -1783,24 +1937,20 @@ function render(){
       ){
 
         el.classList.add("complete");
-
       }
 
-      tube.forEach(
-        (color,ballIndex) => {
+      tube.forEach(color => {
 
-          const ball =
-            document.createElement("div");
+        const ball =
+          document.createElement("div");
 
-          ball.className = "ball";
+        ball.className = "ball";
 
-          ball.style.background =
-            COLORS[color];
+        ball.style.background =
+          COLORS[color];
 
-          el.appendChild(ball);
-
-        }
-      );
+        el.appendChild(ball);
+      });
 
       el.addEventListener(
         "click",
@@ -1808,10 +1958,8 @@ function render(){
       );
 
       container.appendChild(el);
-
     }
   );
-
 }
 
 /* =========================================================
@@ -1820,31 +1968,29 @@ function render(){
 
 function tubeClick(index){
 
-  if(!gameRunning || levelCompleted){
+  if(
+    !gameRunning ||
+    levelCompleted
+  ){
+
     return;
   }
 
-  /*
-    Nothing selected:
-    select source.
-  */
-
   if(selected === -1){
 
-    if(board[index].length === 0){
+    if(!board[index].length){
 
       showMessage(
         "Choose a tube containing balls."
       );
 
       return;
-
     }
 
     selected = index;
 
     showMessage(
-      "Choose an empty tube or matching color."
+      "Choose a matching tube or empty tube."
     );
 
     playSound("click");
@@ -1852,12 +1998,7 @@ function tubeClick(index){
     render();
 
     return;
-
   }
-
-  /*
-    Tap same tube = cancel.
-  */
 
   if(index === selected){
 
@@ -1870,14 +2011,14 @@ function tubeClick(index){
     render();
 
     return;
-
   }
 
-  /*
-    Valid move.
-  */
-
-  if(legalMove(selected,index)){
+  if(
+    legalMove(
+      selected,
+      index
+    )
+  ){
 
     moveBalls(
       selected,
@@ -1889,15 +2030,14 @@ function tubeClick(index){
     render();
 
     return;
-
   }
 
   /*
-    If another tube contains balls,
-    allow switching selection.
+    Tapping another occupied tube switches
+    the selected source.
   */
 
-  if(board[index].length > 0){
+  if(board[index].length){
 
     selected = index;
 
@@ -1908,13 +2048,11 @@ function tubeClick(index){
     render();
 
     return;
-
   }
 
   showMessage(
     "That tube cannot receive these balls."
   );
-
 }
 
 /* =========================================================
@@ -1924,18 +2062,17 @@ function tubeClick(index){
 function moveBalls(from,to){
 
   const amount =
-    getMoveAmount(from,to);
+    getMoveAmount(
+      from,
+      to
+    );
 
-  if(amount <= 0){
+  if(amount <= 0)
     return;
-  }
 
   history.push(
     cloneBoard(board)
   );
-
-  const movingColor =
-    topColor(board[from]);
 
   for(
     let i=0;
@@ -1946,7 +2083,6 @@ function moveBalls(from,to){
     board[to].push(
       board[from].pop()
     );
-
   }
 
   moveCount++;
@@ -1955,7 +2091,7 @@ function moveBalls(from,to){
 
   showCombo();
 
-  playSound("move");
+  playSound("pour");
 
   updateStats();
 
@@ -1967,9 +2103,7 @@ function moveBalls(from,to){
       completeLevel,
       450
     );
-
   }
-
 }
 
 /* =========================================================
@@ -1981,22 +2115,18 @@ function isSolved(){
   return board.every(
     tube => {
 
-      if(tube.length === 0){
+      if(tube.length === 0)
         return true;
-      }
 
-      if(tube.length !== CAPACITY){
+      if(tube.length !== CAPACITY)
         return false;
-      }
 
       return tube.every(
         ball =>
           ball === tube[0]
       );
-
     }
   );
-
 }
 
 /* =========================================================
@@ -2005,24 +2135,19 @@ function isSolved(){
 
 function getCombo(){
 
-  if(comboCount >= 7){
+  if(comboCount >= 7)
     return "🌈 COLOR MASTER!";
-  }
 
-  if(comboCount >= 5){
+  if(comboCount >= 5)
     return "🔥 AMAZING!";
-  }
 
-  if(comboCount >= 3){
+  if(comboCount >= 3)
     return "⚡ GREAT!";
-  }
 
-  if(comboCount >= 2){
+  if(comboCount >= 2)
     return "✨ NICE!";
-  }
 
   return "";
-
 }
 
 function showCombo(){
@@ -2030,14 +2155,14 @@ function showCombo(){
   const text =
     getCombo();
 
-  if(!text){
+  if(!text)
     return;
-  }
 
   const el =
     $("combo");
 
-  el.textContent = text;
+  el.textContent =
+    text;
 
   el.classList.remove("show");
 
@@ -2050,7 +2175,6 @@ function showCombo(){
       el.classList.remove("show"),
     850
   );
-
 }
 
 /* =========================================================
@@ -2081,11 +2205,10 @@ function updateStats(){
 
   $("hintCount").textContent =
     hintsLeft;
-
 }
 
 /* =========================================================
-   STAR RATING
+   STARS
 ========================================================= */
 
 function getStarRating(){
@@ -2094,27 +2217,27 @@ function getStarRating(){
     getColorCount();
 
   /*
-    More colors = more moves allowed.
+    Because one move can pour an entire group,
+    thresholds are deliberately tighter.
   */
 
   const threeStar =
-    colors * 2 + 7 +
-    Math.floor(level / 10);
-
-  const twoStar =
-    colors * 3 + 12 +
+    colors * 2 +
+    7 +
     Math.floor(level / 8);
 
-  if(moveCount <= threeStar){
-    return 3;
-  }
+  const twoStar =
+    colors * 3 +
+    11 +
+    Math.floor(level / 6);
 
-  if(moveCount <= twoStar){
+  if(moveCount <= threeStar)
+    return 3;
+
+  if(moveCount <= twoStar)
     return 2;
-  }
 
   return 1;
-
 }
 
 /* =========================================================
@@ -2123,9 +2246,8 @@ function getStarRating(){
 
 function completeLevel(){
 
-  if(levelCompleted){
+  if(levelCompleted)
     return;
-  }
 
   levelCompleted = true;
   gameRunning = false;
@@ -2148,15 +2270,13 @@ function completeLevel(){
 
   let reward = 15;
 
-  if(rating === 3){
+  if(rating === 3)
     reward += 20;
-  }else if(rating === 2){
+  else if(rating === 2)
     reward += 8;
-  }
 
-  if(level % 5 === 0){
+  if(level % 5 === 0)
     reward += 30;
-  }
 
   if(
     previousBest === 0 ||
@@ -2169,7 +2289,6 @@ function completeLevel(){
       bestKey,
       moveCount
     );
-
   }
 
   if(rating > previousStars){
@@ -2179,7 +2298,6 @@ function completeLevel(){
 
     levelStars[level] =
       rating;
-
   }
 
   if(level < MAX_LEVELS){
@@ -2189,7 +2307,6 @@ function completeLevel(){
         unlockedLevel,
         level + 1
       );
-
   }
 
   streak++;
@@ -2209,7 +2326,6 @@ function completeLevel(){
   confetti();
 
   playSound("win");
-
 }
 
 /* =========================================================
@@ -2233,7 +2349,6 @@ function showWinModal(
         "active",
         index < rating
       );
-
     }
   );
 
@@ -2258,11 +2373,10 @@ function showWinModal(
 
   $("winModal")
     .classList.add("show");
-
 }
 
 /* =========================================================
-   NEXT
+   NEXT LEVEL
 ========================================================= */
 
 function nextLevel(){
@@ -2283,13 +2397,11 @@ function nextLevel(){
   }else{
 
     level++;
-
   }
 
   save();
 
   showStartModal();
-
 }
 
 /* =========================================================
@@ -2302,7 +2414,6 @@ function replay(){
     .classList.remove("show");
 
   loadLevel();
-
 }
 
 /* =========================================================
@@ -2313,8 +2424,15 @@ function loadLevel(){
 
   history = [];
 
+  /*
+    Generate the same level every time.
+  */
+
   board =
     generateLevel();
+
+  originalBoard =
+    cloneBoard(board);
 
   selected = -1;
   moveCount = 0;
@@ -2330,7 +2448,6 @@ function loadLevel(){
   showMessage(
     "Tap a tube to begin."
   );
-
 }
 
 /* =========================================================
@@ -2353,7 +2470,6 @@ function showStartModal(){
 
   $("startModal")
     .classList.add("show");
-
 }
 
 function startCurrentLevel(){
@@ -2362,7 +2478,6 @@ function startCurrentLevel(){
     .classList.remove("show");
 
   loadLevel();
-
 }
 
 /* =========================================================
@@ -2371,9 +2486,8 @@ function startCurrentLevel(){
 
 function undo(){
 
-  if(!gameRunning){
+  if(!gameRunning)
     return;
-  }
 
   if(!history.length){
 
@@ -2382,7 +2496,6 @@ function undo(){
     );
 
     return;
-
   }
 
   board =
@@ -2405,7 +2518,6 @@ function undo(){
   );
 
   playSound("click");
-
 }
 
 /* =========================================================
@@ -2414,9 +2526,8 @@ function undo(){
 
 function hint(){
 
-  if(!gameRunning){
+  if(!gameRunning)
     return;
-  }
 
   if(hintsLeft <= 0){
 
@@ -2425,7 +2536,6 @@ function hint(){
     );
 
     return;
-
   }
 
   const candidates = [];
@@ -2443,18 +2553,18 @@ function hint(){
     ){
 
       if(
-        legalMove(from,to)
+        legalMove(
+          from,
+          to
+        )
       ){
 
         candidates.push([
           from,
           to
         ]);
-
       }
-
     }
-
   }
 
   if(!candidates.length){
@@ -2464,49 +2574,49 @@ function hint(){
     );
 
     return;
-
   }
 
   /*
-    Prefer useful moves:
-    - moving onto matching color
-    - moving a large group
-    - moving into empty tube
+    Don't always recommend the largest group.
+    Prefer moves that help combine colors.
   */
 
   candidates.sort(
     (a,b) => {
 
-      const scoreMove =
-        ([from,to]) => {
+      function value(move){
 
-          const amount =
-            getMoveAmount(from,to);
+        const from =
+          move[0];
 
-          let score =
-            amount * 10;
+        const to =
+          move[1];
 
-          if(board[to].length === 0){
-            score += 5;
-          }
+        const amount =
+          getMoveAmount(
+            from,
+            to
+          );
 
-          if(
-            board[to].length > 0 &&
-            topColor(board[to]) ===
-            topColor(board[from])
-          ){
+        let score =
+          amount * 10;
 
-            score += 10;
+        if(board[to].length === 0)
+          score += 4;
 
-          }
+        if(
+          board[to].length > 0 &&
+          topColor(board[to]) ===
+          topColor(board[from])
+        ){
 
-          return score;
+          score += 15;
+        }
 
-        };
+        return score;
+      }
 
-      return scoreMove(b) -
-             scoreMove(a);
-
+      return value(b) - value(a);
     }
   );
 
@@ -2524,9 +2634,9 @@ function hint(){
 
   showMessage(
     "💡 Try tube " +
-    (move[0]+1) +
+    (move[0] + 1) +
     " → tube " +
-    (move[1]+1)
+    (move[1] + 1)
   );
 
   setTimeout(
@@ -2539,18 +2649,16 @@ function hint(){
     },
     1800
   );
-
 }
 
 /* =========================================================
-   MESSAGE
+   MESSAGE / TOAST
 ========================================================= */
 
 function showMessage(text){
 
   $("message").textContent =
     text;
-
 }
 
 function showToast(text){
@@ -2573,7 +2681,6 @@ function showToast(text){
         toast.classList.remove("show"),
       2200
     );
-
 }
 
 /* =========================================================
@@ -2584,20 +2691,18 @@ let audioContext = null;
 
 function playSound(type){
 
-  if(!soundOn){
+  if(!soundOn)
     return;
-  }
 
   try{
 
     if(!audioContext){
 
       audioContext =
-        new (
+        new(
           window.AudioContext ||
           window.webkitAudioContext
         )();
-
     }
 
     const oscillator =
@@ -2613,17 +2718,14 @@ function playSound(type){
 
     let frequency = 420;
 
-    if(type === "win"){
+    if(type === "win")
       frequency = 720;
-    }
 
-    if(type === "click"){
+    if(type === "click")
       frequency = 300;
-    }
 
-    if(type === "pour"){
+    if(type === "pour")
       frequency = 520;
-    }
 
     oscillator.frequency.value =
       frequency;
@@ -2652,7 +2754,6 @@ function playSound(type){
     );
 
   }catch(e){}
-
 }
 
 function toggleSound(){
@@ -2662,7 +2763,6 @@ function toggleSound(){
   save();
 
   updateStats();
-
 }
 
 /* =========================================================
@@ -2713,12 +2813,10 @@ function openDaily(){
 
     $("claimDailyBtn").textContent =
       "Claim +" + nextReward;
-
   }
 
   $("dailyModal")
     .classList.add("show");
-
 }
 
 function claimDaily(){
@@ -2728,9 +2826,8 @@ function claimDaily(){
       .toISOString()
       .slice(0,10);
 
-  if(lastDaily === today){
+  if(lastDaily === today)
     return;
-  }
 
   dailyStreak++;
 
@@ -2757,7 +2854,6 @@ function claimDaily(){
     reward +
     " coins!"
   );
-
 }
 
 /* =========================================================
@@ -2778,9 +2874,7 @@ function applyTheme(){
     document.body.classList.add(
       theme
     );
-
   }
-
 }
 
 function chooseTheme(
@@ -2801,12 +2895,10 @@ function chooseTheme(
     );
 
     return;
-
   }
 
-  if(theme === selectedTheme){
+  if(theme === selectedTheme)
     return;
-  }
 
   if(coins < cost){
 
@@ -2817,7 +2909,6 @@ function chooseTheme(
     );
 
     return;
-
   }
 
   coins -= cost;
@@ -2834,7 +2925,6 @@ function chooseTheme(
   showToast(
     "🎨 Theme unlocked!"
   );
-
 }
 
 /* =========================================================
@@ -2878,34 +2968,29 @@ function renderLevelMap(){
     const current =
       i === level;
 
-    if(!unlocked){
+    if(!unlocked)
       cell.classList.add("locked");
-    }
 
-    if(completed){
+    if(completed)
       cell.classList.add("completed");
-    }
 
-    if(current){
+    if(current)
       cell.classList.add("current");
-    }
 
-    if(i % 5 === 0){
+    if(i % 5 === 0)
       cell.classList.add("bonus");
-    }
 
     let starsText;
 
-    if(stars === 3){
+    if(stars === 3)
       starsText = "⭐⭐⭐";
-    }else if(stars === 2){
+    else if(stars === 2)
       starsText = "⭐⭐☆";
-    }else if(stars === 1){
+    else if(stars === 1)
       starsText = "⭐☆☆";
-    }else{
+    else
       starsText =
         unlocked ? "☆☆☆" : "🔒";
-    }
 
     cell.innerHTML = `
       ${
@@ -2929,11 +3014,9 @@ function renderLevelMap(){
         "click",
         () => selectLevel(i)
       );
-
     }
 
     grid.appendChild(cell);
-
   }
 
   $("mapStars").textContent =
@@ -2941,7 +3024,6 @@ function renderLevelMap(){
 
   $("mapUnlocked").textContent =
     unlockedLevel;
-
 }
 
 function openLevels(){
@@ -2950,14 +3032,12 @@ function openLevels(){
 
   $("levelsModal")
     .classList.add("show");
-
 }
 
 function closeLevels(){
 
   $("levelsModal")
     .classList.remove("show");
-
 }
 
 function selectLevel(target){
@@ -2971,7 +3051,6 @@ function selectLevel(target){
     );
 
     return;
-
   }
 
   level = target;
@@ -2981,7 +3060,6 @@ function selectLevel(target){
   closeLevels();
 
   showStartModal();
-
 }
 
 /* =========================================================
@@ -3029,9 +3107,7 @@ function confetti(){
       () => piece.remove(),
       2300
     );
-
   }
-
 }
 
 /* =========================================================
@@ -3142,10 +3218,8 @@ document
           button.dataset.cost || 0
         )
       );
-
     }
   );
-
 });
 
 [
@@ -3163,12 +3237,9 @@ document
         this.classList.remove(
           "show"
         );
-
       }
-
     }
   );
-
 });
 
 /* =========================================================
@@ -3179,7 +3250,7 @@ applyTheme();
 
 updateStats();
 
-loadLevel();
+showStartModal();
 
 </script>
 
