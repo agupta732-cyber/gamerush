@@ -848,18 +848,20 @@ button{
 
 /* =========================================================
    COLOR FLOW
-   100 LEVEL VERSION
+   200 LEVEL VERSION
    ========================================================= */
 
 const SAVE = "cf_release_v2_";
 
 const CAPACITY = 4;
 
+
 /*
   UPDATED:
-  The game now contains 100 levels.
+  The game now contains 200 levels.
 */
-const MAX_LEVELS = 100;
+
+const MAX_LEVELS = 200;
 
 
 const COLORS = [
@@ -1074,8 +1076,9 @@ function getColorCount(l){
 
 /*
   UPDATED:
-
-  Levels 51-100 are now called MASTER.
+  Levels 51-100 = MASTER
+  Levels 101-150 = EXTREME
+  Levels 151-200 = ULTIMATE
 */
 
 function getDifficulty(l){
@@ -1098,14 +1101,19 @@ function getDifficulty(l){
   if(l <= 50)
     return "Expert";
 
-  return "Master";
+  if(l <= 100)
+    return "Master";
+
+  if(l <= 150)
+    return "Extreme";
+
+  return "Ultimate";
 }
 
 
 /*
   UPDATED:
-
-  Levels 51-100 receive a stronger scramble.
+  Stronger scrambling for levels 51-200.
 */
 
 function getScrambleSteps(l){
@@ -1128,11 +1136,13 @@ function getScrambleSteps(l){
   if(l <= 50)
     return 150 + (l-35) * 6;
 
-  /*
-    MASTER LEVELS 51-100
-  */
+  if(l <= 100)
+    return 240 + (l-50) * 4;
 
-  return 240 + (l-50) * 4;
+  if(l <= 150)
+    return 440 + (l-100) * 4;
+
+  return 650 + (l-150) * 5;
 }
 
 
@@ -1571,6 +1581,30 @@ function generateLevel(){
       score += 50;
     }
 
+    /*
+      Extra difficulty for Extreme levels.
+    */
+
+    if(
+      level >= 101 &&
+      stats.transitions >= 28
+    ){
+
+      score += 60;
+    }
+
+    /*
+      Extra difficulty for Ultimate levels.
+    */
+
+    if(
+      level >= 151 &&
+      stats.transitions >= 32
+    ){
+
+      score += 75;
+    }
+
     score +=
       rng()*5;
 
@@ -1751,8 +1785,7 @@ function updateStats(){
 
   /*
     UPDATED:
-
-    Progress is now calculated against 100 levels.
+    Progress is now calculated against 200 levels.
   */
 
   const progress =
@@ -2522,7 +2555,13 @@ function loadLevel(
         : level <= 50
         ? "Expert puzzles. Every move matters."
 
-        : "Master-level puzzles. Every move matters.";
+        : level <= 100
+        ? "Master-level puzzles. Every move matters."
+
+        : level <= 150
+        ? "Extreme puzzles. One wrong move can change everything."
+
+        : "Ultimate puzzles. Only the best players will finish them.";
 
 
     openModal(
@@ -2540,8 +2579,7 @@ function nextLevel(){
 
   /*
     UPDATED:
-
-    The final level is now 100.
+    The final level is now 200.
   */
 
   if(
@@ -2549,7 +2587,7 @@ function nextLevel(){
   ){
 
     showToast(
-      "You completed all 100 levels! 🎉"
+      "You completed all 200 levels! 🎉"
     );
 
     closeModal(
@@ -2598,9 +2636,9 @@ function buildLevelMap(){
 
 
   /*
-    MAX_LEVELS is now 100,
+    MAX_LEVELS is now 200,
     so this automatically creates
-    Level 1 through Level 100.
+    Level 1 through Level 200.
   */
 
   for(
