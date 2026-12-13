@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Block Blast: Color Quest – Free Puzzle Game | GameRush</title>
+<meta name="description" content="Play Block Blast: Color Quest, an original free block puzzle game by GameRush. Place colorful blocks, clear rows and columns, build combos and beat your high score.">
+<meta name="theme-color" content="#172554">
+<link rel="canonical" href="https://agupta732-cyber.github.io/gamerush/block-blast.html">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#071126;color:#f8fafc;font-family:Arial,Helvetica,sans-serif;min-height:100%}
+body{display:flex;justify-content:center}
+button{font:inherit}
+.app{width:100%;max-width:560px;min-height:100vh;padding:12px 12px 24px;background:linear-gradient(180deg,#0b1735,#071126)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 12px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.2px}
+.brand span{color:#60a5fa}
+.iconbtn{border:0;border-radius:12px;background:#172554;color:#fff;width:42px;height:42px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#111d3a;border:1px solid #22345f;border-radius:14px;padding:9px 5px;text-align:center}
+.stat small{display:block;color:#94a3b8;font-size:10px;margin-bottom:4px}
+.stat b{font-size:15px}
+.levelbar{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 10px;color:#cbd5e1;font-size:13px}
+.progress{height:7px;background:#172554;border-radius:99px;overflow:hidden;margin:0 2px 14px}
+.progress i{display:block;height:100%;width:5%;background:#60a5fa;border-radius:99px;transition:width .25s}
+.gamecard{background:#0f1b36;border:1px solid #263b6b;border-radius:22px;padding:12px;box-shadow:0 14px 35px rgba(0,0,0,.28)}
+.board{width:min(94vw,500px);aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;background:#08132b;padding:6px;border-radius:15px;touch-action:none}
+.cell{background:#162544;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:transform .08s,background .12s}
+.cell.filled{box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.35)}
+.cell.preview{outline:2px solid rgba(255,255,255,.45);filter:brightness(1.12)}
+.cell.bad{background:#7f1d1d!important}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.ctrl{border:0;border-radius:12px;background:#172554;color:#fff;padding:10px 5px;cursor:pointer;font-weight:700;font-size:12px}
+.ctrl:active,.piece:active{transform:scale(.97)}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.piece{min-height:90px;background:#0b1730;border:1px solid #22345f;border-radius:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
+.piece.selected{border-color:#60a5fa;box-shadow:0 0 0 2px rgba(96,165,250,.22)}
+.shape{display:grid;gap:3px}
+.mini{width:18px;height:18px;border-radius:4px}
+.hint{min-height:20px;text-align:center;color:#94a3b8;font-size:12px;margin-top:9px}
+.overlay{position:fixed;inset:0;background:rgba(2,6,23,.82);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal{width:min(94vw,420px);background:#101d3d;border:1px solid #2b4276;border-radius:22px;padding:22px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.5)}
+.modal h2{margin:0 0 8px;font-size:25px}
+.modal p{color:#cbd5e1;line-height:1.5;font-size:14px}
+.primary{border:0;border-radius:13px;background:#2563eb;color:#fff;padding:12px 20px;font-weight:800;cursor:pointer}
+.secondary{border:0;border-radius:13px;background:#172554;color:#fff;padding:11px 18px;font-weight:700;cursor:pointer;margin-left:7px}
+.hidden{display:none!important}
+.badge{display:inline-block;padding:5px 9px;border-radius:99px;background:#172554;color:#93c5fd;font-size:11px;font-weight:800}
+@media(max-width:380px){
+  .board{gap:3px;padding:5px}.pieces{gap:6px}.piece{min-height:78px}.mini{width:15px;height:15px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">Game<span>Rush</span> • Block Blast</div>
+  <button class="iconbtn" id="soundBtn" aria-label="Sound">🔊</button>
+</header>
+
+<div class="stats">
+  <div class="stat"><small>SCORE</small><b id="score">0</b></div>
+  <div class="stat"><small>BEST</small><b id="best">0</b></div>
+  <div class="stat"><small>COINS</small><b id="coins">0</b></div>
+  <div class="stat"><small>COMBO</small><b id="combo">0</b></div>
+</div>
+
+<div class="levelbar">
+  <span>Level <b id="level">1</b> / 200</span>
+  <span class="badge" id="difficulty">Easy</span>
+</div>
+<div class="progress"><i id="progress"></i></div>
+
+<div class="gamecard">
+  <div class="board" id="board"></div>
+  <div class="hint" id="hint">Select a block, then tap a starting cell.</div>
+  <div class="pieces" id="pieces"></div>
+  <div class="controls">
+    <button class="ctrl" id="undoBtn">↩ Undo</button>
+    <button class="ctrl" id="hintBtn">💡 Hint</button>
+    <button class="ctrl" id="restartBtn">🔄 Restart</button>
+    <button class="ctrl" id="levelBtn">📋 Levels</button>
+  </div>
+</div>
+</div>
+
+<div class="overlay" id="startModal">
+  <div class="modal">
+    <h2>🧩 Block Blast: Color Quest</h2>
+    <p>Place the colorful blocks on the 10×10 board. Complete full rows or columns to clear them. Build combos and beat your best score.</p>
+    <button class="primary" id="startBtn">Start Game</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="winModal">
+  <div class="modal">
+    <h2 id="winTitle">Level Complete! 🎉</h2>
+    <p id="winText"></p>
+    <button class="primary" id="nextBtn">Next Level</button>
+    <button class="secondary" id="closeWinBtn">Keep Playing</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="levelsModal">
+  <div class="modal">
+    <h2>Levels</h2>
+    <p>Complete levels in order to unlock the next challenge.</p>
+    <div id="levelList" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:55vh;overflow:auto;margin:12px 0"></div>
+    <button class="primary" id="closeLevelsBtn">Close</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const SAVE="gamerush_block_blast_v1_";
+const MAX_LEVELS=200;
+const SIZE=10;
+
+const COLORS=["#ef4444","#22c55e","#3b82f6","#f59e0b","#a855f7","#06b6d4","#ec4899","#84cc16"];
+const SHAPES=[
+ [[1]], [[1,1]], [[1,1,1]], [[1,1,1,1]],
+ [[1],[1]], [[1],[1],[1]], [[1,1],[1,1]],
+ [[1,1,1],[0,1,0]], [[1,0],[1,1]], [[0,1],[1,1]],
+ [[1,1,1],[1,0,0]], [[1,1,1],[0,0,1]],
+ [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]],
+ [[1,1,0],[0,1,1]], [[0,1,1],[1,1,0]],
+ [[1,0],[1,1],[0,1]], [[0,1],[1,1],[1,0]],
+ [[1,1,1],[1,1,1]], [[1,1,1],[1,0,1]],
+ [[1,1,1],[0,1,0],[0,1,0]],
+ [[1,0],[1,0],[1,1]], [[0,1],[0,1],[1,1]]
+];
+
+let board=Array.from({length:SIZE},()=>Array(SIZE).fill(null));
+let pieces=[];
+let selected=-1;
+let score=Number(localStorage.getItem(SAVE+"score"))||0;
+let best=Number(localStorage.getItem(SAVE+"best"))||0;
+let coins=Number(localStorage.getItem(SAVE+"coins"))||0;
+let combo=0;
+let level=Number(localStorage.getItem(SAVE+"level"))||1;
+let unlocked=Number(localStorage.getItem(SAVE+"unlocked"))||1;
+let sound=localStorage.getItem(SAVE+"sound")!=="off";
+let history=[];
+let audioCtx=null;
+
+const $=id=>document.getElementById(id);
+
+function save(){
+  localStorage.setItem(SAVE+"score",score);
+  localStorage.setItem(SAVE+"best",best);
+  localStorage.setItem(SAVE+"coins",coins);
+  localStorage.setItem(SAVE+"level",level);
+  localStorage.setItem(SAVE+"unlocked",unlocked);
+  localStorage.setItem(SAVE+"sound",sound?"on":"off");
+}
+function beep(freq=440,duration=.06){
+  if(!sound)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.frequency.value=freq;o.type="sine";g.gain.value=.035;
+    o.connect(g);g.connect(audioCtx.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+    o.stop(audioCtx.currentTime+duration);
+  }catch(e){}
+}
+function rand(n){return Math.floor(Math.random()*n)}
+function difficultyName(l){
+  if(l<=20)return "Easy";
+  if(l<=50)return "Normal";
+  if(l<=90)return "Hard";
+  if(l<=130)return "Expert";
+  if(l<=170)return "Master";
+  return "Legend";
+}
+function updateUI(){
+  $("score").textContent=score.toLocaleString();
+  $("best").textContent=best.toLocaleString();
+  $("coins").textContent=coins.toLocaleString();
+  $("combo").textContent=combo;
+  $("level").textContent=level;
+  $("difficulty").textContent=difficultyName(level);
+  $("progress").style.width=(level/MAX_LEVELS*100)+"%";
+  $("soundBtn").textContent=sound?"🔊":"🔇";
+}
+function cloneBoard(){return board.map(r=>r.slice())}
+function restore(b){board=b.map(r=>r.slice());renderBoard()}
+
+function randomShape(){
+  const pool=SHAPES.filter(s=>{
+    const cells=s.flat().reduce((a,v)=>a+v,0);
+    if(level<15)return cells<=5;
+    if(level<50)return cells<=7;
+    return true;
+  });
+  return pool[rand(pool.length)];
+}
+function makePiece(){
+  return {shape:randomShape(),color:COLORS[rand(COLORS.length)]};
+}
+function newPieces(){
+  pieces=[makePiece(),makePiece(),makePiece()];
+  selected=-1;
+  renderPieces();
+}
+function renderBoard(){
+  const el=$("board");el.innerHTML="";
+  for(let r=0;r<SIZE;r++){
+    for(let c=0;c<SIZE;c++){
+      const d=document.createElement("div");
+      d.className="cell";
+      if(board[r][c]){d.classList.add("filled");d.style.background=board[r][c]}
+      d.dataset.r=r;d.dataset.c=c;
+      d.addEventListener("pointerdown",e=>{
+        e.preventDefault();
+        if(selected>=0)placeAt(r,c);
+      });
+      el.appendChild(d);
+    }
+  }
+}
+function renderPieces(){
+  const el=$("pieces");el.innerHTML="";
+  pieces.forEach((p,i)=>{
+    const box=document.createElement("div");
+    box.className="piece"+(selected===i?" selected":"");
+    box.addEventListener("pointerdown",e=>{
+      e.preventDefault();
+      if(!p)return;
+      selected=selected===i?-1:i;
+      $("hint").textContent=selected>=0?"Now tap where you want to place it.":"Select a block, then tap a starting cell.";
+      renderPieces();
+    });
+    if(p){
+      const sh=document.createElement("div");
+      sh.className="shape";
+      sh.style.gridTemplateColumns=`repeat(${p.shape[0].length,18px)`;
+      p.shape.forEach(row=>row.forEach(v=>{
+        const x=document.createElement("div");
+        x.className="mini";
+        x.style.background=v?p.color:"transparent";
+        sh.appendChild(x);
+      }));
+      box.appendChild(sh);
+    }
+    el.appendChild(box);
+  });
+}
+function cellsOf(shape,r,c){
+  const out=[];
+  for(let y=0;y<shape.length;y++){
+    for(let x=0;x<shape[y].length;x++){
+      if(shape[y][x])out.push([r+y,c+x]);
+    }
+  }
+  return out;
+}
+function canPlace(shape,r,c){
+  const cells=cellsOf(shape,r,c);
+  if(!cells.length)return false;
+  return cells.every(([y,x])=>y>=0&&y<SIZE&&x>=0&&x<SIZE&&!board[y][x]);
+}
+function flashPreview(r,c,ok){
+  document.querySelectorAll(".cell.preview,.cell.bad").forEach(x=>x.classList.remove("preview","bad"));
+  if(selected<0||!pieces[selected])return;
+  const shape=pieces[selected].shape;
+  cellsOf(shape,r,c).forEach(([y,x])=>{
+    if(y>=0&&y<SIZE&&x>=0&&x<SIZE){
+      const d=document.querySelector(`.cell[data-r="${y}"][data-c="${x}"]`);
+      if(d)d.classList.add(ok?"preview":"bad");
+    }
+  });
+}
+function placeAt(r,c){
+  if(selected<0||!pieces[selected])return;
+  const p=pieces[selected];
+  if(!canPlace(p.shape,r,c)){
+    flashPreview(r,c,false);beep(160,.09);
+    $("hint").textContent="That block doesn't fit there.";
+    setTimeout(()=>{$("hint").textContent="Select a block, then tap a starting cell.";flashPreview(-1,-1,true)},700);
+    return;
+  }
+  history.push({board:cloneBoard(),pieces:pieces.map(x=>x?{shape:x.shape,color:x.color}:null),score,coins,combo});
+  cellsOf(p.shape,r,c).forEach(([y,x])=>board[y][x]=p.color);
+  pieces[selected]=null;
+  selected=-1;
+  $("hint").textContent="Nice move!";
+  beep(520,.07);
+  const cleared=clearLines();
+  if(cleared>0){
+    const gained=cleared*100+Math.max(0,combo)*25;
+    score+=gained;
+    coins+=cleared*5+Math.max(0,combo-1);
+    combo++;
+    if(cleared>=2)beep(760,.12);
+  }else{
+    combo=0;
+    score+=5;
+  }
+  if(score>best)best=score;
+  if(pieces.every(x=>!x))newPieces();
+  else renderPieces();
+  renderBoard();updateUI();save();
+  if(!hasAnyMove()){
+    setTimeout(gameOver,180);
+  }
+}
+function clearLines(){
+  const rows=[],cols=[];
+  for(let r=0;r<SIZE;r++)if(board[r].every(Boolean))rows.push(r);
+  for(let c=0;c<SIZE;c++)if(board.every(row=>row[c]))cols.push(c);
+  if(!rows.length&&!cols.length)return 0;
+  rows.forEach(r=>{for(let c=0;c<SIZE;c++)board[r][c]=null});
+  cols.forEach(c=>{for(let r=0;r<SIZE;r++)board[r][c]=null});
+  return rows.length+cols.length;
+}
+function hasAnyMove(){
+  for(const p of pieces)if(p){
+    for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(canPlace(p.shape,r,c))return true;
+  }
+  return false;
+}
+function undo(){
+  const h=history.pop();
+  if(!h){$("hint").textContent="Nothing to undo yet.";return}
+  board=h.board;pieces=h.pieces;score=h.score;coins=h.coins;combo=h.combo;
+  selected=-1;renderBoard();renderPieces();updateUI();save();beep(330,.07);
+}
+function restart(){
+  history=[];board=Array.from({length:SIZE},()=>Array(SIZE).fill(null));newPieces();
+  combo=0;renderBoard();updateUI();$("hint").textContent="New board ready.";
+}
+function hint(){
+  for(let i=0;i<pieces.length;i++)if(pieces[i]){
+    for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+      if(canPlace(pieces[i].shape,r,c)){
+        selected=i;renderPieces();flashPreview(r,c,true);
+        $("hint").textContent="Hint: this block fits at a highlighted position.";
+        beep(660,.1);return;
+      }
+    }
+  }
+  $("hint").textContent="No available move. Try Undo or restart.";
+}
+function gameOver(){
+  $("winTitle").textContent="Board Full! 💥";
+  $("winText").textContent=`Final score: ${score.toLocaleString()}. Clear the board and try again.`;
+  $("nextBtn").textContent="Restart";
+  $("nextBtn").onclick=()=>{$("winModal").classList.add("hidden");restart()};
+  $("winModal").classList.remove("hidden");
+}
+function levelComplete(){
+  coins+=20+Math.min(50,level);
+  if(level<MAX_LEVELS){
+    level++;
+    if(level>unlocked)unlocked=level;
+  }
+  save();updateUI();
+  $("winTitle").textContent=level===MAX_LEVELS?"🎉 200 Levels Complete!":"Level Complete! 🎉";
+  $("winText").textContent=level===MAX_LEVELS
+    ?"Amazing! You completed all 200 Color Quest levels."
+    :`Great work! You unlocked Level ${level}.`;
+  $("nextBtn").textContent=level===MAX_LEVELS?"Play Again":"Next Level";
+  $("nextBtn").onclick=()=>{
+    $("winModal").classList.add("hidden");
+    restart();renderBoard();
+  };
+  $("winModal").classList.remove("hidden");
+}
+function checkProgress(){
+  // Every 10 successful line-clearing turns, reward a progression check.
+  const target=level*250;
+  if(score>=target && level<unlocked+1 && level<MAX_LEVELS)levelComplete();
+}
+function openLevels(){
+  const list=$("levelList");list.innerHTML="";
+  for(let i=1;i<=MAX_LEVELS;i++){
+    const b=document.createElement("button");
+    b.textContent=i<=unlocked?i:"🔒";
+    b.style.border="0";b.style.borderRadius="9px";b.style.padding="9px 2px";
+    b.style.background=i<=unlocked?"#2563eb":"#172554";
+    b.style.color="#fff";b.style.fontWeight="800";b.style.cursor=i<=unlocked?"pointer":"default";
+    if(i<=unlocked)b.onclick=()=>{level=i;$("levelsModal").classList.add("hidden");restart();updateUI();save()};
+    list.appendChild(b);
+  }
+  $("levelsModal").classList.remove("hidden");
+}
+$("startBtn").onclick=()=>{$("startModal").classList.add("hidden");restart()};
+$("undoBtn").onclick=undo;
+$("hintBtn").onclick=hint;
+$("restartBtn").onclick=restart;
+$("levelBtn").onclick=openLevels;
+$("closeLevelsBtn").onclick=()=>$("levelsModal").classList.add("hidden");
+$("closeWinBtn").onclick=()=>$("winModal").classList.add("hidden");
+$("soundBtn").onclick=()=>{sound=!sound;updateUI();save();if(sound)beep(500,.06)};
+
+board=Array.from({length:SIZE},()=>Array(SIZE).fill(null));
+newPieces();renderBoard();updateUI();
+</script>
+</body>
+</html>
