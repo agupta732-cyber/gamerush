@@ -236,7 +236,7 @@ function renderPieces(){
     if(p){
       const sh=document.createElement("div");
       sh.className="shape";
-      sh.style.gridTemplateColumns=`repeat(${p.shape[0].length,18px)`;
+      sh.style.gridTemplateColumns=`repeat(${p.shape[0].length},18px)`;
       p.shape.forEach(row=>row.forEach(v=>{
         const x=document.createElement("div");
         x.className="mini";
