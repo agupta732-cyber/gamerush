@@ -9,7 +9,15 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
+app.use((req, res, next) => {
+  if (req.path.endsWith('/sw.js')) {
+    res.setHeader('Service-Worker-Allowed', '/');
+  }
+  next();
+});
+
 app.use(express.static(__dirname, { extensions: ['html'] }));
+app.use('/gamerush', express.static(__dirname, { extensions: ['html'] }));
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));

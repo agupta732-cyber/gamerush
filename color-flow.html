@@ -12,9 +12,10 @@ content="Play Color Flow: Sort & Match, a challenging free color sorting puzzle 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Color Flow">
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>  
 *{  
   box-sizing:border-box;  
@@ -93,6 +94,10 @@ button{
 .mute-pill.muted{
   border-color:rgba(248,113,113,.38);
   color:#fca5a5;
+}
+
+.mute-pill[hidden]{
+  display:none;
 }
 
 .back{  
@@ -872,6 +877,7 @@ button{
   <div class="topbar-inner">  
     <div class="brand">Game<span>Rush</span></div>
     <div class="topbar-actions">
+      <button class="mute-pill" id="installBtn" type="button" hidden aria-label="Install app">📲 Install</button>
       <button class="mute-pill" id="topSoundBtn" type="button" aria-label="Toggle sound">🔊 Sound</button>
       <a class="back" href="index.html">← Games</a>
     </div>
@@ -4037,9 +4043,53 @@ loadLevel(true);
 
 if("serviceWorker" in navigator){
   window.addEventListener("load", ()=>{
-    navigator.serviceWorker.register("/sw.js").catch(()=>{});
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
   });
 }
+
+(function setupPWAInstall(){
+  const installBtn = $("installBtn");
+  if(!installBtn) return;
+
+  let deferredPrompt = null;
+  const isStandalone =
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent || "");
+
+  if(isIOS && !isStandalone){
+    installBtn.hidden = false;
+  }
+
+  window.addEventListener("beforeinstallprompt", (e)=>{
+    e.preventDefault();
+    deferredPrompt = e;
+    if(!isStandalone) installBtn.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", ()=>{
+    deferredPrompt = null;
+    installBtn.hidden = true;
+    showToast("Color Flow installed!");
+  });
+
+  installBtn.addEventListener("click", async ()=>{
+    playSound("click");
+    if(deferredPrompt){
+      await deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if(choice && choice.outcome === "accepted"){
+        installBtn.hidden = true;
+      }
+      deferredPrompt = null;
+    }else if(isIOS){
+      showToast("Tap Share → Add to Home Screen to install");
+    }
+  });
+
+  window.addEventListener("offline", ()=> showToast("Offline mode · Cached game ready"));
+  window.addEventListener("online", ()=> showToast("Back online"));
+})();
   
 </script>  </body>  
 </html>  
