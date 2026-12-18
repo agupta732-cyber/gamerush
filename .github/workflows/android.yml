@@ -38,22 +38,31 @@ jobs:
             "name": "Color Flow: Sort & Match",
             "launcherName": "Color Flow",
             "display": "standalone",
+            "themeColor": "#172554",
+            "themeColorDark": "#172554",
+            "navigationColor": "#172554",
+            "navigationColorDark": "#172554",
+            "navigationDividerColor": "#172554",
+            "navigationDividerColorDark": "#172554",
+            "backgroundColor": "#FFFFFF",
+            "enableNotifications": false,
+            "enableSiteSettingsShortcut": true,
             "startUrl": "/gamerush/color-flow.html",
-            "webManifestUrl": "https://agupta732-cyber.github.io/gamerush/manifest.json",
-            "themeColor": "#ffffff",
-            "themeColorDark": "#ffffff",
-            "navigationColor": "#ffffff",
-            "navigationColorDark": "#ffffff",
-            "navigationDividerColor": "#ffffff",
-            "orientation": "portrait",
-            "minSdkVersion": 24,
+            "iconUrl": "https://agupta732-cyber.github.io/gamerush/icon-512.png",
+            "maskableIconUrl": "https://agupta732-cyber.github.io/gamerush/icon-maskable-512.png",
+            "splashScreenFadeOutDuration": 300,
             "signingKey": {
               "path": "colorflow-upload-key.p12",
               "alias": "key0"
             },
             "appVersion": "1.0.1",
             "appVersionCode": 3,
-            "splashScreenFadeOutDuration": 300
+            "webManifestUrl": "https://agupta732-cyber.github.io/gamerush/manifest.json",
+            "fallbackType": "customtabs",
+            "orientation": "portrait",
+            "minSdkVersion": 24,
+            "shortcuts": [],
+            "features": {}
           }
           EOF
 
@@ -76,4 +85,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: color-flow-aab
-          path: "app-release-bundle.aab"
+          path: "**/*.aab"
