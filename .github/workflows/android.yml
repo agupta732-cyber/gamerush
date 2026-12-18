@@ -12,15 +12,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install Bubblewrap
         run: npm install -g @bubblewrap/cli
@@ -29,9 +29,37 @@ jobs:
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > colorflow-upload-key.p12
 
-      - name: Create Android project
+      - name: Create TWA manifest
         run: |
-          printf '\n\n\n\n\n\n\n\n\n\n' | bubblewrap init --manifest="https://agupta732-cyber.github.io/gamerush/manifest.json"
+          cat > twa-manifest.json <<'EOF'
+          {
+            "packageId": "com.gamerush.colorflow",
+            "host": "agupta732-cyber.github.io",
+            "name": "Color Flow: Sort & Match",
+            "launcherName": "Color Flow",
+            "display": "standalone",
+            "startUrl": "/gamerush/color-flow.html",
+            "webManifestUrl": "https://agupta732-cyber.github.io/gamerush/manifest.json",
+            "themeColor": "#ffffff",
+            "themeColorDark": "#ffffff",
+            "navigationColor": "#ffffff",
+            "navigationColorDark": "#ffffff",
+            "navigationDividerColor": "#ffffff",
+            "orientation": "portrait",
+            "minSdkVersion": 24,
+            "signingKey": {
+              "path": "colorflow-upload-key.p12",
+              "alias": "key0"
+            },
+            "appVersion": "1.0.1",
+            "appVersionCode": 3,
+            "splashScreenFadeOutDuration": 300
+          }
+          EOF
+
+      - name: Generate Android project
+        run: |
+          bubblewrap update --manifest=.
 
       - name: Build signed AAB
         env:
@@ -39,6 +67,7 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           bubblewrap build \
+            --manifest=. \
             --skipPwaValidation \
             --signingKeyPath="colorflow-upload-key.p12" \
             --signingKeyAlias="key0"
@@ -47,4 +76,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: color-flow-aab
-          path: "**/*.aab"
+          path: "app-release-bundle.aab"
