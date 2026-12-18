@@ -7,10 +7,19 @@ content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 content="Play Color Flow: Sort & Match, a challenging free color sorting puzzle game by GameRush. Solve progressively harder levels, earn coins and build your streak.">
 
 <meta name="robots" content="index,follow">  <link rel="canonical"  
-      href="https://agupta732-cyber.github.io/gamerush/color-flow.html">  <meta name="theme-color" content="#172554">  <style>  
+      href="https://agupta732-cyber.github.io/gamerush/color-flow.html">  <meta name="theme-color" content="#172554">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Color Flow">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>  
 *{  
   box-sizing:border-box;  
   -webkit-tap-highlight-color:transparent;  
+  touch-action:manipulation;
 }  
   
 html,body{  
@@ -59,6 +68,33 @@ button{
   color:#60a5fa;  
 }  
   
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.mute-pill{
+  border:1px solid rgba(148,163,184,.22);
+  background:rgba(16,28,48,.9);
+  color:#e2e8f0;
+  border-radius:999px;
+  padding:6px 11px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .12s ease, background .18s ease, border-color .18s ease;
+}
+
+.mute-pill:active{
+  transform:scale(.94);
+}
+
+.mute-pill.muted{
+  border-color:rgba(248,113,113,.38);
+  color:#fca5a5;
+}
+
 .back{  
   color:#cbd5e1;  
   text-decoration:none;  
@@ -98,18 +134,26 @@ button{
 }  
   
 .stat{  
-  background:linear-gradient(180deg,#101f35,#0b1729);  
-  border:1px solid rgba(148,163,184,.15);  
-  border-radius:15px;  
+  background:linear-gradient(180deg,rgba(22,38,64,.95),rgba(11,23,41,.98));  
+  border:1px solid rgba(148,163,184,.16);  
+  border-top-color:rgba(148,163,184,.28);
+  border-radius:16px;  
   padding:12px 8px;  
   text-align:center;  
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
 }  
   
 .stat strong{  
   display:block;  
   font-size:20px;  
   margin-bottom:3px;  
+  font-variant-numeric:tabular-nums;
 }  
+
+.stat:nth-child(1) strong{color:#fde68a;}
+.stat:nth-child(2) strong{color:#fdba74;}
+.stat:nth-child(3) strong{color:#93c5fd;}
+.stat:nth-child(4) strong{color:#6ee7b7;}
   
 .stat span{  
   color:#94a3b8;  
@@ -120,38 +164,44 @@ button{
   max-width:980px;  
   margin:auto;  
   background:  
-    radial-gradient(circle at top,#142b4a 0,#0b1729 42%,#07111f 100%);  
-  border:1px solid rgba(96,165,250,.18);  
-  border-radius:24px;  
-  padding:18px;  
-  box-shadow:0 20px 60px rgba(0,0,0,.35);  
+    radial-gradient(circle at 50% -10%,rgba(56,189,248,.16) 0,transparent 48%),
+    radial-gradient(circle at top,#163156 0,#0b1729 46%,#07111f 100%);  
+  border:1px solid rgba(96,165,250,.22);  
+  border-top-color:rgba(147,197,253,.32);
+  border-radius:26px;  
+  padding:20px;  
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 24px 64px rgba(0,0,0,.42);  
 }  
   
 .level-head{  
   display:flex;  
   justify-content:space-between;  
-  align-items:end;  
+  align-items:center;  
   gap:12px;  
-  margin-bottom:9px;  
+  margin-bottom:10px;  
 }  
   
 .level-title{  
   font-size:25px;  
   font-weight:900;  
+  letter-spacing:-.3px;
 }  
   
 .difficulty{  
-  padding:6px 10px;  
+  padding:6px 12px;  
   border-radius:999px;  
-  background:#172554;  
-  color:#bfdbfe;  
+  background:rgba(30,58,138,.75);  
+  border:1px solid rgba(96,165,250,.32);
+  color:#dbeafe;  
   font-size:12px;  
   font-weight:800;  
+  box-shadow:0 4px 12px rgba(37,99,235,.22);
 }  
   
 .progress{  
-  height:7px;  
-  background:#172033;  
+  height:8px;  
+  background:rgba(15,23,42,.9);  
+  border:1px solid rgba(148,163,184,.12);
   border-radius:99px;  
   overflow:hidden;  
   margin-bottom:14px;  
@@ -161,12 +211,13 @@ button{
   height:100%;  
   width:0;  
   background:linear-gradient(90deg,#38bdf8,#818cf8,#ec4899);  
-  transition:.3s;  
+  box-shadow:0 0 12px rgba(56,189,248,.45);
+  transition:.35s cubic-bezier(.22,1,.36,1);  
 }  
   
 .instruction{  
   text-align:center;  
-  color:#94a3b8;  
+  color:#cbd5e1;  
   font-size:14px;  
   min-height:21px;  
   margin-bottom:16px;  
@@ -175,32 +226,43 @@ button{
 .board{  
   display:grid;  
   grid-template-columns:repeat(10,minmax(55px,1fr));  
-  gap:12px;  
+  gap:14px 12px;  
   align-items:end;  
   justify-items:center;  
-  padding:14px 4px 22px;  
+  padding:18px 8px 24px;  
+  border-radius:20px;
+  background:rgba(4,10,20,.38);
+  border:1px solid rgba(148,163,184,.08);
+  margin-bottom:14px;
 }  
+
+.board.cols-6{
+  grid-template-columns:repeat(6,minmax(58px,1fr));
+}
   
 .tube{  
   width:58px;  
   height:190px;  
   position:relative;  
-  border:2px solid rgba(186,230,253,.35);  
+  border:2px solid rgba(186,230,253,.38);  
   border-top:0;  
-  border-radius:0 0 25px 25px;  
+  border-radius:0 0 26px 26px;  
   background:linear-gradient(90deg,  
-    rgba(255,255,255,.03),  
-    rgba(125,211,252,.09),  
-    rgba(255,255,255,.02));  
+    rgba(255,255,255,.04) 0%,
+    rgba(255,255,255,.15) 16%,
+    rgba(125,211,252,.07) 48%,
+    rgba(255,255,255,.03) 84%,
+    rgba(255,255,255,.09) 100%);  
   box-shadow:  
-    inset 0 0 18px rgba(125,211,252,.06),  
-    0 7px 22px rgba(0,0,0,.2);  
+    inset 0 -10px 18px rgba(15,23,42,.35),
+    inset 0 0 18px rgba(125,211,252,.08),  
+    0 10px 24px rgba(0,0,0,.28);  
   display:flex;  
   flex-direction:column-reverse;  
   justify-content:flex-start;  
   padding:6px;  
   cursor:pointer;  
-  transition:.15s;  
+  transition:transform .22s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .22s ease;  
 }  
   
 .tube::before{  
@@ -210,9 +272,10 @@ button{
   left:-2px;  
   right:-2px;  
   height:10px;  
-  border:2px solid rgba(186,230,253,.35);  
+  border:2px solid rgba(186,230,253,.4);  
   border-bottom:0;  
   border-radius:10px 10px 0 0;  
+  transition:border-color .2s ease;
 }  
   
 .tube:hover{  
@@ -226,18 +289,148 @@ button{
     0 0 0 3px rgba(96,165,250,.14),  
     0 0 28px rgba(59,130,246,.35);  
 }  
+
+.tube.selected::before{
+  border-color:#60a5fa;
+}
+
+.tube.completed{
+  border-color:rgba(52,211,153,.7);
+  box-shadow:
+    inset 0 0 20px rgba(52,211,153,.14),
+    0 0 22px rgba(52,211,153,.24);
+}
+
+.tube.completed::before{
+  border-color:rgba(52,211,153,.7);
+}
+
+.tube.completed::after{
+  content:"✓";
+  position:absolute;
+  top:-13px;
+  right:-7px;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:#10b981;
+  color:#052e16;
+  font-size:11px;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 10px rgba(16,185,129,.45);
+  animation:badgePop .28s cubic-bezier(.34,1.56,.64,1);
+}
+
+.tube.hint-from{
+  border-color:#38bdf8;
+  box-shadow:0 0 0 3px rgba(56,189,248,.22), 0 0 24px rgba(56,189,248,.4);
+}
+
+.tube.hint-to{
+  border-color:#fbbf24;
+  animation:hintPulse .9s ease-in-out infinite;
+}
+
+.tube.shake{
+  animation:tubeShake .32s ease;
+}
+
+.tube.tapped{
+  animation:tubeTap .22s ease;
+}
+
+.tube.receiving{
+  animation:tubeReceive .28s cubic-bezier(.22,1,.36,1);
+}
+
+.tube.just-completed{
+  animation:completeFlash .55s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes tubeTap{
+  0%{transform:scale(1)}
+  45%{transform:scale(.96,1.03)}
+  100%{transform:scale(1)}
+}
+
+@keyframes tubeReceive{
+  0%{transform:translateY(0)}
+  45%{transform:translateY(3px) scale(1.02,.98)}
+  100%{transform:translateY(0) scale(1)}
+}
+
+@keyframes completeFlash{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.7), 0 0 28px rgba(52,211,153,.45)}
+  60%{box-shadow:0 0 0 10px rgba(52,211,153,0), 0 0 34px rgba(52,211,153,.6)}
+  100%{box-shadow:inset 0 0 20px rgba(52,211,153,.14), 0 0 22px rgba(52,211,153,.24)}
+}
+
+@keyframes tubeShake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+
+@keyframes hintPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(251,191,36,.18), 0 0 18px rgba(251,191,36,.35)}
+  50%{box-shadow:0 0 0 5px rgba(251,191,36,.35), 0 0 28px rgba(251,191,36,.55)}
+}
+
+@keyframes badgePop{
+  0%{transform:scale(0);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
   
 .ball{  
   width:100%;  
   aspect-ratio:1;  
   border-radius:50%;  
   margin:2px 0;  
+  background-image:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.58) 0%, rgba(255,255,255,.16) 24%, transparent 52%),
+    linear-gradient(165deg, rgba(255,255,255,.12), rgba(0,0,0,.24));
   box-shadow:  
-    inset -5px -6px 8px rgba(0,0,0,.18),  
-    inset 4px 4px 8px rgba(255,255,255,.22),  
-    0 3px 7px rgba(0,0,0,.25);  
-  transition:.18s;  
+    inset -4px -5px 8px rgba(0,0,0,.22),  
+    inset 3px 3px 6px rgba(255,255,255,.28),  
+    0 3px 8px rgba(0,0,0,.3);  
+  transition:transform .22s cubic-bezier(.22,1,.36,1), filter .2s ease, opacity .12s ease;  
+  will-change:transform;
 }  
+
+.tube.selected .ball.top-run{
+  transform:translateY(-9px) scale(1.04);
+  filter:brightness(1.1);
+}
+
+.ball.landing{
+  animation:ballLand .28s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes ballLand{
+  0%{transform:translateY(-14px) scale(.94,1.06)}
+  60%{transform:translateY(2px) scale(1.07,.92)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+
+.flying-ball{
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:120;
+  background-image:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.58) 0%, rgba(255,255,255,.16) 24%, transparent 52%),
+    linear-gradient(165deg, rgba(255,255,255,.12), rgba(0,0,0,.24));
+  box-shadow:
+    inset -4px -5px 8px rgba(0,0,0,.22),
+    inset 3px 3px 6px rgba(255,255,255,.28),
+    0 10px 22px rgba(0,0,0,.4);
+  will-change:transform;
+}
   
 .controls{  
   display:grid;  
@@ -247,19 +440,30 @@ button{
 }  
   
 .control{  
-  border:1px solid rgba(148,163,184,.18);  
-  background:#101c30;  
+  border:1px solid rgba(148,163,184,.2);  
+  background:linear-gradient(180deg,#15253f,#0e1a2e);  
   color:#e2e8f0;  
-  border-radius:12px;  
+  border-radius:14px;  
   padding:11px 7px;  
   cursor:pointer;  
   font-weight:700;  
   font-size:12px;  
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  transition:transform .12s ease, background .18s ease, border-color .18s ease;
 }  
   
 .control:hover{  
   background:#17263d;  
 }  
+
+.control:active,.primary:active,.secondary:active,.level-btn:active,.theme:active{
+  transform:scale(.96);
+}
+
+.control.muted{
+  border-color:rgba(248,113,113,.35);
+  color:#fca5a5;
+}
   
 .control:disabled{  
   opacity:.45;  
@@ -434,6 +638,129 @@ button{
   100%{opacity:0;transform:translate(-50%,-70%) scale(1)}  
 }  
   
+.modal.show .modal-card{
+  animation:modalPop .26s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes modalPop{
+  0%{opacity:0;transform:scale(.92) translateY(12px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.win-trophy{
+  font-size:46px;
+  display:inline-block;
+  animation:trophyBounce .55s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes trophyBounce{
+  0%{transform:scale(.4) rotate(-12deg)}
+  60%{transform:scale(1.18) rotate(6deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+
+.win-badge{
+  display:none;
+  margin:8px auto 2px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(251,191,36,.15);
+  border:1px solid rgba(251,191,36,.35);
+  color:#fde68a;
+  font-size:12px;
+  font-weight:800;
+  width:fit-content;
+}
+
+.win-badge.show{
+  display:inline-block;
+}
+
+.stars span{
+  display:inline-block;
+  color:#fbbf24;
+  text-shadow:0 0 14px rgba(251,191,36,.4);
+}
+
+.stars span.empty{
+  color:#334155;
+  text-shadow:none;
+}
+
+.stars span.pop{
+  animation:starPop .38s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes starPop{
+  0%{transform:scale(0) rotate(-25deg);opacity:0}
+  70%{transform:scale(1.25) rotate(6deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+.win-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:14px 0 8px;
+}
+
+.win-stat{
+  background:rgba(16,30,52,.9);
+  border:1px solid rgba(148,163,184,.16);
+  border-radius:14px;
+  padding:10px 6px;
+}
+
+.win-stat strong{
+  display:block;
+  font-size:19px;
+  color:#f8fafc;
+  font-variant-numeric:tabular-nums;
+}
+
+.win-stat:last-child strong{
+  color:#fde68a;
+}
+
+.win-stat span{
+  font-size:11px;
+  color:#94a3b8;
+}
+
+.level-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+
+.level-tab{
+  border:1px solid rgba(148,163,184,.2);
+  background:#101d31;
+  color:#cbd5e1;
+  border-radius:10px;
+  padding:8px 6px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.level-tab.active{
+  border-color:#60a5fa;
+  background:#172554;
+  color:#fff;
+}
+
+.theme.active{
+  border-color:#60a5fa;
+  background:#172554;
+  box-shadow:0 0 0 2px rgba(96,165,250,.22);
+}
+
+.theme.owned small{
+  color:#86efac;
+}
+
 .confetti{  
   position:fixed;  
   inset:0;  
@@ -444,21 +771,33 @@ button{
   
 .confetti i{  
   position:absolute;  
-  top:-15px;  
-  width:8px;  
+  top:-18px;  
+  width:9px;  
   height:14px;  
-  animation:fall 1.5s linear forwards;  
+  border-radius:2px;
+  animation:fall var(--dur,1.7s) cubic-bezier(.25,.46,.45,.94) forwards;  
 }  
   
 @keyframes fall{  
-  to{  
-    transform:translateY(110vh) rotate(700deg);  
+  0%{
+    transform:translate3d(0,0,0) rotate(0deg);
+    opacity:1;
+  }
+  100%{  
+    transform:translate3d(var(--drift,0px),108vh,0) rotate(var(--rot,700deg));  
     opacity:0;  
   }  
 }  
+
+@media (prefers-reduced-motion:reduce){
+  .tube,.ball,.modal-card,.confetti i,.stars span{
+    animation:none !important;
+    transition:none !important;
+  }
+}
   
 @media(max-width:850px){  
-  .board{  
+  .board,.board.cols-6{  
     grid-template-columns:repeat(5,1fr);  
     gap:18px 10px;  
   }  
@@ -494,11 +833,11 @@ button{
     font-size:17px;  
   }  
   
-  .board{  
+  .board,.board.cols-6{  
     grid-template-columns:repeat(4,1fr);  
     gap:20px 5px;  
-    padding-left:0;  
-    padding-right:0;  
+    padding-left:4px;  
+    padding-right:4px;  
   }  
   
   .tube{  
@@ -531,11 +870,11 @@ button{
 }  
 </style>  </head>  <body>  <header class="topbar">  
   <div class="topbar-inner">  
-    <div class="brand">Game<span>Rush</span></div>  <a class="back"  
-   href="https://agupta732-cyber.github.io/gamerush/">  
-  ← Games  
-</a>
-
+    <div class="brand">Game<span>Rush</span></div>
+    <div class="topbar-actions">
+      <button class="mute-pill" id="topSoundBtn" type="button" aria-label="Toggle sound">🔊 Sound</button>
+      <a class="back" href="index.html">← Games</a>
+    </div>
   </div>  
 </header>  <main class="wrap">  <section class="hero">  
   <h1>Color Flow</h1>    <p>  
@@ -618,11 +957,13 @@ button{
   ▶ PLAY LEVEL  
 </button>
 
-  </div>  </div>  <!-- WIN MODAL -->  <div class="modal" id="winModal">    <div class="modal-card">  <div style="font-size:40px">🎉</div>  
+  </div>  </div>  <!-- WIN MODAL -->  <div class="modal" id="winModal">    <div class="modal-card">  <div class="win-trophy">🎉</div>  
 
 <h2>Level Complete!</h2>  
 
-<p>  
+<div class="win-badge" id="winBadge"></div>
+
+<p id="winSubtitle">  
   Great job! The colors are perfectly sorted.  
 </p>  
 
@@ -630,17 +971,20 @@ button{
   ★★★  
 </div>  
 
-<p>  
-  <strong id="winMoves">0</strong> Moves  
-  <br>  
-
-  Best:  
-  <strong id="bestMoves">-</strong>  
-
-  <br>  
-
-  +<strong id="winCoins">0</strong> Coins  
-</p>  
+<div class="win-stats">
+  <div class="win-stat">
+    <strong id="winMoves">0</strong>
+    <span>Moves</span>
+  </div>
+  <div class="win-stat">
+    <strong id="bestMoves">-</strong>
+    <span>Best</span>
+  </div>
+  <div class="win-stat">
+    <strong>+<span id="winCoins">0</span></strong>
+    <span>Coins</span>
+  </div>
+</div>  
 
 <button class="primary" id="nextBtn">  
   Next Level →  
@@ -716,8 +1060,14 @@ button{
 <h2>Level Map</h2>  
 
 <p>  
-  Complete levels to unlock harder challenges.  
+  Complete levels to unlock harder challenges across 300 stages.  
 </p>  
+
+<div class="level-tabs" id="levelTabs">
+  <button class="level-tab" type="button" data-range="1">1–100</button>
+  <button class="level-tab" type="button" data-range="101">101–200</button>
+  <button class="level-tab" type="button" data-range="201">201–300</button>
+</div>
 
 <div class="level-grid" id="levelGrid"></div>  
 
@@ -731,7 +1081,7 @@ button{
   
 /* =========================================================  
    COLOR FLOW  
-   200 LEVEL VERSION  
+   300 LEVEL VERSION  
    ========================================================= */  
   
 const SAVE = "cf_release_v2_";  
@@ -741,10 +1091,10 @@ const CAPACITY = 4;
   
 /*  
   UPDATED:  
-  The game now contains 200 levels.  
+  The game now contains 300 levels.  
 */  
   
-const MAX_LEVELS = 200;  
+const MAX_LEVELS = 300;  
   
   
 const COLORS = [  
@@ -755,7 +1105,9 @@ const COLORS = [
   "#3b82f6",  
   "#8b5cf6",  
   "#ec4899",  
-  "#f97316"  
+  "#f97316",
+  "#a3e635",
+  "#e2e8f0"
 ];  
   
   
@@ -767,7 +1119,9 @@ const COLOR_NAMES = [
   "Blue",  
   "Purple",  
   "Pink",  
-  "Coral"  
+  "Coral",
+  "Lime",
+  "Pearl"
 ];  
   
   
@@ -855,6 +1209,9 @@ const restartBtn =
   
 const soundBtn =  
   $("soundBtn");  
+
+const topSoundBtn =
+  $("topSoundBtn");
   
 const toastEl =  
   $("toast");  
@@ -864,6 +1221,9 @@ const comboEl =
   
 const confettiEl =  
   $("confetti");  
+
+let winModalTimer = null;
+let celebrateToken = 0;
   
   
 /* =========================================================  
@@ -953,7 +1313,13 @@ function getColorCount(l){
   if(l <= 35)  
     return 7;  
   
-  return 8;  
+  if(l <= 230)
+    return 8;  
+
+  if(l <= 265)
+    return 9;
+
+  return 10;
 }  
   
   
@@ -962,6 +1328,9 @@ function getColorCount(l){
   Levels 51-100 = MASTER  
   Levels 101-150 = EXTREME  
   Levels 151-200 = ULTIMATE  
+  Levels 201-230 = GRANDMASTER
+  Levels 231-265 = LEGEND
+  Levels 266-300 = MYTHIC
 */  
   
 function getDifficulty(l){  
@@ -990,13 +1359,22 @@ function getDifficulty(l){
   if(l <= 150)  
     return "Extreme";  
   
-  return "Ultimate";  
+  if(l <= 200)
+    return "Ultimate";  
+
+  if(l <= 230)
+    return "Grandmaster";
+
+  if(l <= 265)
+    return "Legend";
+
+  return "Mythic";
 }  
   
   
 /*  
   UPDATED:  
-  Stronger scrambling for levels 51-200.  
+  Stronger scrambling for levels 51-300.  
 */  
   
 function getScrambleSteps(l){  
@@ -1017,15 +1395,12 @@ function getScrambleSteps(l){
     return 115 + (l-25) * 5;  
   
   if(l <= 50)  
-    return 150 + (l-35) * 6;  
+    return 95 + (l-35) * 2;  
   
-  if(l <= 100)  
-    return 240 + (l-50) * 4;  
-  
-  if(l <= 150)  
-    return 440 + (l-100) * 4;  
-  
-  return 650 + (l-150) * 5;  
+  if(l <= 200)
+    return 125 + Math.round(((l - 50) / 150) * 65);  
+
+  return 190 + Math.round(((l - 200) / 100) * 90);
 }  
   
   
@@ -1073,6 +1448,9 @@ function analyzeBoard(b){
   let transitions = 0;  
   let partial = 0;  
   let empty = 0;  
+  let runs = 0;
+  let solvedTubes = 0;
+  let bottomPairs = 0;
   
   for(const tube of b){  
   
@@ -1089,7 +1467,22 @@ function analyzeBoard(b){
   
       mixed++;  
     }  
+
+    if(
+      tube.length === CAPACITY &&
+      new Set(tube).size === 1
+    ){
+      solvedTubes++;
+    }
+
+    if(
+      tube.length >= 2 &&
+      tube[0] === tube[1]
+    ){
+      bottomPairs++;
+    }
   
+    runs++;
     for(  
       let i=1;  
       i<tube.length;  
@@ -1101,6 +1494,7 @@ function analyzeBoard(b){
       ){  
   
         transitions++;  
+        runs++;
       }  
     }  
   
@@ -1119,7 +1513,10 @@ function analyzeBoard(b){
     mixed,  
     transitions,  
     partial,  
-    empty  
+    empty,
+    runs,
+    solvedTubes,
+    bottomPairs
   };  
 }  
   
@@ -1150,6 +1547,67 @@ function isSolved(b){
   
   return true;  
 }  
+
+function isTubeSolved(tube){
+  if(tube.length !== CAPACITY) return false;
+  const c = tube[0];
+  for(let i = 1; i < tube.length; i++){
+    if(tube[i] !== c) return false;
+  }
+  return true;
+}
+
+function isBoardSolvable(startBoard, maxStates = 2500){
+  const seen = new Set();
+  const stack = [cloneBoard(startBoard)];
+  let visited = 0;
+
+  const keyOf = b => b.map(t => t.join(",")).sort().join("|");
+
+  while(stack.length && visited < maxStates){
+    const cur = stack.pop();
+    if(isSolved(cur)) return true;
+    const k = keyOf(cur);
+    if(seen.has(k)) continue;
+    seen.add(k);
+    visited++;
+
+    const nextMoves = [];
+    for(let f = 0; f < cur.length; f++){
+      const s = cur[f];
+      if(!s.length || isTubeSolved(s)) continue;
+      const color = s[s.length - 1];
+      let run = 1;
+      while(run < s.length && s[s.length - 1 - run] === color) run++;
+      const sMono = run === s.length;
+      let usedEmptyTarget = false;
+
+      for(let t = 0; t < cur.length; t++){
+        if(f === t) continue;
+        const dst = cur[t];
+        if(dst.length >= CAPACITY) continue;
+        if(dst.length && dst[dst.length - 1] !== color) continue;
+        if(!dst.length){
+          if(sMono || usedEmptyTarget) continue;
+          usedEmptyTarget = true;
+        }
+        const amt = Math.min(run, CAPACITY - dst.length);
+        let pri = 0;
+        if(dst.length + amt === CAPACITY && dst.every(c => c === color)) pri += 50;
+        if(dst.length) pri += 20;
+        if(amt === run) pri += 10;
+        nextMoves.push({ f, t, amt, pri });
+      }
+    }
+    nextMoves.sort((a, b) => a.pri - b.pri);
+    for(const m of nextMoves){
+      const nb = cloneBoard(cur);
+      for(let i = 0; i < m.amt; i++) nb[m.t].push(nb[m.f].pop());
+      if(!seen.has(keyOf(nb))) stack.push(nb);
+    }
+  }
+  return false;
+}
   
   
 /* =========================================================  
@@ -1158,12 +1616,15 @@ function isSolved(b){
   
 function reverseScramble(  
   start,  
-  steps  
+  steps,
+  targetLevel = 1
 ){  
   
   let b =  
     cloneBoard(start);  
   
+  const highBias = targetLevel >= 36 ? Math.min(1, (targetLevel - 35) / 140) : 0;
+
   for(  
     let step=0;  
     step<steps;  
@@ -1171,6 +1632,10 @@ function reverseScramble(
   ){  
   
     const options = [];  
+    let emptyCount = 0;
+    if(targetLevel >= 231){
+      for(let k = 0; k < b.length; k++) if(!b[k].length) emptyCount++;
+    }
   
     for(  
       let source=0;  
@@ -1246,9 +1711,17 @@ function reverseScramble(
   
           if(t.length)  
             score += 20;  
+          else if(targetLevel >= 231 && s.length > amount && emptyCount <= 2)
+            score -= 40;
   
           if(amount < run)  
-            score += 12;  
+            score += 12 + highBias * 14;  
+
+          if(highBias > 0 && amount === 1)
+            score += highBias * 10;
+
+          if(highBias > 0 && s.length === CAPACITY && new Set(s).size === 1)
+            score += highBias * 16;
   
           if(  
             t.length + amount === CAPACITY  
@@ -1265,7 +1738,7 @@ function reverseScramble(
           }  
   
           score +=  
-            rng() * 12;  
+            rng() * (12 - highBias * 4);  
   
           options.push({  
             source,  
@@ -1287,7 +1760,7 @@ function reverseScramble(
   
     const topCount =  
       Math.min(  
-        12,  
+        Math.max(6, Math.round(12 - highBias * 5)),  
         options.length  
       );  
   
@@ -1336,19 +1809,25 @@ function generateLevel(){
     createSolved(colorCount);  
   
   let best = null;  
-  
-  let bestScore =  
-    -Infinity;  
+  let bestScore = -Infinity;  
+  let bestTwoEmpty = null;
+  let bestTwoEmptyScore = -Infinity;
   
   const steps =  
     getScrambleSteps(level);  
   
   const attempts =  
     level <= 10  
-      ? 24  
-      : level <= 25  
-      ? 32  
-      : 40;  
+      ? 12  
+      : level <= 35  
+      ? 14  
+      : 14;  
+
+  const targetRuns = level <= 35
+    ? colorCount * 3
+    : level <= 200
+    ? Math.min(32, 24.5 + ((level - 35) / 165) * 7.5)
+    : Math.min(colorCount * 4, colorCount * 4 - (level >= 280 ? 0 : 1));
   
   
   for(  
@@ -1360,7 +1839,8 @@ function generateLevel(){
     const candidate =  
       reverseScramble(  
         solved,  
-        steps + attempt*2  
+        steps + attempt*2,
+        level
       );  
   
     const stats =  
@@ -1384,7 +1864,11 @@ function generateLevel(){
         ? 4  
         : level <= 35  
         ? 5  
-        : 6;  
+        : level <= 60
+        ? 6
+        : level <= 230
+        ? 7
+        : colorCount - 1;
   
     if(  
       stats.mixed <  
@@ -1393,6 +1877,14 @@ function generateLevel(){
   
       continue;  
     }  
+
+    if(level >= 51 && stats.solvedTubes > 0){
+      continue;
+    }
+
+    if(stats.empty < 1){
+      continue;
+    }
   
     let score = 0;  
   
@@ -1417,7 +1909,7 @@ function generateLevel(){
       level >= 16  
     ){  
   
-      score += 8;  
+      score += level >= 201 ? 26 : level >= 90 ? 18 : 6;  
     }  
   
     if(  
@@ -1444,52 +1936,50 @@ function generateLevel(){
       score += 30;  
     }  
   
-    /*  
-      Extra difficulty for Master levels.  
-    */  
-  
     if(  
-      level >= 51 &&  
-      stats.transitions >= 20  
+      level >= 36  
     ){  
-  
-      score += 40;  
+      score -= Math.abs(stats.runs - targetRuns) * 38;
+      if(level >= 51){
+        if(stats.transitions >= 19) score += 20;
+        score -= stats.bottomPairs * (level >= 120 ? 16 : 8);
+      }
     }  
   
     if(  
       level >= 75 &&  
-      stats.transitions >= 24  
+      stats.transitions >= 21  
     ){  
   
       score += 50;  
     }  
   
-    /*  
-      Extra difficulty for Extreme levels.  
-    */  
-  
     if(  
-      level >= 101 &&  
-      stats.transitions >= 28  
+      level >= 101  
     ){  
-  
-      score += 60;  
+      if(stats.transitions >= 22) score += 60;
+      score -= stats.bottomPairs * 10;
     }  
   
-    /*  
-      Extra difficulty for Ultimate levels.  
-    */  
-  
     if(  
-      level >= 151 &&  
-      stats.transitions >= 32  
+      level >= 151  
     ){  
-  
-      score += 75;  
+      if(stats.transitions >= 23) score += 75;
+      if(stats.runs >= 30) score += 45;
+    }  
+
+    if(level >= 201){
+      score -= stats.bottomPairs * 12;
+      if(stats.transitions >= colorCount * 3 - 2) score += 50;
     }  
   
     score +=  
       rng()*5;  
+
+    if(stats.empty >= 2 && score > bestTwoEmptyScore){
+      bestTwoEmptyScore = score;
+      bestTwoEmpty = candidate;
+    }
   
     if(  
       score > bestScore  
@@ -1501,6 +1991,10 @@ function generateLevel(){
       best =  
         candidate;  
     }  
+  }  
+
+  if(best && analyzeBoard(best).empty === 1 && !isBoardSolvable(best, level >= 201 ? 3500 : 2200)){
+    best = bestTwoEmpty || null;
   }  
   
   
@@ -1518,7 +2012,8 @@ function generateLevel(){
       const candidate =  
         reverseScramble(  
           solved,  
-          steps + 20 + attempt  
+          steps + 20 + attempt,
+          level
         );  
   
       if(  
@@ -1529,7 +2024,8 @@ function generateLevel(){
           analyzeBoard(candidate);  
   
         if(  
-          stats.mixed >= 2  
+          stats.mixed >= 2 &&
+          (stats.empty >= 2 || (stats.empty === 1 && isBoardSolvable(candidate, 1800)))
         ){  
   
           best =  
@@ -1555,20 +2051,13 @@ function generateLevel(){
       cloneBoard(solved);  
   
     if(  
-      best.length >= 5  
+      best.length >= colorCount + 2  
     ){  
-  
-      best[3].pop();  
-      best[3].pop();  
-  
-      best[4].push(0);  
-      best[4].push(0);  
-  
-      best[0].pop();  
-      best[0].pop();  
-  
-      best[4].push(1);  
-      best[4].push(1);  
+      const a0 = best[0].pop();
+      const a1 = best[0].pop();
+      const b0 = best[1].pop();
+      const b1 = best[1].pop();
+      best[colorCount].push(a0, a1, b0, b1);
     }  
   }  
   
@@ -1580,9 +2069,44 @@ function generateLevel(){
    RENDER  
    ========================================================= */  
   
-function render(){  
+function getTopRunLength(tube){
+  if(!tube.length) return 0;
+  const c = tube[tube.length - 1];
+  let run = 1;
+  while(run < tube.length && tube[tube.length - 1 - run] === c) run++;
+  return run;
+}
+
+function updateSelectionVisuals(){
+  const tubes = boardEl.querySelectorAll(".tube");
+  tubes.forEach((el, index)=>{
+    el.classList.remove("hint-from", "hint-to");
+    const isSel = selected === index;
+    el.classList.toggle("selected", isSel);
+    const balls = el.querySelectorAll(".ball");
+    const run = isSel ? getTopRunLength(board[index]) : 0;
+    balls.forEach((b, bi)=>{
+      b.classList.toggle("top-run", isSel && bi >= balls.length - run);
+    });
+  });
+}
+
+function render(moveInfo = null){  
   
+  let sourceRects = [];
+  if(moveInfo){
+    const oldTubes = boardEl.querySelectorAll(".tube");
+    const srcTubeEl = oldTubes[moveInfo.from];
+    if(srcTubeEl){
+      const oldBalls = srcTubeEl.querySelectorAll(".ball");
+      for(let i = oldBalls.length - moveInfo.amount; i < oldBalls.length; i++){
+        if(oldBalls[i]) sourceRects.push(oldBalls[i].getBoundingClientRect());
+      }
+    }
+  }
+
   boardEl.innerHTML = "";  
+  boardEl.classList.toggle("cols-6", board.length > 10);
   
   board.forEach(  
     (tube,index)=>{  
@@ -1603,12 +2127,25 @@ function render(){
           "selected"  
         );  
       }  
+
+      if(isTubeSolved(tube)){
+        el.classList.add("completed");
+        if(moveInfo && moveInfo.to === index){
+          el.classList.add("just-completed");
+        }
+      }
+
+      if(moveInfo && moveInfo.to === index){
+        el.classList.add("receiving");
+      }
   
       el.dataset.index =  
         index;  
+
+      const topRun = selected === index ? getTopRunLength(tube) : 0;
   
       tube.forEach(  
-        color=>{  
+        (color, bi)=>{  
   
           const ball =  
             document.createElement(  
@@ -1617,8 +2154,12 @@ function render(){
   
           ball.className =  
             "ball";  
+
+          if(selected === index && bi >= tube.length - topRun){
+            ball.classList.add("top-run");
+          }
   
-          ball.style.background =  
+          ball.style.backgroundColor =  
             COLORS[color];  
   
           ball.title =  
@@ -1636,6 +2177,66 @@ function render(){
       boardEl.appendChild(el);  
     }  
   );  
+
+  if(moveInfo && sourceRects.length){
+    const newTubes = boardEl.querySelectorAll(".tube");
+    const dstTubeEl = newTubes[moveInfo.to];
+    if(dstTubeEl){
+      const newBalls = dstTubeEl.querySelectorAll(".ball");
+      const startIdx = newBalls.length - moveInfo.amount;
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      for(let i = 0; i < moveInfo.amount; i++){
+        const dstBall = newBalls[startIdx + i];
+        const srcRect = sourceRects[sourceRects.length - 1 - i] || sourceRects[0];
+        if(!dstBall || !srcRect) continue;
+        if(reducedMotion){
+          dstBall.classList.add("landing");
+          continue;
+        }
+        const dstRect = dstBall.getBoundingClientRect();
+        dstBall.style.opacity = "0";
+        const flyer = document.createElement("div");
+        flyer.className = "flying-ball";
+        flyer.style.width = srcRect.width + "px";
+        flyer.style.height = srcRect.height + "px";
+        flyer.style.left = srcRect.left + "px";
+        flyer.style.top = srcRect.top + "px";
+        flyer.style.backgroundColor = COLORS[moveInfo.color];
+        document.body.appendChild(flyer);
+
+        const dx = dstRect.left - srcRect.left;
+        const dy = dstRect.top - srcRect.top;
+        const lift = Math.min(-46, Math.min(0, dy) - 34);
+        const delay = i * 42;
+
+        if(flyer.animate){
+          const anim = flyer.animate([
+            { transform: "translate3d(0, 0, 0) scale(1.04)" },
+            { transform: `translate3d(${dx * 0.5}px, ${lift}px, 0) scale(1.08)`, offset: 0.48 },
+            { transform: `translate3d(${dx}px, ${dy}px, 0) scale(1)` }
+          ], {
+            duration: 220,
+            delay,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards"
+          });
+          anim.onfinish = () => {
+            flyer.remove();
+            dstBall.style.opacity = "1";
+            dstBall.classList.add("landing");
+          };
+          setTimeout(() => {
+            if(flyer.parentNode) flyer.remove();
+            dstBall.style.opacity = "1";
+          }, 300 + delay);
+        }else{
+          flyer.remove();
+          dstBall.style.opacity = "1";
+          dstBall.classList.add("landing");
+        }
+      }
+    }
+  }
   
   updateStats();  
 }  
@@ -1668,7 +2269,7 @@ function updateStats(){
   
   /*  
     UPDATED:  
-    Progress is now calculated against 200 levels.  
+    Progress is now calculated against 300 levels.  
   */  
   
   const progress =  
@@ -1681,15 +2282,24 @@ function updateStats(){
     ) + "%";  
   
   
-  hintBtn.innerHTML =  
-    "💡 Hint " +  
-    hintCount;  
+  const hintCountEl = $("hintCount");
+  if(hintCountEl){
+    hintCountEl.textContent = hintCount;
+  }else{
+    hintBtn.innerHTML = '💡 Hint <span id="hintCount">' + hintCount + '</span>';
+  }
   
   
   soundBtn.textContent =  
     soundOn  
       ? "🔊 Sound"  
-      : "🔇 Sound";  
+      : "🔇 Muted";  
+  soundBtn.classList.toggle("muted", !soundOn);
+
+  if(topSoundBtn){
+    topSoundBtn.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
+    topSoundBtn.classList.toggle("muted", !soundOn);
+  }
   
   
   undoBtn.disabled =  
@@ -1755,6 +2365,24 @@ function getMoveAmount(
     CAPACITY-target.length  
   );  
 }  
+
+function triggerShake(index){
+  const tubes = boardEl.querySelectorAll(".tube");
+  const el = tubes[index];
+  if(!el) return;
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+function triggerTapPulse(index){
+  const tubes = boardEl.querySelectorAll(".tube");
+  const el = tubes[index];
+  if(!el) return;
+  el.classList.remove("tapped");
+  void el.offsetWidth;
+  el.classList.add("tapped");
+}
   
   
 function handleTube(index){  
@@ -1769,6 +2397,8 @@ function handleTube(index){
       !board[index].length  
     ){  
   
+      playSound("bad");
+      triggerShake(index);
       showToast(  
         "Choose a tube with balls."  
       );  
@@ -1781,8 +2411,10 @@ function handleTube(index){
   
     instructionEl.textContent =  
       "Now tap a destination tube.";  
-  
-    render();  
+
+    playSound("select");
+    updateSelectionVisuals();
+    triggerTapPulse(index);
   
     return;  
   }  
@@ -1796,8 +2428,10 @@ function handleTube(index){
   
     instructionEl.textContent =  
       "Tap a tube to select it.";  
-  
-    render();  
+
+    playSound("deselect");
+    updateSelectionVisuals();
+    triggerTapPulse(index);
   
     return;  
   }  
@@ -1829,7 +2463,8 @@ function handleTube(index){
     instructionEl.textContent =  
       "Tap a tube to select it.";  
   
-    render();  
+    updateSelectionVisuals();
+    triggerShake(to);
   
     return;  
   }  
@@ -1880,14 +2515,22 @@ function performMove(
   combo++;  
   
   selected = null;  
+
+  const completedNow = isTubeSolved(board[to]);
+  const wonNow = isSolved(board);
   
   instructionEl.textContent =  
-    "Keep going — think ahead.";  
+    completedNow && !wonNow
+      ? "Tube completed! Keep going."
+      : "Keep going — think ahead.";  
   
-  playSound("pour");  
+  playSound("pour", amount);  
+  if(completedNow && !wonNow){
+    setTimeout(()=>playSound("tubeComplete"), 140);
+  }
   
   
-  if(combo >= 3){  
+  if(combo >= 3 && !wonNow){  
   
     showCombo(  
       combo === 3  
@@ -1897,15 +2540,16 @@ function performMove(
   }  
   
   
-  render();  
+  render({ from, to, amount, color });  
   
   
-  if(  
-    isSolved(board)  
-  ){  
+  if(wonNow){  
   
     completeLevel();  
-  }  
+  }else if(getLegalMoves().length === 0){
+    instructionEl.textContent = "No moves left — tap Undo or Restart!";
+    showToast("No moves left — Undo or Restart!");
+  }
 }  
   
   
@@ -1947,6 +2591,9 @@ function undoMove(){
    ========================================================= */  
   
 function restartLevel(){  
+
+  clearTimeout(winModalTimer);
+  celebrateToken++;
   
   board =  
     cloneBoard(initialBoard);  
@@ -1965,6 +2612,8 @@ function restartLevel(){
   closeModal(  
     "winModal"  
   );  
+
+  playSound("click");
   
   render();  
   
@@ -2011,6 +2660,13 @@ function getLegalMoves(){
   
       const target =  
         board[to];  
+
+      if(
+        !target.length &&
+        new Set(source).size === 1
+      ){
+        continue;
+      }
   
       const color =  
         source[  
@@ -2022,7 +2678,8 @@ function getLegalMoves(){
   
       if(  
         target.length + amount ===  
-        CAPACITY  
+        CAPACITY &&
+        target.every(c => c === color)
       ){  
   
         score += 100;  
@@ -2075,6 +2732,7 @@ function useHint(){
   
   if(hintCount <= 0){  
   
+    playSound("bad");
     showToast(  
       "No hints left."  
     );  
@@ -2089,6 +2747,7 @@ function useHint(){
   
   if(!legal.length){  
   
+    playSound("bad");
     showToast(  
       "No legal move available."  
     );  
@@ -2123,6 +2782,10 @@ function useHint(){
           ".tube"  
         );  
   
+      if(tubes[move.from]){
+        tubes[move.from].classList.add("hint-from");
+      }
+
       if(  
         tubes[move.to]  
       ){  
@@ -2130,12 +2793,12 @@ function useHint(){
         tubes[  
           move.to  
         ].classList.add(  
-          "selected"  
+          "hint-to"  
         );  
       }  
   
     },  
-    50  
+    40  
   );  
   
   
@@ -2202,12 +2865,25 @@ function calculateStars(){
    COMPLETE LEVEL  
    ========================================================= */  
   
+function animateCoinCount(el, target){
+  const start = performance.now();
+  const duration = 450;
+  function tick(now){
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased);
+    if(p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function completeLevel(){  
   
   if(levelWon)  
     return;  
   
   levelWon = true;  
+  const token = ++celebrateToken;
   
   
   const stars =  
@@ -2226,6 +2902,9 @@ function completeLevel(){
         bestKey  
       )  
     ) || 0;  
+
+  const isNewBest = !oldBest || moves < oldBest;
+  const isMilestone = level % 5 === 0;
   
   
   let reward = 15;  
@@ -2239,7 +2918,7 @@ function completeLevel(){
   
   
   if(  
-    level % 5 === 0  
+    isMilestone  
   ){  
   
     reward += 30;  
@@ -2247,8 +2926,7 @@ function completeLevel(){
   
   
   if(  
-    !oldBest ||  
-    moves < oldBest  
+    isNewBest  
   ){  
   
     reward += 10;  
@@ -2303,9 +2981,16 @@ function completeLevel(){
   saveLevel();  
   
   
-  $("winStars").textContent =  
-    "★".repeat(stars) +  
-    "☆".repeat(3-stars);  
+  const starsEl = $("winStars");
+  starsEl.innerHTML = "";
+  for(let i = 0; i < 3; i++){
+    const sp = document.createElement("span");
+    const filled = i < stars;
+    sp.textContent = filled ? "★" : "☆";
+    sp.className = filled ? "pop" : "empty";
+    sp.style.animationDelay = (i * 120) + "ms";
+    starsEl.appendChild(sp);
+  }
   
   
   $("winMoves").textContent =  
@@ -2319,22 +3004,38 @@ function completeLevel(){
           moves  
         )  
       : moves;  
+
+  const winBadgeEl = $("winBadge");
+  const badges = [];
+  if(isMilestone) badges.push("🏅 Level " + level + " Milestone (+30)");
+  if(isNewBest) badges.push("⚡ New Best");
+  if(streak >= 3) badges.push("🔥 " + streak + " Win Streak");
+  if(badges.length){
+    winBadgeEl.textContent = badges.join(" · ");
+    winBadgeEl.classList.add("show");
+  }else{
+    winBadgeEl.classList.remove("show");
+  }
   
+  $("winCoins").textContent = "0";
+  $("winSubtitle").textContent = level >= MAX_LEVELS
+    ? "Legendary! You conquered all 300 levels!"
+    : "Great job! The colors are perfectly sorted.";
+  $("nextBtn").textContent = level >= MAX_LEVELS
+    ? "🏆 All 300 Complete!"
+    : "Next Level →";
   
-  $("winCoins").textContent =  
-    reward;  
-  
-  
-  openModal(  
-    "winModal"  
-  );  
-  
-  
+  updateStats();
   playSound("win");  
-  
   launchConfetti();  
-  
-  render();  
+
+  clearTimeout(winModalTimer);
+  winModalTimer = setTimeout(()=>{
+    if(token !== celebrateToken || !levelWon) return;
+    openModal("winModal");
+    animateCoinCount($("winCoins"), reward);
+    setTimeout(()=>playSound("coin"), 180);
+  }, 340);
 }  
   
   
@@ -2444,7 +3145,16 @@ function loadLevel(
         : level <= 150  
         ? "Extreme puzzles. One wrong move can change everything."  
   
-        : "Ultimate puzzles. Only the best players will finish them.";  
+        : level <= 200
+        ? "Ultimate puzzles. Only the best players will finish them."
+
+        : level <= 230
+        ? "Grandmaster puzzles. Precision and patience are essential."
+
+        : level <= 265
+        ? "Legend puzzles with 9 colors. Plan every empty tube carefully."
+
+        : "Mythic 10-color puzzles. True mastery of Color Flow.";  
   
   
     openModal(  
@@ -2462,7 +3172,7 @@ function nextLevel(){
   
   /*  
     UPDATED:  
-    The final level is now 200.  
+    The final level is now 300.  
   */  
   
   if(  
@@ -2470,7 +3180,7 @@ function nextLevel(){
   ){  
   
     showToast(  
-      "You completed all 200 levels! 🎉"  
+      "You completed all 300 levels! 🏆"  
     );  
   
     closeModal(  
@@ -2519,9 +3229,8 @@ function buildLevelMap(){
   
   
   /*  
-    MAX_LEVELS is now 200,  
-    so this automatically creates  
-    Level 1 through Level 200.  
+    MAX_LEVELS is now 300,  
+    so this creates Level 1 through Level 300.  
   */  
   
   for(  
@@ -2537,6 +3246,7 @@ function buildLevelMap(){
   
     btn.className =  
       "level-btn";  
+    btn.dataset.lvl = i;
   
   
     if(i === level){  
@@ -2574,6 +3284,9 @@ function buildLevelMap(){
       btn.classList.add(  
         "done"  
       );  
+      if(i <= unlocked){
+        btn.textContent = i + " ✓";
+      }
     }  
   
   
@@ -2585,6 +3298,7 @@ function buildLevelMap(){
         "click",  
         ()=>{  
   
+          playSound("click");
           level = i;  
   
           saveLevel();  
@@ -2601,6 +3315,24 @@ function buildLevelMap(){
   
     grid.appendChild(btn);  
   }  
+
+  document.querySelectorAll(".level-tab").forEach(tab=>{
+    const start = Number(tab.dataset.range);
+    const active = level >= start && level < start + 100;
+    tab.classList.toggle("active", active);
+    tab.onclick = ()=>{
+      playSound("click");
+      document.querySelectorAll(".level-tab").forEach(t=>t.classList.remove("active"));
+      tab.classList.add("active");
+      const targetBtn = grid.querySelector(`[data-lvl="${start}"]`);
+      if(targetBtn) targetBtn.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  });
+
+  requestAnimationFrame(()=>{
+    const currentBtn = grid.querySelector(".level-btn.current");
+    if(currentBtn) currentBtn.scrollIntoView({ block: "center" });
+  });
 }  
   
   
@@ -2789,10 +3521,28 @@ const themeCosts = {
 };  
   
   
+function updateThemeButtons(){
+  document.querySelectorAll(".theme").forEach(btn=>{
+    const name = btn.dataset.theme;
+    const cost = themeCosts[name] ?? 0;
+    const owned = name === "default" || localStorage.getItem(SAVE+"theme_"+name) === "1";
+    const active = theme === name;
+    btn.classList.toggle("active", active);
+    btn.classList.toggle("owned", owned);
+    const small = btn.querySelector("small");
+    if(small){
+      if(active) small.textContent = "Active ✓";
+      else if(owned) small.textContent = "Unlocked";
+      else small.textContent = cost + " coins";
+    }
+  });
+}
+
 function applyTheme(name){  
   
   const cost =  
     themeCosts[name] ?? 0;  
+  let purchased = false;
   
   
   if(  
@@ -2812,6 +3562,7 @@ function applyTheme(name){
         coins < cost  
       ){  
   
+        playSound("bad");
         showToast(  
           "You need " +  
           cost +  
@@ -2823,6 +3574,7 @@ function applyTheme(name){
   
   
       coins -= cost;  
+      purchased = true;
   
   
       localStorage.setItem(  
@@ -2851,10 +3603,12 @@ function applyTheme(name){
   applyThemeCSS();  
   
   updateStats();  
+  updateThemeButtons();
   
+  playSound(purchased ? "coin" : "click");
   
   showToast(  
-    "Theme changed."  
+    purchased ? "Theme unlocked!" : "Theme changed."  
   );  
 }  
   
@@ -2899,113 +3653,86 @@ function applyThemeCSS(){
    ========================================================= */  
   
 let audioContext = null;  
+
+function getAudioContext(){
+  if(!audioContext){
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return null;
+    audioContext = new Ctx();
+  }
+  if(audioContext.state === "suspended"){
+    audioContext.resume().catch(()=>{});
+  }
+  return audioContext;
+}
+
+function tone(
+  freq,
+  duration,
+  type = "sine",
+  vol = 0.08,
+  delay = 0,
+  endFreq = null
+){
+  if(!soundOn) return;
+  try{
+    const ctx = getAudioContext();
+    if(!ctx) return;
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if(endFreq !== null){
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  }catch(e){}
+}
   
   
-function beep(  
-  freq,  
-  duration,  
-  type="sine"  
-){  
+function playSound(type, count = 1){  
+  if(!soundOn) return;
   
-  if(!soundOn)  
-    return;  
-  
-  
-  try{  
-  
-    if(!audioContext){  
-  
-      audioContext =  
-        new (  
-          window.AudioContext ||  
-          window.webkitAudioContext  
-        )();  
-    }  
-  
-  
-    const osc =  
-      audioContext.createOscillator();  
-  
-  
-    const gain =  
-      audioContext.createGain();  
-  
-  
-    osc.type =  
-      type;  
-  
-  
-    osc.frequency.value =  
-      freq;  
-  
-  
-    gain.gain.setValueAtTime(  
-      .0001,  
-      audioContext.currentTime  
-    );  
-  
-  
-    gain.gain.exponentialRampToValueAtTime(  
-      .08,  
-      audioContext.currentTime+.01  
-    );  
-  
-  
-    gain.gain.exponentialRampToValueAtTime(  
-      .0001,  
-      audioContext.currentTime+duration  
-    );  
-  
-  
-    osc.connect(gain);  
-  
-    gain.connect(  
-      audioContext.destination  
-    );  
-  
-  
-    osc.start();  
-  
-  
-    osc.stop(  
-      audioContext.currentTime+  
-      duration  
-    );  
-  
-  }catch(e){}  
-}  
-  
-  
-function playSound(type){  
-  
-  if(type === "pour")  
-    beep(420,.08);  
-  
-  else if(type === "undo")  
-    beep(260,.08);  
-  
-  else if(type === "bad")  
-    beep(150,.12,"square");  
-  
-  else if(type === "hint")  
-    beep(650,.12);  
-  
-  else if(type === "coin")  
-    beep(800,.15);  
-  
-  else if(type === "win"){  
-  
-    beep(523,.12);  
-  
-    setTimeout(  
-      ()=>beep(659,.12),  
-      100  
-    );  
-  
-    setTimeout(  
-      ()=>beep(784,.18),  
-      200  
-    );  
+  if(type === "select"){
+    tone(480, 0.065, "sine", 0.075, 0, 640);
+  }else if(type === "deselect"){
+    tone(430, 0.055, "sine", 0.055, 0, 310);
+  }else if(type === "pour"){
+    const n = Math.min(4, Math.max(1, count));
+    for(let i = 0; i < n; i++){
+      const f = 370 + i * 65;
+      tone(f, 0.085, "sine", 0.08, i * 0.048, f * 1.18);
+    }
+  }else if(type === "tubeComplete"){
+    tone(523.25, 0.14, "triangle", 0.08, 0);
+    tone(659.25, 0.14, "triangle", 0.08, 0.06);
+    tone(783.99, 0.22, "sine", 0.09, 0.12);
+  }else if(type === "undo"){
+    tone(360, 0.08, "triangle", 0.07, 0, 230);
+  }else if(type === "bad"){
+    tone(175, 0.09, "triangle", 0.09, 0, 125);
+    tone(140, 0.11, "triangle", 0.07, 0.08, 105);
+  }else if(type === "hint"){
+    tone(660, 0.10, "sine", 0.075, 0);
+    tone(880, 0.14, "sine", 0.075, 0.08);
+  }else if(type === "coin"){
+    tone(987.77, 0.09, "sine", 0.075, 0);
+    tone(1318.51, 0.20, "sine", 0.085, 0.07);
+  }else if(type === "click"){
+    tone(560, 0.04, "triangle", 0.045, 0, 420);
+  }else if(type === "win"){  
+    tone(523.25, 0.14, "triangle", 0.085, 0);
+    tone(659.25, 0.14, "triangle", 0.085, 0.09);
+    tone(783.99, 0.16, "triangle", 0.09, 0.18);
+    tone(1046.5, 0.28, "sine", 0.10, 0.28);
+    tone(1318.51, 0.32, "sine", 0.075, 0.38);
   }  
 }  
   
@@ -3095,10 +3822,11 @@ function launchConfetti(){
   
   confettiEl.innerHTML = "";  
   
+  const count = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 60;
   
   for(  
     let i=0;  
-    i<45;  
+    i<count;  
     i++  
   ){  
   
@@ -3120,17 +3848,21 @@ function launchConfetti(){
           COLORS.length  
         )  
       ];  
+
+    if(i % 3 === 0){
+      piece.style.borderRadius = "50%";
+      piece.style.width = "10px";
+      piece.style.height = "10px";
+    }
   
   
     piece.style.animationDelay =  
-      Math.random()*.5 +  
+      (Math.random()*.45).toFixed(2) +  
       "s";  
-  
-  
-    piece.style.transform =  
-      "rotate(" +  
-      Math.random()*360 +  
-      "deg)";  
+
+    piece.style.setProperty("--dur", (1.35 + Math.random() * 0.75).toFixed(2) + "s");
+    piece.style.setProperty("--drift", Math.round((Math.random() - 0.5) * 140) + "px");
+    piece.style.setProperty("--rot", Math.round((Math.random() > 0.5 ? 1 : -1) * (420 + Math.random() * 480)) + "deg");
   
   
     confettiEl.appendChild(  
@@ -3141,7 +3873,7 @@ function launchConfetti(){
   
   setTimeout(  
     ()=>confettiEl.innerHTML="",  
-    2200  
+    2400  
   );  
 }  
   
@@ -3149,6 +3881,20 @@ function launchConfetti(){
 /* =========================================================  
    EVENTS  
    ========================================================= */  
+
+function toggleSound(){
+  soundOn = !soundOn;
+  localStorage.setItem(
+    SAVE+"sound",
+    soundOn ? "on" : "off"
+  );
+  updateStats();
+  if(soundOn){
+    getAudioContext();
+    playSound("click");
+  }
+  showToast(soundOn ? "Sound on" : "Sound muted");
+}
   
 undoBtn.addEventListener(  
   "click",  
@@ -3170,35 +3916,19 @@ restartBtn.addEventListener(
   
 soundBtn.addEventListener(  
   "click",  
-  ()=>{  
-  
-    soundOn =  
-      !soundOn;  
-  
-  
-    localStorage.setItem(  
-      SAVE+"sound",  
-      soundOn  
-        ? "on"  
-        : "off"  
-    );  
-  
-  
-    updateStats();  
-  
-  
-    showToast(  
-      soundOn  
-        ? "Sound on"  
-        : "Sound off"  
-    );  
-  }  
+  toggleSound
 );  
+
+if(topSoundBtn){
+  topSoundBtn.addEventListener("click", toggleSound);
+}
   
   
 $("themeBtn").addEventListener(  
   "click",  
   ()=>{  
+    playSound("click");
+    updateThemeButtons();
     openModal(  
       "themeModal"  
     );  
@@ -3208,14 +3938,17 @@ $("themeBtn").addEventListener(
   
 $("dailyBtn").addEventListener(  
   "click",  
-  openDaily  
+  ()=>{
+    playSound("click");
+    openDaily();
+  }
 );  
   
   
 $("levelsBtn").addEventListener(  
   "click",  
   ()=>{  
-  
+    playSound("click");
     buildLevelMap();  
   
     openModal(  
@@ -3228,6 +3961,7 @@ $("levelsBtn").addEventListener(
 $("playBtn").addEventListener(  
   "click",  
   ()=>{  
+    playSound("click");
     closeModal(  
       "startModal"  
     );  
@@ -3237,7 +3971,10 @@ $("playBtn").addEventListener(
   
 $("nextBtn").addEventListener(  
   "click",  
-  nextLevel  
+  ()=>{
+    playSound("click");
+    nextLevel();
+  }
 );  
   
   
@@ -3261,7 +3998,7 @@ document
       btn.addEventListener(  
         "click",  
         ()=>{  
-  
+          playSound("click");
           closeModal(  
             btn.dataset.close  
           );  
@@ -3294,8 +4031,15 @@ document
    ========================================================= */  
   
 applyThemeCSS();  
+updateThemeButtons();
   
 loadLevel(true);  
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  });
+}
   
 </script>  </body>  
 </html>  
