@@ -68,14 +68,14 @@ jobs:
 
           android {
               namespace 'com.gamerush.colorflow'
-              compileSdk 35
+              compileSdk 36
 
               defaultConfig {
                   applicationId 'com.gamerush.colorflow'
                   minSdk 24
-                  targetSdk 35
-                  versionCode 3
-                  versionName '1.0.1'
+                  targetSdk 36
+                  versionCode 4
+                  versionName '1.0.2'
               }
 
               signingConfigs {
@@ -114,6 +114,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
               <application
                   android:label="Color Flow: Sort &amp; Match"
