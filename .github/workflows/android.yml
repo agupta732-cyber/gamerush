@@ -66,6 +66,10 @@ jobs:
               id 'com.android.application'
           }
 
+          dependencies {
+              implementation 'com.google.android.gms:play-services-ads:23.6.0'
+          }
+
           android {
               namespace 'com.gamerush.colorflow'
               compileSdk 36
@@ -121,6 +125,10 @@ jobs:
                   android:theme="@style/AppTheme"
                   android:usesCleartextTraffic="false">
 
+                  <meta-data
+                      android:name="com.google.android.gms.ads.APPLICATION_ID"
+                      android:value="ca-app-pub-5810754311494523~2367836829" />
+
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
@@ -143,6 +151,11 @@ jobs:
 
           import android.app.Activity;
           import android.os.Bundle;
+          import android.view.ViewGroup;
+          import android.widget.LinearLayout;
+          import com.google.android.gms.ads.AdRequest;
+          import com.google.android.gms.ads.AdSize;
+          import com.google.android.gms.ads.AdView;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
@@ -152,6 +165,9 @@ jobs:
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
+
+                  LinearLayout layout = new LinearLayout(this);
+                  layout.setOrientation(LinearLayout.VERTICAL);
 
                   WebView webView = new WebView(this);
                   webView.setWebViewClient(new WebViewClient());
@@ -164,7 +180,19 @@ jobs:
                       "https://agupta732-cyber.github.io/gamerush/color-flow.html"
                   );
 
-                  setContentView(webView);
+                  AdView adView = new AdView(this);
+                  adView.setAdSize(AdSize.BANNER);
+                  adView.setAdUnitId("ca-app-pub-5810754311494523/9721060736");
+
+                  layout.addView(webView, new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+                  layout.addView(adView, new LinearLayout.LayoutParams(
+                      ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                  setContentView(layout);
+
+                  AdRequest adRequest = new AdRequest.Builder().build();
+                  adView.loadAd(adRequest);
               }
           }
           EOF
